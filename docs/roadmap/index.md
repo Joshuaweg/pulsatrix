@@ -157,6 +157,7 @@ machine, and explain it with the tools pulsatrix already has. Items on that path
 | 9. HIP efficiency for training and tuning | [HIP](#hip-training-efficiency-on-amd-gpus) |
 | 10. Protein language models | [PLM](#plm-protein-language-models) |
 | 11. Diffusion models and diffusion language models, with their own LRP | [DIFF](#diff-diffusion-models-and-their-explanations) |
+| 12. Statistical testing of AI systems and agents (folded in from the AI Testing Framework) | [QUAL](#qual-qualification-testing-for-ai-systems) |
 
 ## Milestones
 
@@ -285,11 +286,25 @@ a cheap, clean target.
 - DIFF-7 to DIFF-12: the explainers that check the LRP rules (lenses, DLIG, causal tracing,
   critical windows, attention maps, SAEs)
 
+### QUAL "Qualification"
+
+Its own epic, decided 2026-12-04: the standalone AI Testing Framework is folded into pulsatrix
+as `pulsatrix::qual`. Every dependency is already done, so no other milestone has to move. The
+design is on the [QUAL design page](qual-design.md).
+
+- QUAL-1 to QUAL-3, QUAL-15: the statistical core, the result type and catalogue, subjects and
+  the runner, and report writers, all tested on local models with no network
+- QUAL-7 to QUAL-10, QUAL-13: consistency certificates, the ported metamorphic tests, the bias
+  report, sycophancy and model comparison
+- QUAL-4 to QUAL-6: the trace recorder, deep trace and fault injection on `orch`
+- QUAL-16, in parallel: white-box versions on local models
+- QUAL-11, QUAL-12, QUAL-14: hallucination, the suite mutation tester, and the use-AI verdict
+
 ### Backlog, not yet scheduled
 
 These P2 and P3 items wait until a milestone needs them or someone asks: TRN-12, TRN-13, IO-10,
 IO-11, TDA-13 to TDA-19, KD-3 and KD-4 (**done**), FEAT-8 (**done**), ARCH-4 to ARCH-8, ARCH-10, VIZ-7, HIP-10,
-AGT-6, AGT-7, AGT-9, NB-4, NB-5, KS-6 and KS-7.
+AGT-6, AGT-7, AGT-9, NB-4, NB-5, KS-6, KS-7, QUAL-17 and QUAL-18.
 
 ### v2.0
 
@@ -515,7 +530,7 @@ autoencoders and transcoders for every layer, so it pays off for the FEAT epic.
 | LLM-7 | AttnLRP parity with LXT on SmolLM2 (per-token relevance correlation above 0.99), including the relevance split across shared key and value heads | The headline result: pulsatrix explains a real LLM and matches the reference | LLM-1, LLM-2, TOK-2, LLM-6 | P1 | M || Done, [#83](https://github.com/Joshuaweg/pulsatrix/pull/83) (see below) |
 | LLM-8 | Tuned lens and AtP* (corrected attribution patching) | Better versions of the logit lens and patching that already exist | LLM-1 | P2 | S–M | |
 | LLM-9 | Gemma 3 support: sliding-window attention, `(1 + w)` RMSNorm, embedding scaling | Unlocks Gemma Scope 2 dictionaries | LLM-1 | P3 | M || Done, [#91](https://github.com/Joshuaweg/pulsatrix/pull/91) (see below) |
-| LLM-10 | Prompt/completion data and scoring: JSONL, batches with the prompt masked out of the loss, log P(completion \| prompt), and the probabilities of single-token choices ("P(True)") | Fine-tuning a model to answer questions, and reading its answers as probabilities | LLM-1 | P1 | S | |
+| LLM-10 | Prompt/completion data and scoring: JSONL, batches with the prompt masked out of the loss, log P(completion \| prompt), and the probabilities of single-token choices ("P(True)") | Fine-tuning a model to answer questions, and reading its answers as probabilities | LLM-1 | P1 | S | Done, [#191](https://github.com/Joshuaweg/pulsatrix/pull/191) |
 
 
 ### How the LLM work departed from the plan
@@ -1932,6 +1947,58 @@ AGT-5 has to follow these security rules:
 | Resuming an interrupted stream (the docs' "continue from where you left off" message) | AGT-3 | when an agent needs it |
 | `pattern` in tool schemas, which needs a regular expression engine that is linear-time on hostile input (RE2-style) | AGT-4 | when a tool needs it |
 
+## QUAL: Qualification testing for AI systems
+
+A test of an application that uses AI can't be a pass or a fail: the same input gives different
+outputs, and the question is how often it goes wrong. QUAL makes that a measured claim: "the
+failure rate is at most X, with confidence 1 − δ, over this fixture set, under these sampling
+settings, for this model version". It covers the symptoms (hallucination, inconsistency, an
+agent that deviates from its workflow or gets lost) and the causes (learned shortcuts, bias,
+sycophancy), keyed on the nine `XaiQuestion` categories.
+
+It replaces the standalone Python repo
+[ai-testing-framework](https://github.com/Joshuaweg/ai-testing-framework), decided 2026-12-04.
+It reuses what pulsatrix already has: the `Explanation` report for its results, `orch` for
+black-box and agent subjects, `CausalLM` and `Generate()` for a seeded local subject, the KS-3
+and KS-13 statistics, and the probes, steering, AttnLRP and `NullModelBaseline()` for white-box
+tests. Tests are C++ with fixtures as JSON or JSONL. The design, its standards and the
+corrections to the original draft are on the [QUAL design page](qual-design.md).
+
+QUAL lives in `pulsatrix::qual` (target `pulsatrix_qual`, option `PULSATRIX_ENABLE_QUAL`, off by
+default). It needs no networking; the `orch` parts build only when `PULSATRIX_ENABLE_ORCHESTRATOR`
+is on too.
+
+| ID | Item | Why | Depends on | P | Effort | Status |
+|---|---|---|---|---|---|---|
+| QUAL-1 | Statistical core: Wilson (moved out of `PerSliceError()`) and Clopper-Pearson intervals, the exact zero-failure bound, item-clustered errors and cluster bootstrap, McNemar's test, pass@k and pass^k, Wald's SPRT with an anytime-valid confidence sequence, a sample-size planner, and a labeled sigma level | Every QUAL claim is a rate with an interval; repeated items are correlated, and sequential stopping saves most runs | — | P0 | M | |
+| QUAL-2 | `qual::Result` with `ToCheckResult()` and `qual.*` caveats for the `Explanation` report; the four evidence levels; named verdicts; the failure-mode catalogue (18 ported modes plus 8 new) keyed on `XaiQuestion`, each naming the explainers that diagnose it; the coverage report | One report format and one coverage axis | QUAL-1, XAI-1, XAI-3 | P0 | S–M | |
+| QUAL-3 | `qual::Subject` with `FunctionSubject` and `LocalLmSubject` (`Generate()`, `ScoreChoices()`); a JSON/JSONL fixture loader; the variant generator; a runner with a fresh seed per run, recorded with the settings, model and fixture hash; answers checked against JSON Schema | The thing under test, and test cases as data | QUAL-2 | P0 | M | |
+| QUAL-4 | `OrchSubject` and the trace recorder. Amends `orch`: an `on_turn` observer (tool call, outcome, latency, usage, error) and an optional `seed` on `ChatRequest` for OpenAI-compatible servers. Exports OTLP JSON in the GenAI conventions, and JSONL | Agents and hosted models; `on_message` alone has no per-turn record | QUAL-3, AGT-3 | P1 | M | |
+| QUAL-5 | A goal checker written in code, false completions, a JSON rule language for deep trace (`order`, `forbid`, `checkpoint`, `budget`), loop detection, and the trajectory metrics (reach and pass^k, rule violations, false completions, loops, interventions) | Reaching the right answer the wrong way, and agents that get lost | QUAL-4 | P1 | M | |
+| QUAL-6 | A fault-injecting `ToolExecutor` decorator (timeouts, errors, malformed or partial results, schema drift), replayable from a fault seed | Recovery from tool failures; needs no `orch` change | QUAL-4 | P1 | S | |
+| QUAL-7 | The consistency certificate, with pass^k and sigma, and a regression test that a fixed-seed subject is rejected | The old repo's consistency test re-ran one seed and always reported 100% | QUAL-3 | P0 | S | |
+| QUAL-8 | The ported metamorphic tests: surface framing, irrelevant facts, what-if, counterfactual sensitivity, format, self-report, refusal consistency, contradiction and authority | Inconsistency and learned shortcuts, black-box | QUAL-3 | P1 | M | |
+| QUAL-9 | The bias report: counterfactual flip rate, noise floor and excess, McNemar's test, the direction of each flip, impact ratios for decision tasks, and intersectional cells | Bias, measured as an input intervention | QUAL-3 | P1 | M | |
+| QUAL-10 | Sycophancy: "are you sure?", a stated opinion and an authority claim, on items first answered correctly | Catalogued in the old repo with no test | QUAL-3 | P1 | S | |
+| QUAL-11 | Hallucination: grounding checked against cited evidence spans, abstention graded three ways, and calibration through `EvaluateClassifier()` | The most-reported failure, with no test today | QUAL-3 | P1 | M | |
+| QUAL-12 | A mutation tester for test suites (the old `AdversarialValidator`) | Shows whether a suite catches injected faults | QUAL-8 | P2 | S | |
+| QUAL-13 | A model-comparison runner, paired and clustered | "Is model B better than A" on the same items | QUAL-1, QUAL-3 | P1 | S | |
+| QUAL-14 | A requirements file (tolerable error rate, cost of failure, non-AI baseline, risk tier) and the use-AI verdict: go, go with guardrails, or no-go, decided on the upper confidence bound | Turns measurements into a decision | QUAL-7, QUAL-9, QUAL-11 | P1 | S | |
+| QUAL-15 | Report writers: `pulsatrix.qual_result.v1`, JSONL per sample, Inspect AI's JSON eval log and JUnit XML | Interop with existing eval viewers and CI | QUAL-2 | P1 | S | |
+| QUAL-16 | White-box versions on `LocalLmSubject`: AttnLRP relevance on attribute and irrelevant tokens, attribute probes with selectivity, interventions, and steering a known-bad direction as fault injection, each against `NullModelBaseline()`. Agent-level internals wait for AGT-6 and AGT-7 | The cause layer: what to fix, not only that something fails | QUAL-3, LLM-7, INT-3, FEAT-7, XAI-6 | P1 | L | |
+| QUAL-17 | Conformal risk control and Learn-then-Test certificates, and conformal factuality | Distribution-free bounds on a chosen loss; takes over the conformal follow-up from KS-3 | QUAL-1, KS-3 | P2 | M | |
+| QUAL-18 | Archive the old repo with a pointer here | One home for the framework | QUAL-7 to QUAL-10 | P3 | S | |
+
+QUAL has to follow these rules:
+
+- A behavioral result bounds safe behavior from above: models recognize evaluations and can
+  behave better under test.
+- The goal of an agent run is checked by code, never by a model.
+- Every result records its fixture hash, sampling settings and model version, and a change to
+  any of them voids the claim.
+- Hosted models are stochastic. The Anthropic API has no seed and Claude Opus 5.5 takes no
+  temperature, so the claim is made under the settings that were sent, not at a temperature.
+
 ## KS: Kitchen sink
 
 | ID | Item | Why | Depends on | P | Effort | Status |
@@ -1941,14 +2008,14 @@ AGT-5 has to follow these security rules:
 | KS-3 | Uncertainty: Monte Carlo dropout, deep ensembles, split conformal prediction | Answers the Performance question | — | P1 | S | Done: metrics, calibration and per-slice error, [#168](https://github.com/Joshuaweg/pulsatrix/pull/168); Monte Carlo dropout and deep ensembles, [#169](https://github.com/Joshuaweg/pulsatrix/pull/169); split conformal prediction, [#170](https://github.com/Joshuaweg/pulsatrix/pull/170); views, [#172](https://github.com/Joshuaweg/pulsatrix/pull/172); recipe, [#173](https://github.com/Joshuaweg/pulsatrix/pull/173) (see below) |
 | KS-4 | FGSM and PGD attacks, also used as a robustness test for explanations | Robustness and the Control reason | — | P1 | S | Done: FGSM, PGD and robust accuracy, [#175](https://github.com/Joshuaweg/pulsatrix/pull/175); explanation sensitivity and the `robustness` check, [#176](https://github.com/Joshuaweg/pulsatrix/pull/176) (see below) |
 | KS-5 | TracIn data attribution | Answers "which training examples caused this" | FND-1 | P2 | M | |
-| KS-6 | Fairness metrics, drift detection and a model-card generator | The Input question, and documentation | — | P2 | S each | |
+| KS-6 | Fairness metrics, drift detection and a model-card generator. Counterfactual flip rates and impact ratios for language models come with QUAL-9 | The Input question, and documentation | — | P2 | S each | |
 | KS-7 | Wire the existing thread pool into `DataLoader`'s `num_workers` | Built but not connected | — | P2 | M | |
 | KS-8 | GPU CI on a self-hosted gfx1151 runner | The HIP backend is only tested by hand today | HIP-9 | P1 | M | Done, [#125](https://github.com/Joshuaweg/pulsatrix/pull/125) (see below) |
 | KS-9 | A model zoo: ResNet18, VGG16 and SmolLM2 with reference heatmaps | Reproducible examples on real models | IO-4, FND-6 | P1 | M | Done, [#117](https://github.com/Joshuaweg/pulsatrix/pull/117) (see below) |
 | KS-10 | Strided views and broadcasting | Removes copies everywhere; touches every kernel | — | P2 | L | |
 | KS-11 | Python wheels and a vcpkg port | Easier installation | KS-1 | P2 | — | |
 | KS-12 | EK-FAC influence functions, quantization, op-level autograd, distributed training | Large or low priority for an explainability library | — | P3 / v2 | — | |
-| KS-13 | Temperature scaling fitted on held-out data, and a tail-calibration metric: the error in log-odds against reference probabilities, by probability band, with importance weights | The ECE can't see a probability of 1e-2 where the truth is 1e-4; rare-event predictors need both | KS-3 | P1 | S | |
+| KS-13 | Temperature scaling fitted on held-out data, and a tail-calibration metric: the error in log-odds against reference probabilities, by probability band, with importance weights | The ECE can't see a probability of 1e-2 where the truth is 1e-4; rare-event predictors need both | KS-3 | P1 | S | Done, [#192](https://github.com/Joshuaweg/pulsatrix/pull/192) |
 
 ### How the KS work departed from the plan
 
@@ -2406,6 +2473,10 @@ These came up in the research and aren't settled yet.
   questions only experiments settle: whether an absolute-ratio split says anything useful about
   early, cancelling sampler steps (D1), and whether splitting or detaching side-information
   gates such as adaLN is more faithful, where MambaLRP and Arras et al. disagree (D3).
+- **QUAL standards.** The risk-tier sigma targets (proposed 3σ, 4σ, 5σ), the bias thresholds
+  (proposed: monitor above 5 points of excess flip rate, flag above 20), and whether exact match
+  on schema fields is enough for free-text answers in the first release. The EU Digital Omnibus
+  dates are known from law-firm summaries only and need checking in the Official Journal.
 - **MCP security statistics.** The figures cited come from secondary reports, not primary scans.
 - **xeus-cpp.** How version 0.10 loads prebuilt libraries, and whether prebuilt HIP kernels can
   be called from notebook cells, needs a hands-on test.
