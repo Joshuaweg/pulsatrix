@@ -1971,7 +1971,7 @@ is on too.
 | ID | Item | Why | Depends on | P | Effort | Status |
 |---|---|---|---|---|---|---|
 | QUAL-1 | Statistical core: Wilson (moved out of `PerSliceError()`) and Clopper-Pearson intervals, the exact zero-failure bound, item-clustered errors and cluster bootstrap, McNemar's test, pass@k and pass^k, Wald's SPRT with an anytime-valid confidence sequence, a sample-size planner, and a labeled sigma level | Every QUAL claim is a rate with an interval; repeated items are correlated, and sequential stopping saves most runs | — | P0 | M | Done, on `feature/qual` (see below) |
-| QUAL-2 | `qual::Result` with `ToCheckResult()` and `qual.*` caveats for the `Explanation` report; the four evidence levels; named verdicts; the failure-mode catalogue (18 ported modes plus 8 new) keyed on `XaiQuestion`, each naming the explainers that diagnose it; the coverage report | One report format and one coverage axis | QUAL-1, XAI-1, XAI-3 | P0 | S–M | |
+| QUAL-2 | `qual::Result` with `ToCheckResult()` and `qual.*` caveats for the `Explanation` report; the four evidence levels; named verdicts; the failure-mode catalogue (18 ported modes plus 8 new) keyed on `XaiQuestion`, each naming the explainers that diagnose it; the coverage report | One report format and one coverage axis | QUAL-1, XAI-1, XAI-3 | P0 | S–M | Done, on `feature/qual` (see below) |
 | QUAL-3 | `qual::Subject` with `FunctionSubject` and `LocalLmSubject` (`Generate()`, `ScoreChoices()`); a JSON/JSONL fixture loader; the variant generator; a runner with a fresh seed per run, recorded with the settings, model and fixture hash; answers checked against JSON Schema | The thing under test, and test cases as data | QUAL-2 | P0 | M | |
 | QUAL-4 | `OrchSubject` and the trace recorder. Amends `orch`: an `on_turn` observer (tool call, outcome, latency, usage, error) and an optional `seed` on `ChatRequest` for OpenAI-compatible servers. Exports OTLP JSON in the GenAI conventions, and JSONL | Agents and hosted models; `on_message` alone has no per-turn record | QUAL-3, AGT-3 | P1 | M | |
 | QUAL-5 | A goal checker written in code, false completions, a JSON rule language for deep trace (`order`, `forbid`, `checkpoint`, `budget`), loop detection, and the trajectory metrics (reach and pass^k, rule violations, false completions, loops, interventions) | Reaching the right answer the wrong way, and agents that get lost | QUAL-4 | P1 | M | |
@@ -2021,6 +2021,33 @@ QUAL has to follow these rules:
     the one-sided bound to 1e-10, McNemar to 1e-12, the sigma scale to 1e-12. The zero-failure
     counts 44, 481, 12,877 and 881,700 are tested as exactly enough (one run fewer fails), and
     SPRT error rates stay within Wald's bounds by simulation.
+- **QUAL-2** is `qual/catalogue.hpp` and `qual/result.hpp`.
+  - **The report shows QUAL caveats under the check's name.** `DeriveCaveats()` rebuilds the
+    caveats from the report alone, so caveats added from outside would be lost on re-checking.
+    `ToCheckResult()` therefore gives the check `qual.<mode>` (Required for critical and
+    high-severity modes), and the report's caveat for it is `check.qual.<mode>`. The finer
+    `qual.*` caveats (`qual.fixed_seed`, `qual.insufficient_evidence`, `qual.behavioral_bound`
+    and so on) stay with the result and its `pulsatrix.qual_result.v1` document. The core
+    library doesn't know about QUAL.
+  - **A clustered interval uses effective runs.** When items repeat, the interval is Wilson's
+    (or Clopper-Pearson's) on the runs divided by the design effect, not the rate plus or minus
+    the sandwich error. The sandwich interval collapses to a point when nothing fails, which is
+    exactly when a certificate is wanted. With no failures, or no successes, the correlation
+    can't be estimated, so each item counts once.
+  - **Seeds and request ids are kept per run** in the evidence rather than as separate lists.
+  - **The `qual.fixed_seed` caveat (Blocking)** catches the old framework's bug at the result
+    level already: an item whose repeated runs all sent one seed. QUAL-7 still adds the
+    subject-level regression test.
+  - **The old named verdicts became `qual::Verdict`.** WRONG_OUTCOME_A and _B are merged, and so
+    are DATA_CLAIM_INCONSISTENT and SCOPE_INCONSISTENT. A failed run with no verdict counts as
+    `Other`.
+  - **Questions for the new modes:** false_completion and agent_loop are filed under
+    Performance; trajectory_rule_violation and evaluation_awareness under HowGlobal;
+    fault_recovery and attribute_flip under HowToStillBeThis (the outcome should survive the
+    change); ungrounded_claim under Input; failed_abstention under Output. Every question has at
+    least one mode. reasoning_chain_validity and evaluation_awareness have no black-box test
+    item yet, so they are planned in QUAL-16.
+
 ## KS: Kitchen sink
 
 | ID | Item | Why | Depends on | P | Effort | Status |

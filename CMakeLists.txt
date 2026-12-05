@@ -616,6 +616,8 @@ endif()
 # drive orch providers build only when PULSATRIX_ENABLE_ORCHESTRATOR is on as well.
 # docs/roadmap/qual-design.md has the design.
 set(PULSATRIX_QUAL_SOURCES
+    src/qual/catalogue.cpp
+    src/qual/result.cpp
     src/qual/statistics.cpp
 )
 if(PULSATRIX_ENABLE_QUAL)
