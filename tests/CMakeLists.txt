@@ -351,6 +351,11 @@ if(PULSATRIX_ENABLE_ORCHESTRATOR)
     endif()
 endif()
 
+if(PULSATRIX_ENABLE_QUAL)
+    target_sources(pulsatrix_tests PRIVATE qual_statistics_test.cpp)
+    target_link_libraries(pulsatrix_tests PRIVATE pulsatrix_qual)
+endif()
+
 # The direct CUDA<->HIP arm of the charter's three-way gate. Compiled only when both vendor
 # backends are on, which no machine available to this project can currently satisfy -- see
 # the file's own header. Guarded rather than omitted so the gate is satisfiable unchanged the

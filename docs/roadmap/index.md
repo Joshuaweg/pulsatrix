@@ -1970,7 +1970,7 @@ is on too.
 
 | ID | Item | Why | Depends on | P | Effort | Status |
 |---|---|---|---|---|---|---|
-| QUAL-1 | Statistical core: Wilson (moved out of `PerSliceError()`) and Clopper-Pearson intervals, the exact zero-failure bound, item-clustered errors and cluster bootstrap, McNemar's test, pass@k and pass^k, Wald's SPRT with an anytime-valid confidence sequence, a sample-size planner, and a labeled sigma level | Every QUAL claim is a rate with an interval; repeated items are correlated, and sequential stopping saves most runs | — | P0 | M | |
+| QUAL-1 | Statistical core: Wilson (moved out of `PerSliceError()`) and Clopper-Pearson intervals, the exact zero-failure bound, item-clustered errors and cluster bootstrap, McNemar's test, pass@k and pass^k, Wald's SPRT with an anytime-valid confidence sequence, a sample-size planner, and a labeled sigma level | Every QUAL claim is a rate with an interval; repeated items are correlated, and sequential stopping saves most runs | — | P0 | M | Done, on `feature/qual` (see below) |
 | QUAL-2 | `qual::Result` with `ToCheckResult()` and `qual.*` caveats for the `Explanation` report; the four evidence levels; named verdicts; the failure-mode catalogue (18 ported modes plus 8 new) keyed on `XaiQuestion`, each naming the explainers that diagnose it; the coverage report | One report format and one coverage axis | QUAL-1, XAI-1, XAI-3 | P0 | S–M | |
 | QUAL-3 | `qual::Subject` with `FunctionSubject` and `LocalLmSubject` (`Generate()`, `ScoreChoices()`); a JSON/JSONL fixture loader; the variant generator; a runner with a fresh seed per run, recorded with the settings, model and fixture hash; answers checked against JSON Schema | The thing under test, and test cases as data | QUAL-2 | P0 | M | |
 | QUAL-4 | `OrchSubject` and the trace recorder. Amends `orch`: an `on_turn` observer (tool call, outcome, latency, usage, error) and an optional `seed` on `ChatRequest` for OpenAI-compatible servers. Exports OTLP JSON in the GenAI conventions, and JSONL | Agents and hosted models; `on_message` alone has no per-turn record | QUAL-3, AGT-3 | P1 | M | |
@@ -1999,6 +1999,28 @@ QUAL has to follow these rules:
 - Hosted models are stochastic. The Anthropic API has no seed and Claude Opus 5.5 takes no
   temperature, so the claim is made under the settings that were sent, not at a temperature.
 
+
+### How the QUAL work departed from the plan
+
+- **QUAL-1** is `qual/statistics.hpp` in the new `pulsatrix_qual` target (`PULSATRIX_ENABLE_QUAL`,
+  installed as `pulsatrix::qual`, reported as `pulsatrix_HAS_QUAL`).
+  - **Shared helpers stay private.** Wilson's interval moved out of `PerSliceError()` into
+    `src/wilson_interval.hpp` rather than a public header, because the core can't depend on
+    QUAL. The regularized incomplete beta function moved out of `tcav.cpp` into
+    `src/incomplete_beta.hpp` for the exact intervals.
+  - **The normal quantile is now exact to machine precision.** Acklam's approximation alone was
+    off by about 1e-10, which showed up against statsmodels' Wilson intervals. One Halley step
+    on the exact CDF, as Acklam recommends, fixed it for every caller (`PerSliceError()`, the
+    Morris and Sobol intervals, QUAL). The whole CPU suite still passes.
+  - **The confidence sequence is Robbins' beta-binomial mixture**, not a betting construction.
+    For 0/1 outcomes it has a closed form, and Ville's inequality makes it valid at every sample
+    size. The test checks it after every run of 400 streams and finds misses below 5%, where
+    Wilson's interval, checked the same way, misses in more than 15%.
+  - **Checked against SciPy 1.18.1 and statsmodels 0.15.0**
+    (`tools/generate_qual_statistics_reference_values.py`): Wilson to 1e-13, Clopper-Pearson and
+    the one-sided bound to 1e-10, McNemar to 1e-12, the sigma scale to 1e-12. The zero-failure
+    counts 44, 481, 12,877 and 881,700 are tested as exactly enough (one run fewer fails), and
+    SPRT error rates stay within Wald's bounds by simulation.
 ## KS: Kitchen sink
 
 | ID | Item | Why | Depends on | P | Effort | Status |

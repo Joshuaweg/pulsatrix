@@ -125,3 +125,13 @@
  *        (orch::ToolRegistry) that checks inputs with a small JSON Schema validator
  *        (orch::ValidateJson).
  */
+
+/**
+ * @defgroup qualification Qualification Testing
+ * @brief Statistical testing of AI systems and agents, `pulsatrix::qual` (target
+ *        `pulsatrix_qual`, opt-in via `PULSATRIX_ENABLE_QUAL`). A result is a claim, "the failure
+ *        rate is at most X with confidence 1 − δ", not a pass or a fail. So far: the statistical
+ *        core (qual/statistics.hpp): rates with Wilson and Clopper-Pearson intervals, bounds for
+ *        runs with no failures, item-clustered errors, McNemar's test, pass@k and pass^k, Wald's
+ *        SPRT, an anytime-valid confidence sequence, a sample-size planner and the sigma scale.
+ */
