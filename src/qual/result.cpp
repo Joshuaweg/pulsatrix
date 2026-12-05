@@ -349,6 +349,7 @@ JsonValue ToJson(const Result& r) {
         rec.add("seed", run.seed ? JsonValue(std::to_string(*run.seed)) : JsonValue(nullptr));
         rec.add("request_id", run.request_id);
         rec.add("trace_id", run.trace_id);
+        rec.add("latency_ms", JsonValue(run.latency_ms));
         rec.add("error", run.error);
         evidence.push_back(std::move(rec));
     }

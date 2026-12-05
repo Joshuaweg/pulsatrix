@@ -617,14 +617,25 @@ endif()
 # docs/roadmap/qual-design.md has the design.
 set(PULSATRIX_QUAL_SOURCES
     src/qual/catalogue.cpp
+    src/qual/fixture.cpp
     src/qual/result.cpp
+    src/qual/runner.cpp
     src/qual/statistics.cpp
+    src/qual/subject.cpp
 )
 if(PULSATRIX_ENABLE_QUAL)
     add_library(pulsatrix_qual ${PULSATRIX_QUAL_SOURCES})
     add_library(pulsatrix::qual ALIAS pulsatrix_qual)
     set_target_properties(pulsatrix_qual PROPERTIES EXPORT_NAME qual)
     target_link_libraries(pulsatrix_qual PUBLIC pulsatrix_core)
+    # Fixtures check structured answers with the orchestrator's JSON Schema validator, which
+    # needs only json.hpp. With the orchestrator on, QUAL links it; without, QUAL compiles the
+    # validator itself, so the two never both define it.
+    if(PULSATRIX_ENABLE_ORCHESTRATOR)
+        target_link_libraries(pulsatrix_qual PUBLIC pulsatrix_orchestrator)
+    else()
+        target_sources(pulsatrix_qual PRIVATE src/orch/json_schema.cpp)
+    endif()
 endif()
 
 find_package(Doxygen QUIET)

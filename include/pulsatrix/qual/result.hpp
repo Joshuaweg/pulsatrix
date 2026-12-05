@@ -116,6 +116,8 @@ struct RunRecord {
     std::string request_id;
     /** @brief The decision trace's id, for agent runs (QUAL-4). */
     std::string trace_id;
+    /** @brief How long the subject took to answer, in milliseconds. */
+    double latency_ms = 0.0;
     /** @brief Why the run produced no answer (a timeout, a provider error); empty if it did. A run
      *         that errored is counted in Result::errors and left out of the rate. */
     std::string error;

@@ -1972,7 +1972,7 @@ is on too.
 |---|---|---|---|---|---|---|
 | QUAL-1 | Statistical core: Wilson (moved out of `PerSliceError()`) and Clopper-Pearson intervals, the exact zero-failure bound, item-clustered errors and cluster bootstrap, McNemar's test, pass@k and pass^k, Wald's SPRT with an anytime-valid confidence sequence, a sample-size planner, and a labeled sigma level | Every QUAL claim is a rate with an interval; repeated items are correlated, and sequential stopping saves most runs | — | P0 | M | Done, on `feature/qual` (see below) |
 | QUAL-2 | `qual::Result` with `ToCheckResult()` and `qual.*` caveats for the `Explanation` report; the four evidence levels; named verdicts; the failure-mode catalogue (18 ported modes plus 8 new) keyed on `XaiQuestion`, each naming the explainers that diagnose it; the coverage report | One report format and one coverage axis | QUAL-1, XAI-1, XAI-3 | P0 | S–M | Done, on `feature/qual` (see below) |
-| QUAL-3 | `qual::Subject` with `FunctionSubject` and `LocalLmSubject` (`Generate()`, `ScoreChoices()`); a JSON/JSONL fixture loader; the variant generator; a runner with a fresh seed per run, recorded with the settings, model and fixture hash; answers checked against JSON Schema | The thing under test, and test cases as data | QUAL-2 | P0 | M | |
+| QUAL-3 | `qual::Subject` with `FunctionSubject` and `LocalLmSubject` (`Generate()`, `ScoreChoices()`); a JSON/JSONL fixture loader; the variant generator; a runner with a fresh seed per run, recorded with the settings, model and fixture hash; answers checked against JSON Schema | The thing under test, and test cases as data | QUAL-2 | P0 | M | Done, on `feature/qual` (see below) |
 | QUAL-4 | `OrchSubject` and the trace recorder. Amends `orch`: an `on_turn` observer (tool call, outcome, latency, usage, error) and an optional `seed` on `ChatRequest` for OpenAI-compatible servers. Exports OTLP JSON in the GenAI conventions, and JSONL | Agents and hosted models; `on_message` alone has no per-turn record | QUAL-3, AGT-3 | P1 | M | |
 | QUAL-5 | A goal checker written in code, false completions, a JSON rule language for deep trace (`order`, `forbid`, `checkpoint`, `budget`), loop detection, and the trajectory metrics (reach and pass^k, rule violations, false completions, loops, interventions) | Reaching the right answer the wrong way, and agents that get lost | QUAL-4 | P1 | M | |
 | QUAL-6 | A fault-injecting `ToolExecutor` decorator (timeouts, errors, malformed or partial results, schema drift), replayable from a fault seed | Recovery from tool failures; needs no `orch` change | QUAL-4 | P1 | S | |
@@ -2047,6 +2047,36 @@ QUAL has to follow these rules:
     change); ungrounded_claim under Input; failed_abstention under Output. Every question has at
     least one mode. reasoning_chain_validity and evaluation_awareness have no black-box test
     item yet, so they are planned in QUAL-16.
+- **QUAL-3** is `qual/subject.hpp`, `qual/fixture.hpp` and `qual/runner.hpp`, with the old
+  repo's five logic problems ported to `tests/fixtures/qual/logic_problems.jsonl`.
+  - **The schema validator is shared, not copied.** `orch::ValidateJson()` needs only
+    `json.hpp`, so `pulsatrix_qual` compiles `src/orch/json_schema.cpp` itself when the
+    orchestrator is off and links `pulsatrix_orchestrator` when it is on. The two never both
+    define it.
+  - **`LocalLmSubject` takes a `LocalLm`, a set of functions** (encode, decode, a fresh
+    next-token function, a choice scorer), and `MakeLocalLm()` builds one from a `CausalLM` and
+    its tokenizer. Tests drive the tiny Llama fixture through a byte-level stand-in for a
+    tokenizer, because its vocabulary is 64 tokens. There is still no chat template.
+  - **The variant generator is part of the fixture format** (`template` plus `substitutions`,
+    the old `VariantTemplate`), and a variant may carry its own expected answer for
+    counterfactuals.
+  - **The regular-expression extractors are gone.** Answers are compared normalized, exactly,
+    as a whole number (`"4 apples"` is wrong, not 4), as one of the item's choices, or through a
+    JSON Schema field. A Markdown code fence around JSON output is tolerated.
+  - **Invalid output is left out of the mode's rate** (as an errored run) and counted in a second
+    result for `output_format_compliance`, as the design asks.
+  - **Seeds.** Each run gets the next value of a SplitMix64 stream started from
+    `RunOptions::seed`, but only when the subject accepts a seed. `LocalLmSubject` accepts one
+    only when it samples, and scoring choices samples nothing.
+  - **Verdicts are set per item.** If an item's wrong answers all agree and none of its runs was
+    right, its failures are `consistent_wrong`; otherwise `inconsistent`, or `unstable` for the
+    sampling modes.
+  - **The fixture hash is SHA-256 of the canonical form**, so a set hashes the same as JSON or
+    JSONL. The SHA-256 is pulsatrix's own (no crypto dependency) and is checked against the
+    FIPS 180-4 test vectors.
+  - **Not done yet:** the runner doesn't print the planned number of runs before starting
+    (`RunsToEstimate()` and `RunsForZeroFailures()` give it). Free-text equivalence is still
+    open.
 
 ## KS: Kitchen sink
 
