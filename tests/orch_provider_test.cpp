@@ -542,6 +542,85 @@ TEST(OrchToolLoopTest, ContinuesAPausedTurn) {
 
 std::string Data(const std::string& json) { return "data: " + json + "\n\n"; }
 
+TEST(OrchToolLoopTest, ReportsEachTurnToOnTurn) {
+    Harness h;
+    h.transport->script.push_back(Ok(AnthropicToolUseStream()));
+    h.transport->script.push_back(Ok(AnthropicTextStream("2 + 3 = 5.")));
+    std::vector<TurnRecord> turns;
+    ToolLoopOptions options;
+    options.on_turn = [&](const TurnRecord& t) { turns.push_back(t); };
+    (void)RunToolLoop(*h.anthropic(), AddRequest(), Add, options);
+
+    ASSERT_EQ(turns.size(), 2u);
+    EXPECT_EQ(turns[0].turn, 1);
+    ASSERT_TRUE(turns[0].response);
+    EXPECT_EQ(turns[0].response->stop_reason, StopReason::ToolUse);
+    EXPECT_EQ(turns[0].response->usage.output_tokens, 89);  // this turn's, not the sum
+    EXPECT_EQ(turns[0].response->request_id, "req_ok");
+    EXPECT_LE(turns[0].start, turns[0].end);
+    ASSERT_EQ(turns[0].tool_calls.size(), 1u);
+    const ToolCallRecord& call = turns[0].tool_calls[0];
+    EXPECT_EQ(call.call.id, "toolu_01");
+    EXPECT_EQ(call.call.name, "add");
+    EXPECT_EQ(call.outcome.content, "5");
+    EXPECT_FALSE(call.threw);
+    EXPECT_LE(turns[0].end, call.start);
+    EXPECT_EQ(turns[1].turn, 2);
+    EXPECT_TRUE(turns[1].tool_calls.empty());
+    EXPECT_EQ(turns[1].response->message.text(), "2 + 3 = 5.");
+    EXPECT_TRUE(turns[1].error.empty());
+}
+
+TEST(OrchToolLoopTest, OnTurnMarksAToolThatThrew) {
+    Harness h;
+    h.transport->script.push_back(Ok(AnthropicToolUseStream()));
+    h.transport->script.push_back(Ok(AnthropicTextStream("Sorry.")));
+    std::vector<TurnRecord> turns;
+    ToolLoopOptions options;
+    options.on_turn = [&](const TurnRecord& t) { turns.push_back(t); };
+    (void)RunToolLoop(*h.anthropic(), AddRequest(), [](const ToolCall&) -> ToolOutcome { throw std::runtime_error("broken"); }, options);
+    ASSERT_EQ(turns.at(0).tool_calls.size(), 1u);
+    EXPECT_TRUE(turns[0].tool_calls[0].threw);
+    EXPECT_TRUE(turns[0].tool_calls[0].outcome.is_error);
+    EXPECT_EQ(turns[0].tool_calls[0].outcome.content, "The tool failed: broken");
+}
+
+TEST(OrchToolLoopTest, OnTurnSeesAFailedRequestBeforeItIsRethrown) {
+    Harness h;
+    h.transport->script.push_back(Ok(AnthropicToolUseStream()));
+    h.transport->script.push_back(Error(400, R"({"type":"error","error":{"type":"invalid_request_error","message":"bad"}})"));
+    std::vector<TurnRecord> turns;
+    ToolLoopOptions options;
+    options.on_turn = [&](const TurnRecord& t) { turns.push_back(t); };
+    EXPECT_THROW((void)RunToolLoop(*h.anthropic(), AddRequest(), Add, options), ProviderError);
+    ASSERT_EQ(turns.size(), 2u);
+    EXPECT_EQ(turns[1].turn, 2);
+    EXPECT_FALSE(turns[1].response);
+    EXPECT_EQ(turns[1].error_type, "invalid_request_error");
+    EXPECT_NE(turns[1].error.find("bad"), std::string::npos);
+}
+
+TEST(OrchSeedTest, OnlyTheOpenAiCompatibleProviderSendsASeed) {
+    Harness h;
+    h.transport->script.push_back(Ok({Data(R"({"choices":[{"delta":{"content":"5"},"finish_reason":"stop"}]})"), "data: [DONE]\n\n"}));
+    h.transport->script.push_back(Ok({Data(R"({"choices":[{"delta":{"content":"5"},"finish_reason":"stop"}]})"), "data: [DONE]\n\n"}));
+    h.transport->script.push_back(Ok(AnthropicTextStream("5")));
+    ChatRequest request = AddRequest();
+    auto openai = h.openai();
+    auto anthropic = h.anthropic();
+    EXPECT_TRUE(openai->supports_seed());
+    EXPECT_FALSE(anthropic->supports_seed());
+
+    (void)openai->chat(request);
+    EXPECT_EQ(h.transport->body(0).find("seed"), nullptr);  // none unless asked
+    request.seed = 1234;
+    (void)openai->chat(request);
+    EXPECT_EQ(h.transport->body(1).find("seed")->as_int64(), 1234);
+    (void)anthropic->chat(request);
+    EXPECT_EQ(h.transport->body(2).find("seed"), nullptr);  // the API has none
+}
+
+
 TEST(OrchOpenAiTest, BuildsAChatCompletionsRequest) {
     Harness h;
     h.transport->script.push_back(Ok({Data(R"({"choices":[{"delta":{"content":"5"},"finish_reason":"stop"}]})"), "data: [DONE]\n\n"}));

@@ -79,6 +79,9 @@ public:
 
     /** @brief For example `anthropic (https://api.anthropic.com)`. */
     [[nodiscard]] virtual std::string name() const = 0;
+
+    /** @brief Whether ChatRequest::seed is sent. False unless the provider says otherwise. */
+    [[nodiscard]] virtual bool supports_seed() const { return false; }
 };
 
 /** @brief Settings for the Anthropic Messages API. */

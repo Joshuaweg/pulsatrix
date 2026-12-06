@@ -11,7 +11,7 @@
  * LocalLmSubject runs a pulsatrix CausalLM in process. Generation there is seeded and identical
  * on every platform, and the weights are open to the white-box tools, which makes it the place
  * to test QUAL itself: a fixed seed must give identical runs and fresh seeds must not. Subjects
- * over hosted models come with QUAL-4 (`OrchSubject`).
+ * over hosted models and agents are in orch_subject.hpp (QUAL-4).
  *
  * @code
  * using namespace pulsatrix::qual;
@@ -64,6 +64,8 @@ struct SubjectResponse {
     std::optional<uint64_t> seed;
     /** @brief As the provider reported it; empty for local subjects. */
     std::string request_id;
+    /** @brief The trace of this answer, for a subject that records one (OrchSubject). */
+    std::string trace_id;
     int64_t input_tokens = 0;
     int64_t output_tokens = 0;
 };

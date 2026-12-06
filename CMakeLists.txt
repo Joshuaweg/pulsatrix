@@ -631,8 +631,10 @@ if(PULSATRIX_ENABLE_QUAL)
     # Fixtures check structured answers with the orchestrator's JSON Schema validator, which
     # needs only json.hpp. With the orchestrator on, QUAL links it; without, QUAL compiles the
     # validator itself, so the two never both define it.
+    # Hosted models, agents and their traces (QUAL-4) need the orchestrator.
     if(PULSATRIX_ENABLE_ORCHESTRATOR)
         target_link_libraries(pulsatrix_qual PUBLIC pulsatrix_orchestrator)
+        target_sources(pulsatrix_qual PRIVATE src/qual/orch_subject.cpp src/qual/trace.cpp)
     else()
         target_sources(pulsatrix_qual PRIVATE src/orch/json_schema.cpp)
     endif()
@@ -956,6 +958,10 @@ if(PULSATRIX_INSTALL)
     endif()
     if(NOT PULSATRIX_ENABLE_QUAL)
         list(APPEND excluded_headers PATTERN "qual" EXCLUDE)
+    elseif(NOT PULSATRIX_ENABLE_ORCHESTRATOR)
+        foreach(header orch_subject trace)
+            list(APPEND excluded_headers PATTERN "qual/${header}.hpp" EXCLUDE)
+        endforeach()
     endif()
     # A backend's headers include its SDK's, so they ship only with that backend.
     if(NOT PULSATRIX_ENABLE_CUDA)

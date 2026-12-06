@@ -49,6 +49,7 @@ FixtureRun RunFixtures(Subject& subject, const FixtureSet& fixtures, std::string
                     r.output = response.output;
                     r.seed = response.seed;
                     r.request_id = response.request_id;
+                    r.trace_id = response.trace_id;
                     const AnswerCheck check = CheckAnswer(*item, variant, response);
                     valid = check.valid;
                     if (!check.valid) {

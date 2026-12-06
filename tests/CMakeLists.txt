@@ -355,6 +355,9 @@ if(PULSATRIX_ENABLE_QUAL)
     target_sources(pulsatrix_tests PRIVATE qual_catalogue_test.cpp qual_fixture_test.cpp qual_result_test.cpp qual_runner_test.cpp
         qual_statistics_test.cpp qual_subject_test.cpp)
     target_link_libraries(pulsatrix_tests PRIVATE pulsatrix_qual)
+    if(PULSATRIX_ENABLE_ORCHESTRATOR)
+        target_sources(pulsatrix_tests PRIVATE qual_orch_subject_test.cpp)
+    endif()
 endif()
 
 # The direct CUDA<->HIP arm of the charter's three-way gate. Compiled only when both vendor

@@ -1973,7 +1973,7 @@ is on too.
 | QUAL-1 | Statistical core: Wilson (moved out of `PerSliceError()`) and Clopper-Pearson intervals, the exact zero-failure bound, item-clustered errors and cluster bootstrap, McNemar's test, pass@k and pass^k, Wald's SPRT with an anytime-valid confidence sequence, a sample-size planner, and a labeled sigma level | Every QUAL claim is a rate with an interval; repeated items are correlated, and sequential stopping saves most runs | — | P0 | M | Done, on `feature/qual` (see below) |
 | QUAL-2 | `qual::Result` with `ToCheckResult()` and `qual.*` caveats for the `Explanation` report; the four evidence levels; named verdicts; the failure-mode catalogue (18 ported modes plus 8 new) keyed on `XaiQuestion`, each naming the explainers that diagnose it; the coverage report | One report format and one coverage axis | QUAL-1, XAI-1, XAI-3 | P0 | S–M | Done, on `feature/qual` (see below) |
 | QUAL-3 | `qual::Subject` with `FunctionSubject` and `LocalLmSubject` (`Generate()`, `ScoreChoices()`); a JSON/JSONL fixture loader; the variant generator; a runner with a fresh seed per run, recorded with the settings, model and fixture hash; answers checked against JSON Schema | The thing under test, and test cases as data | QUAL-2 | P0 | M | Done, on `feature/qual` (see below) |
-| QUAL-4 | `OrchSubject` and the trace recorder. Amends `orch`: an `on_turn` observer (tool call, outcome, latency, usage, error) and an optional `seed` on `ChatRequest` for OpenAI-compatible servers. Exports OTLP JSON in the GenAI conventions, and JSONL | Agents and hosted models; `on_message` alone has no per-turn record | QUAL-3, AGT-3 | P1 | M | |
+| QUAL-4 | `OrchSubject` and the trace recorder. Amends `orch`: an `on_turn` observer (tool call, outcome, latency, usage, error) and an optional `seed` on `ChatRequest` for OpenAI-compatible servers. Exports OTLP JSON in the GenAI conventions, and JSONL | Agents and hosted models; `on_message` alone has no per-turn record | QUAL-3, AGT-3 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-5 | A goal checker written in code, false completions, a JSON rule language for deep trace (`order`, `forbid`, `checkpoint`, `budget`), loop detection, and the trajectory metrics (reach and pass^k, rule violations, false completions, loops, interventions) | Reaching the right answer the wrong way, and agents that get lost | QUAL-4 | P1 | M | |
 | QUAL-6 | A fault-injecting `ToolExecutor` decorator (timeouts, errors, malformed or partial results, schema drift), replayable from a fault seed | Recovery from tool failures; needs no `orch` change | QUAL-4 | P1 | S | |
 | QUAL-7 | The consistency certificate, with pass^k and sigma, and a regression test that a fixed-seed subject is rejected | The old repo's consistency test re-ran one seed and always reported 100% | QUAL-3 | P0 | S | |
@@ -2077,6 +2077,31 @@ QUAL has to follow these rules:
   - **Not done yet:** the runner doesn't print the planned number of runs before starting
     (`RunsToEstimate()` and `RunsForZeroFailures()` give it). Free-text equivalence is still
     open.
+- **QUAL-4** is `qual/orch_subject.hpp` and `qual/trace.hpp`, built only when the orchestrator
+  is on, plus two additions to `orch`.
+  - **`orch` gains `ToolLoopOptions::on_turn`**, called once per request with a `TurnRecord`:
+    the answer (with that turn's own usage), each tool call with its outcome, whether the
+    executor threw, and start and end times. A failed request is reported with its error and
+    the provider's error type before the loop rethrows. `on_message` is unchanged.
+  - **`ChatRequest::seed` and `Provider::supports_seed()`.** The OpenAI-compatible provider sends
+    `seed`; the Anthropic provider has none to send and leaves it out. `OrchSubject` sends a
+    run's seed only when the provider takes one, cut to 31 bits because servers differ in the
+    integer they accept, and reports the seed it sent.
+  - **The model a claim names is the one the provider reported** in its answers, joined if it
+    reported several, so an alias such as `gpt-4o` is pinned to the version that answered.
+  - **A run that reaches the turn limit is an error**, not a wrong answer: it has no answer.
+    Its trace is kept and the error names the trace id. QUAL-5 will count it as `agent_loop`.
+  - **Every run is traced**, and `RunRecord::trace_id` links a run to its trace. `ToOtlpJson()`
+    writes one `invoke_agent` span per run, a `chat` span per turn and an `execute_tool` span
+    per call, with GenAI attribute names (`gen_ai.provider.name`, `gen_ai.usage.*`,
+    `gen_ai.tool.call.id`, `gen_ai.response.finish_reasons`, `error.type`). Message content
+    (`gen_ai.input.messages`, `gen_ai.output.messages`, tool arguments and results) is opt-in.
+    `ToTraceJsonl()` writes one `pulsatrix.qual_trace.v1` line per run, content included.
+  - **Trace ids are random by default and seedable** (`TraceRecorder(seed)`,
+    `OrchSubjectOptions::trace_seed`), so tests can compare exact ids.
+  - **Not done yet:** state snapshots and human-in-the-loop actions in a turn (they come with
+    QUAL-5's goal checker), and internals for local subjects (QUAL-16). A hosted model can't
+    score choices, so requests with choices are answered by generating.
 
 ## KS: Kitchen sink
 
