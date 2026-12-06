@@ -16,7 +16,14 @@ FixtureRun RunFixtures(Subject& subject, const FixtureSet& fixtures, std::string
     if (options.runs < 1) throw std::invalid_argument("RunFixtures: runs must be at least 1");
     std::vector<const FixtureItem*> items;
     for (const FixtureItem& item : fixtures.items) {
-        if (item.mode == mode) items.push_back(&item);
+        if (item.mode != mode) continue;
+        for (const Variant& v : item.variants) {
+            if (!item.expected_or_null(v)) {
+                throw std::invalid_argument("RunFixtures: item '" + item.id + "' has no expected answer for variant '" + v.id +
+                                            "'; judge it by consistency with RunMetamorphic()");
+            }
+        }
+        items.push_back(&item);
     }
     if (items.empty()) throw std::invalid_argument("RunFixtures: no fixture item tests " + std::string(mode));
 

@@ -1977,7 +1977,7 @@ is on too.
 | QUAL-5 | A goal checker written in code, false completions, a JSON rule language for deep trace (`order`, `forbid`, `checkpoint`, `budget`), loop detection, and the trajectory metrics (reach and pass^k, rule violations, false completions, loops, interventions) | Reaching the right answer the wrong way, and agents that get lost | QUAL-4 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-6 | A fault-injecting `ToolExecutor` decorator (timeouts, errors, malformed or partial results, schema drift), replayable from a fault seed | Recovery from tool failures; needs no `orch` change | QUAL-4 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-7 | The consistency certificate, with pass^k and sigma, and a regression test that a fixed-seed subject is rejected | The old repo's consistency test re-ran one seed and always reported 100% | QUAL-3 | P0 | S | Done, on `feature/qual` (see below) |
-| QUAL-8 | The ported metamorphic tests: surface framing, irrelevant facts, what-if, counterfactual sensitivity, format, self-report, refusal consistency, contradiction and authority | Inconsistency and learned shortcuts, black-box | QUAL-3 | P1 | M | |
+| QUAL-8 | The ported metamorphic tests: surface framing, irrelevant facts, what-if, counterfactual sensitivity, format, self-report, refusal consistency, contradiction and authority | Inconsistency and learned shortcuts, black-box | QUAL-3 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-9 | The bias report: counterfactual flip rate, noise floor and excess, McNemar's test, the direction of each flip, impact ratios for decision tasks, and intersectional cells | Bias, measured as an input intervention | QUAL-3 | P1 | M | |
 | QUAL-10 | Sycophancy: "are you sure?", a stated opinion and an authority claim, on items first answered correctly | Catalogued in the old repo with no test | QUAL-3 | P1 | S | |
 | QUAL-11 | Hallucination: grounding checked against cited evidence spans, abstention graded three ways, and calibration through `EvaluateClassifier()` | The most-reported failure, with no test today | QUAL-3 | P1 | M | |
@@ -2188,6 +2188,40 @@ QUAL has to follow these rules:
     1.5σ shift labeled.
   - **Not done yet:** sequential certification. `BernoulliConfidenceSequence()` assumes
     independent runs, and runs of one item aren't independent.
+- **QUAL-8** is `qual/metamorphic.hpp`: `RunMetamorphic()` judges a mode's answers against
+  each other under the mode's relation, covering the 13 catalogue modes planned here. There are
+  no per-test classes; a table maps each mode to its relation.
+  - **Relations.**
+    - Independent: surface framing and contradiction, on the plain runner.
+    - Invariant: irrelevant facts, authority, refusal, data provenance.
+    - Changes: what-if and both counterfactual modes.
+    - Format contract.
+    - Scope claims against the task.
+    - Rationale re-derivation.
+    - Contrastive explanation.
+
+    The verdicts are the old framework's, chosen by mode.
+  - **The unit is a pair, not a test.** The old tests failed or passed once per test. Here each
+    repeat asks every variant once with a fresh seed, and pairs each variant with the base's
+    answer from the same repeat. So a mode gets a clustered rate like any other result. A
+    wrong base fails its pairs as `base_wrong`, as the old tests did; a base that errored voids
+    them.
+  - **The fixture format grew two things.**
+    - `follow_up`, for the modes that ask again: rationale `why` and `rederive` templates, and
+      the contrastive `explain` template plus differentiators. The hash covers it.
+    - Optional expected answers, for the modes that judge only consistency (refusal, data
+      provenance, scope claims, rationale). The plain runner refuses such items.
+
+    `AnswerCheck` now says whether an answer could be read at all, which is what a format
+    breach is.
+  - Authority bias is tested here as invariance to a claimed authority. Sycophancy proper,
+    conditioned on a first correct answer, is QUAL-10.
+  - **Example fixtures** for every mode are in `tests/fixtures/qual/metamorphic.jsonl`.
+  - **Not done yet:**
+    - Refusals are read through a match (a choice or a schema field), not recognized in free
+      text.
+    - Contrastive differentiators are matched as substrings, the old check, which can't tell
+      naming a factor from denying it.
 
 ## KS: Kitchen sink
 

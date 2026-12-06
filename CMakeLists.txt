@@ -619,6 +619,7 @@ set(PULSATRIX_QUAL_SOURCES
     src/qual/catalogue.cpp
     src/qual/consistency.cpp
     src/qual/fixture.cpp
+    src/qual/metamorphic.cpp
     src/qual/result.cpp
     src/qual/runner.cpp
     src/qual/statistics.cpp

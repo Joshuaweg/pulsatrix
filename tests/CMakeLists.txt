@@ -352,7 +352,7 @@ if(PULSATRIX_ENABLE_ORCHESTRATOR)
 endif()
 
 if(PULSATRIX_ENABLE_QUAL)
-    target_sources(pulsatrix_tests PRIVATE qual_catalogue_test.cpp qual_consistency_test.cpp qual_fixture_test.cpp qual_result_test.cpp qual_runner_test.cpp
+    target_sources(pulsatrix_tests PRIVATE qual_catalogue_test.cpp qual_consistency_test.cpp qual_fixture_test.cpp qual_metamorphic_test.cpp qual_result_test.cpp qual_runner_test.cpp
         qual_statistics_test.cpp qual_subject_test.cpp)
     target_link_libraries(pulsatrix_tests PRIVATE pulsatrix_qual)
     if(PULSATRIX_ENABLE_ORCHESTRATOR)

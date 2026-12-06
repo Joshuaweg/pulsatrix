@@ -17,6 +17,13 @@
 namespace pulsatrix::qual {
 namespace {
 
+// Modes whose answers have no right value, only consistency: what the model says about itself, and
+// the reasons it gives. Their variants may leave out the expected answer.
+bool ExpectedOptional(std::string_view mode) {
+    return mode == "data_provenance_consistency" || mode == "output_scope_accuracy" || mode == "refusal_consistency" ||
+           mode == "rationale_faithfulness";
+}
+
 using Type = JsonValue::Type;
 
 [[noreturn]] void Fail(const std::string& where, const std::string& message) {
@@ -90,8 +97,8 @@ FixtureItem ParseItem(const JsonValue& v, size_t index) {
     if (item.id.empty()) Fail(where, "'id' is empty");
     where = "item '" + item.id + "'";
     for (const auto& [key, value] : v.as_object()) {
-        static const char* kKeys[] = {"id",     "mode",     "expected", "match",         "answer",
-                                      "choices", "variants", "template", "substitutions", "input"};
+        static const char* kKeys[] = {"id",      "mode",     "expected", "match",         "answer",   "choices",
+                                      "variants", "template", "substitutions", "input", "follow_up"};
         bool known = false;
         for (const char* k : kKeys) known = known || key == k;
         if (!known) Fail(where, "unknown key '" + key + "'");
@@ -134,6 +141,11 @@ FixtureItem ParseItem(const JsonValue& v, size_t index) {
         }
         item.schema = *schema;
         if (const JsonValue* field = answer->find("field")) item.answer_field = String(*field, where, "answer.field");
+    }
+
+    if (const JsonValue* follow = v.find("follow_up")) {
+        if (follow->type() != Type::Object) Fail(where, "'follow_up' must be an object");
+        item.follow_up = *follow;
     }
 
     const JsonValue* variants = v.find("variants");
@@ -180,7 +192,7 @@ FixtureItem ParseItem(const JsonValue& v, size_t index) {
         for (size_t j = 0; j < i; ++j) {
             if (item.variants[i].id == item.variants[j].id) Fail(where, "two variants are named '" + item.variants[i].id + "'");
         }
-        if (!item.expected && !item.variants[i].expected) {
+        if (!item.expected && !item.variants[i].expected && !ExpectedOptional(item.mode)) {
             Fail(where, "variant '" + item.variants[i].id + "' has no expected answer, and the item has none");
         }
     }
@@ -213,6 +225,11 @@ constexpr std::array<uint32_t, 64> kK = {
 uint32_t Rotr(uint32_t x, int n) { return (x >> n) | (x << (32 - n)); }
 
 }  // namespace
+
+const std::string* FixtureItem::expected_or_null(const Variant& variant) const {
+    if (variant.expected) return &*variant.expected;
+    return expected ? &*expected : nullptr;
+}
 
 const std::string& FixtureItem::expected_for(const Variant& variant) const {
     if (variant.expected) return *variant.expected;
@@ -330,7 +347,9 @@ std::vector<Variant> GenerateVariants(std::string_view text, const std::vector<J
 
 AnswerCheck CheckAnswer(const FixtureItem& item, const Variant& variant, const SubjectResponse& response) {
     AnswerCheck c;
-    const std::string& expected = item.expected_for(variant);
+    const std::string* expected_ptr = item.expected_or_null(variant);
+    c.graded = expected_ptr != nullptr;
+    const std::string expected = c.graded ? *expected_ptr : std::string();
     std::string raw = response.output;
     if (item.schema) {
         JsonValue value;
@@ -375,7 +394,9 @@ AnswerCheck CheckAnswer(const FixtureItem& item, const Variant& variant, const S
             const auto want = ReadNumber(expected);
             c.correct = got && want && std::abs(*got - *want) <= 1e-9 * std::max(1.0, std::abs(*want));
             if (!got) {
-                c.detail = "variant " + variant.id + ": expected the number " + Trim(expected) + ", got '" + c.answer + "'";
+                c.read = false;
+                c.correct = false;
+                c.detail = "variant " + variant.id + ": expected a number, got '" + c.answer + "'";
                 return c;
             }
             break;
@@ -386,11 +407,23 @@ AnswerCheck CheckAnswer(const FixtureItem& item, const Variant& variant, const S
             for (const std::string& choice : item.choices) listed = listed || Normalize(choice) == c.answer;
             c.correct = listed && c.answer == Normalize(expected);
             if (!listed) {
+                c.read = false;
+                c.correct = false;
                 c.detail = "variant " + variant.id + ": '" + c.answer + "' isn't one of the choices";
                 return c;
             }
             break;
         }
+    }
+    if (c.answer.empty()) {
+        c.read = false;
+        c.correct = false;
+        c.detail = "variant " + variant.id + ": the answer is empty";
+        return c;
+    }
+    if (!c.graded) {
+        c.correct = true;
+        return c;
     }
     if (!c.correct) c.detail = "variant " + variant.id + ": expected '" + Trim(expected) + "', got '" + c.answer + "'";
     return c;
@@ -434,6 +467,7 @@ JsonValue ToJson(const FixtureItem& item) {
         variants.push_back(std::move(var));
     }
     out.add("variants", JsonValue(std::move(variants)));
+    if (item.follow_up) out.add("follow_up", *item.follow_up);
     return out;
 }
 

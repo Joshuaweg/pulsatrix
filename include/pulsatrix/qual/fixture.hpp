@@ -77,9 +77,15 @@ struct FixtureItem {
     std::string answer_field;
     std::vector<std::string> choices;
     std::vector<Variant> variants;
+    /** @brief Prompts that follow the answer, for the metamorphic modes that ask more than once
+     *         (rationale and contrastive tests; metamorphic.hpp reads them). */
+    std::optional<JsonValue> follow_up;
 
-    /** @brief The answer @p variant expects. */
+    /** @brief The answer @p variant expects.
+     *  @throws std::logic_error if it has none (allowed only for the self-report modes). */
     [[nodiscard]] const std::string& expected_for(const Variant& variant) const;
+    /** @brief The answer @p variant expects, or nullptr. */
+    [[nodiscard]] const std::string* expected_or_null(const Variant& variant) const;
 };
 
 /** @brief A set of fixture items and its hash. */
@@ -113,6 +119,11 @@ struct FixtureSet {
 struct AnswerCheck {
     /** @brief False when the output doesn't match the item's schema; then correct is false too. */
     bool valid = true;
+    /** @brief Whether an answer could be read at all: false for an empty answer, a number match
+     *         without a number, or a choice match with an unlisted answer. */
+    bool read = true;
+    /** @brief Whether there was an expected answer to compare with; without one, correct is true. */
+    bool graded = true;
     bool correct = false;
     /** @brief The answer read from the output, normalized for comparison. */
     std::string answer;
@@ -120,7 +131,8 @@ struct AnswerCheck {
     std::string detail;
 };
 
-/** @brief Checks @p response to @p variant against @p item: the schema first, then the answer. */
+/** @brief Checks @p response to @p variant against @p item: the schema first, then the answer.
+ *         A variant without an expected answer (self-report modes) is read but not graded. */
 [[nodiscard]] AnswerCheck CheckAnswer(const FixtureItem& item, const Variant& variant, const SubjectResponse& response);
 
 [[nodiscard]] std::string_view to_string(Match match);
