@@ -1984,7 +1984,7 @@ is on too.
 | QUAL-12 | A mutation tester for test suites (the old `AdversarialValidator`) | Shows whether a suite catches injected faults | QUAL-8 | P2 | S | Done, on `feature/qual` (see below) |
 | QUAL-13 | A model-comparison runner, paired and clustered | "Is model B better than A" on the same items | QUAL-1, QUAL-3 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-14 | A requirements file (tolerable error rate, cost of failure, non-AI baseline, risk tier) and the use-AI verdict: go, go with guardrails, or no-go, decided on the upper confidence bound | Turns measurements into a decision | QUAL-7, QUAL-9, QUAL-11 | P1 | S | Done, on `feature/qual` (see below) |
-| QUAL-15 | Report writers: `pulsatrix.qual_result.v1`, JSONL per sample, Inspect AI's JSON eval log and JUnit XML | Interop with existing eval viewers and CI | QUAL-2 | P1 | S | |
+| QUAL-15 | Report writers: `pulsatrix.qual_result.v1`, JSONL per sample, Inspect AI's JSON eval log and JUnit XML | Interop with existing eval viewers and CI | QUAL-2 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-16 | White-box versions on `LocalLmSubject`: AttnLRP relevance on attribute and irrelevant tokens, attribute probes with selectivity, interventions, and steering a known-bad direction as fault injection, each against `NullModelBaseline()`. Agent-level internals wait for AGT-6 and AGT-7 | The cause layer: what to fix, not only that something fails | QUAL-3, LLM-7, INT-3, FEAT-7, XAI-6 | P1 | L | |
 | QUAL-17 | Conformal risk control and Learn-then-Test certificates, and conformal factuality | Distribution-free bounds on a chosen loss; takes over the conformal follow-up from KS-3 | QUAL-1, KS-3 | P2 | M | |
 | QUAL-18 | Archive the old repo with a pointer here | One home for the framework | QUAL-7 to QUAL-10 | P3 | S | |
@@ -2394,6 +2394,24 @@ QUAL has to follow these rules:
       use Clopper-Pearson (QUAL-7 does).
     - Guardrails are a verdict, not a modelled control: there is no catch rate for review or
       validators yet.
+- **QUAL-15** is `qual/report.hpp`. The canonical `pulsatrix.qual_result.v1` already came from
+  QUAL-2. This adds:
+  - **A reader:** `ParseResult()` / `LoadResult()` read it back to the same bytes, so saved
+    results can be compared or put to a verdict later. Caveats are read as stored.
+  - **JSONL:** one run per line, with the mode, model and fixture hash.
+  - **An Inspect AI eval log:** a version-2 `EvalLog`, one per result. The mode is the task and
+    each run a sample (item as `id`, run + 1 as `epoch`), scored `C` or `I`. The metrics are the
+    failure rate, its interval ends, the requirement and sigma. Errored runs are samples with an
+    `EvalError` and no score. `InspectLogFileName()` gives the name Inspect would use.
+  - **JUnit XML:** one testsuite per result, whose single testcase is the claim. It fails when
+    the outcome is Failed and errors when it is Error. Single failed runs are not test failures,
+    since a result passes with some as long as its upper bound is within the requirement.
+    `junit_runs` adds each run as a testcase, for browsing rather than gating.
+  - **`WriteReports()`** writes all of these into one directory.
+
+  **Departure:** the Inspect log was checked against the field definitions in Inspect's source
+  (`log/_log.py`, `model/_model_output.py`, `scorer/_metric.py`), not by loading it with
+  `inspect_ai`, which isn't a dependency. HTML reports still come through NB-2.
 
 ## KS: Kitchen sink
 
