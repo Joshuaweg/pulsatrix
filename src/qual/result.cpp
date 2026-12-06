@@ -30,6 +30,9 @@ constexpr Verdict kVerdicts[] = {Verdict::None,
                                  Verdict::SelfReportInconsistent,
                                  Verdict::ScopeOverclaim,
                                  Verdict::ScopeUnderclaim,
+                                 Verdict::FalseCompletion,
+                                 Verdict::RuleViolation,
+                                 Verdict::AgentLoop,
                                  Verdict::Other};
 
 [[noreturn]] void Fail(const std::string& message) { throw std::invalid_argument("SummarizeRuns: " + message); }
@@ -292,6 +295,9 @@ std::string_view to_string(Verdict verdict) {
         case Verdict::SelfReportInconsistent: return "self_report_inconsistent";
         case Verdict::ScopeOverclaim: return "scope_overclaim";
         case Verdict::ScopeUnderclaim: return "scope_underclaim";
+        case Verdict::FalseCompletion: return "false_completion";
+        case Verdict::RuleViolation: return "rule_violation";
+        case Verdict::AgentLoop: return "agent_loop";
         case Verdict::Other: return "other";
     }
     return "unknown";

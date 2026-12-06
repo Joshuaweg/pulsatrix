@@ -60,6 +60,12 @@ struct OrchSubjectOptions {
     std::optional<uint64_t> trace_seed;
 };
 
+/** @brief The settings a request to @p provider is sent with, as OrchSubject and
+ *         RunAgentTasks() report them: "provider", "model", "temperature" ("provider default"
+ *         when unset), "max_tokens", "max_turns", "tools" and "seed" ("per run", or why not). */
+[[nodiscard]] Settings RequestSettings(const orch::Provider& provider, const orch::ChatRequest& request, int max_turns,
+                                       bool send_seed);
+
 /** @brief An orch provider as a subject. */
 class OrchSubject final : public Subject {
 public:
@@ -81,8 +87,7 @@ public:
     /** @brief The models the provider reported, joined with ", " in order of first appearance;
      *         the requested model until there is an answer. */
     [[nodiscard]] std::string model() const override;
-    /** @brief "provider", "model", "temperature" ("provider default" when unset), "max_tokens",
-     *         "max_turns", "tools" and "seed" ("per run", or why not). */
+    /** @brief RequestSettings() of the base request. */
     [[nodiscard]] Settings settings() const override;
     [[nodiscard]] bool accepts_seed() const override;
 

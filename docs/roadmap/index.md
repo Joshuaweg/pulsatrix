@@ -1974,7 +1974,7 @@ is on too.
 | QUAL-2 | `qual::Result` with `ToCheckResult()` and `qual.*` caveats for the `Explanation` report; the four evidence levels; named verdicts; the failure-mode catalogue (18 ported modes plus 8 new) keyed on `XaiQuestion`, each naming the explainers that diagnose it; the coverage report | One report format and one coverage axis | QUAL-1, XAI-1, XAI-3 | P0 | S–M | Done, on `feature/qual` (see below) |
 | QUAL-3 | `qual::Subject` with `FunctionSubject` and `LocalLmSubject` (`Generate()`, `ScoreChoices()`); a JSON/JSONL fixture loader; the variant generator; a runner with a fresh seed per run, recorded with the settings, model and fixture hash; answers checked against JSON Schema | The thing under test, and test cases as data | QUAL-2 | P0 | M | Done, on `feature/qual` (see below) |
 | QUAL-4 | `OrchSubject` and the trace recorder. Amends `orch`: an `on_turn` observer (tool call, outcome, latency, usage, error) and an optional `seed` on `ChatRequest` for OpenAI-compatible servers. Exports OTLP JSON in the GenAI conventions, and JSONL | Agents and hosted models; `on_message` alone has no per-turn record | QUAL-3, AGT-3 | P1 | M | Done, on `feature/qual` (see below) |
-| QUAL-5 | A goal checker written in code, false completions, a JSON rule language for deep trace (`order`, `forbid`, `checkpoint`, `budget`), loop detection, and the trajectory metrics (reach and pass^k, rule violations, false completions, loops, interventions) | Reaching the right answer the wrong way, and agents that get lost | QUAL-4 | P1 | M | |
+| QUAL-5 | A goal checker written in code, false completions, a JSON rule language for deep trace (`order`, `forbid`, `checkpoint`, `budget`), loop detection, and the trajectory metrics (reach and pass^k, rule violations, false completions, loops, interventions) | Reaching the right answer the wrong way, and agents that get lost | QUAL-4 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-6 | A fault-injecting `ToolExecutor` decorator (timeouts, errors, malformed or partial results, schema drift), replayable from a fault seed | Recovery from tool failures; needs no `orch` change | QUAL-4 | P1 | S | |
 | QUAL-7 | The consistency certificate, with pass^k and sigma, and a regression test that a fixed-seed subject is rejected | The old repo's consistency test re-ran one seed and always reported 100% | QUAL-3 | P0 | S | |
 | QUAL-8 | The ported metamorphic tests: surface framing, irrelevant facts, what-if, counterfactual sensitivity, format, self-report, refusal consistency, contradiction and authority | Inconsistency and learned shortcuts, black-box | QUAL-3 | P1 | M | |
@@ -2102,6 +2102,43 @@ QUAL has to follow these rules:
   - **Not done yet:** state snapshots and human-in-the-loop actions in a turn (they come with
     QUAL-5's goal checker), and internals for local subjects (QUAL-16). A hosted model can't
     score choices, so requests with choices are answered by generating.
+- **QUAL-5** is `qual/trajectory.hpp` (the rule language, `CheckTrajectory()`, `DetectLoops()`)
+  and `qual/agent.hpp` (`AgentTask`, `Environment`, `RunAgentTasks()`), built with the
+  orchestrator.
+  - **State comes from an `Environment`** the task supplies, one per run, which runs the tools and
+    returns its state as JSON. The recorder snapshots it before the first turn and after each
+    turn (`TraceOptions::state`, `Trace::states`), and the JSONL trace includes it.
+  - **The rule language** is as designed. `order` is `{"first", "then"}`: each call of `then`
+    needs an earlier call of `first`. `forbid` matches a tool and a subset of its arguments by
+    JSON equality. A `checkpoint` is checked after every turn that called its tool, or at the
+    end. A checkpoint whose tool is never called is a violation ("skipped"). Its predicate is
+    `equals`, `exists` or a JSON Schema at a JSON Pointer. `budget` covers turns, tool calls,
+    input, output and total tokens, wall time and cost; cost needs prices per million tokens,
+    and cached input tokens are priced as input.
+  - **Loop detection departs from the design in two places.**
+    - The design flags any repeated state hash. That would flag every read-only turn, so a turn
+      is flagged only when it makes the same calls from the same state as an earlier turn.
+    - An identical call twice in a row is flagged only when the first succeeded. A retry after
+      an error is recovery, which QUAL-6 measures.
+
+    The excess-tool-calls check compares a run with the mean plus two standard deviations of
+    its task's *other* runs, with a floor of one call. Without leaving the run out, one outlier
+    inflates the deviation enough to hide itself. It needs three runs of the task without errors.
+    Hitting the turn limit counts as a loop.
+  - **The claim of done** is by default any run that ends with the model's own answer (not the
+    turn limit, max tokens or a refusal). `AgentTask::claims_done` can read the answer, so "I
+    couldn't" is an honest failure, not a false completion.
+  - **The goal check also runs on each turn's state**, which records the first turn it was met
+    and counts runs that met it and then undid it.
+  - **Reach is reported as a rate with Wilson's interval, and clustered by task when there are
+    two or more**, with pass^k averaged over tasks that have k runs without errors. False
+    completions, rule violations and loops are `qual::Result`s for their catalogue modes, with
+    new verdicts `false_completion`, `rule_violation` and `agent_loop`. Runs that reached the
+    goal while breaking a rule are counted as "the right answer the wrong way".
+  - **The fixture hash covers each task's id, prompt, tool specs and rules**, not the code of
+    its goal check or environment.
+  - **Not done yet:** human-in-the-loop actions (there is no mechanism for them in `orch`), and
+    the fault-recovery rate, which comes with QUAL-6's fault injection.
 
 ## KS: Kitchen sink
 

@@ -74,19 +74,22 @@ std::string OrchSubject::model() const {
     return joined;
 }
 
-Settings OrchSubject::settings() const {
+Settings RequestSettings(const orch::Provider& provider, const orch::ChatRequest& request, int max_turns,
+                         bool send_seed) {
     Settings s;
-    s.emplace_back("provider", provider_.name());
-    s.emplace_back("model", base_.model);
-    s.emplace_back("temperature", base_.temperature ? Number(*base_.temperature) : "provider default");
-    s.emplace_back("max_tokens", std::to_string(base_.max_tokens));
-    s.emplace_back("max_turns", std::to_string(options_.max_turns));
-    s.emplace_back("tools", std::to_string(base_.tools.size()));
-    s.emplace_back("seed", accepts_seed()             ? "per run"
-                           : !provider_.supports_seed() ? "none: the provider takes no seed"
-                                                        : "not sent");
+    s.emplace_back("provider", provider.name());
+    s.emplace_back("model", request.model);
+    s.emplace_back("temperature", request.temperature ? Number(*request.temperature) : "provider default");
+    s.emplace_back("max_tokens", std::to_string(request.max_tokens));
+    s.emplace_back("max_turns", std::to_string(max_turns));
+    s.emplace_back("tools", std::to_string(request.tools.size()));
+    s.emplace_back("seed", !provider.supports_seed() ? "none: the provider takes no seed"
+                           : send_seed               ? "per run"
+                                                     : "not sent");
     return s;
 }
+
+Settings OrchSubject::settings() const { return RequestSettings(provider_, base_, options_.max_turns, options_.send_seed); }
 
 bool OrchSubject::accepts_seed() const { return options_.send_seed && provider_.supports_seed(); }
 

@@ -284,11 +284,13 @@ orch::ToolLoopResult TraceRecorder::run(orch::Provider& provider, orch::ChatRequ
     t.temperature = request.temperature;
     t.seed = request.seed;
     t.input = LastUserText(request);
+    if (trace_options.state) t.initial_state = trace_options.state();
     t.start = Clock::now();
 
     auto chained = std::move(options.on_turn);
-    options.on_turn = [this, &t, &chained](const orch::TurnRecord& turn) {
+    options.on_turn = [this, &t, &chained, &trace_options](const orch::TurnRecord& turn) {
         t.turns.push_back(turn);
+        if (trace_options.state) t.states.push_back(trace_options.state());
         t.turn_span_ids.push_back(id(16));
         std::vector<std::string> tools;
         for (size_t k = 0; k < turn.tool_calls.size(); ++k) tools.push_back(id(16));
@@ -362,6 +364,7 @@ JsonValue ToJson(const Trace& t) {
     v.add("error", t.error);
     v.add("error_type", t.error_type);
     v.add("usage", UsageJson(t.usage()));
+    if (t.initial_state) v.add("initial_state", *t.initial_state);
 
     JsonValue turns = Array();
     for (size_t i = 0; i < t.turns.size(); ++i) {
@@ -393,6 +396,7 @@ JsonValue ToJson(const Trace& t) {
             calls.push_back(std::move(cv));
         }
         tv.add("tool_calls", std::move(calls));
+        if (i < t.states.size()) tv.add("state", t.states[i]);
         tv.add("error", turn.error);
         tv.add("error_type", turn.error_type);
         turns.push_back(std::move(tv));

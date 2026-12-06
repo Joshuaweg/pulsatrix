@@ -81,6 +81,12 @@ enum class Verdict {
     ScopeOverclaim,
     /// The model claimed it couldn't do a task and then did it.
     ScopeUnderclaim,
+    /// An agent claimed the task done and the goal check in code says it isn't (QUAL-5).
+    FalseCompletion,
+    /// An agent's path broke a trajectory rule; RunRecord::detail names it (QUAL-5).
+    RuleViolation,
+    /// An agent repeated itself without progress, or ran out of turns (QUAL-5).
+    AgentLoop,
     /// A failure none of the above names; RunRecord::detail says what.
     Other
 };

@@ -28,6 +28,7 @@
 
 #include <chrono>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <string>
 #include <vector>
@@ -61,6 +62,10 @@ struct Trace {
     std::chrono::system_clock::time_point end;
     /** @brief The turns, as orch::ToolLoopOptions::on_turn reported them. */
     std::vector<orch::TurnRecord> turns;
+    /** @brief The environment's state before the first turn and after each turn, when the run
+     *         had a state snapshot (TraceOptions::state); empty otherwise. */
+    std::optional<JsonValue> initial_state;
+    std::vector<JsonValue> states;
     /** @brief The span id of each turn, and of each tool call within it. */
     std::vector<std::string> turn_span_ids;
     std::vector<std::vector<std::string>> tool_span_ids;
@@ -82,6 +87,10 @@ struct Trace {
 struct TraceOptions {
     std::string agent = "agent";
     Settings attributes;
+    /** @brief Snapshots the state of the environment the tools act on. Called before the first
+     *         request and after each turn, its results kept in Trace::initial_state and
+     *         Trace::states. */
+    std::function<JsonValue()> state;
 };
 
 /** @brief Runs tool loops and keeps their traces. */
