@@ -1987,7 +1987,7 @@ is on too.
 | QUAL-15 | Report writers: `pulsatrix.qual_result.v1`, JSONL per sample, Inspect AI's JSON eval log and JUnit XML | Interop with existing eval viewers and CI | QUAL-2 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-16 | White-box versions on `LocalLmSubject`: AttnLRP relevance on attribute and irrelevant tokens, attribute probes with selectivity, interventions, and steering a known-bad direction as fault injection, each against `NullModelBaseline()`. Agent-level internals wait for AGT-6 and AGT-7 | The cause layer: what to fix, not only that something fails | QUAL-3, LLM-7, INT-3, FEAT-7, XAI-6 | P1 | L | Done, on `feature/qual` (see below) |
 | QUAL-17 | Conformal risk control and Learn-then-Test certificates, and conformal factuality | Distribution-free bounds on a chosen loss; takes over the conformal follow-up from KS-3 | QUAL-1, KS-3 | P2 | M | Done, on `feature/qual` (see below) |
-| QUAL-18 | Archive the old repo with a pointer here | One home for the framework | QUAL-7 to QUAL-10 | P3 | S | |
+| QUAL-18 | Archive the old repo with a pointer here | One home for the framework | QUAL-7 to QUAL-10 | P3 | S | In progress: the migration guide is on `feature/qual`; archiving waits for QUAL on master (see below) |
 
 QUAL has to follow these rules:
 
@@ -2482,6 +2482,12 @@ QUAL has to follow these rules:
       acceptable one.
     - Partial factuality levels.
     - RAPS.
+- **QUAL-18** adds [Coming from the AI Testing Framework](qual-migration.md), which maps each
+  old class, extractor and tool to its `pulsatrix::qual` counterpart and lists what changed.
+  - The old repo's pointer banner is drafted (a README notice that links the guide and warns
+    that its fixed-seed consistency numbers were wrong).
+  - Archiving waits until QUAL is on Pulsatrix's public master. Until then the pointer would
+    lead to code nobody can see.
 
 ## KS: Kitchen sink
 
