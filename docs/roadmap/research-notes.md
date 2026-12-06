@@ -588,6 +588,7 @@ ExAI knowledge base.
 - **QUAL-8, QUAL-12, metamorphic and mutation testing.** METAL (arXiv 2312.06056, ICST 2024) [V, abstract]. Meta's ACH, LLM-generated mutants (arXiv 2501.12862) [V, abstract].
 - **QUAL-16, white-box.** Hewitt and Liang 2019: probe selectivity against control tasks, already in INT-3 [V]. A probe shows information is present, not used (Elazar et al. 2021) [V].
   - **Falsifier:** AttnLRP relevance on attribute tokens is no higher on the trained model than under `NullModelBaseline()`.
+  - **Result (QUAL-16):** not falsified. On SmolLM2-135M the country token's share is 0.284 against 0.098 over 5 null draws, with interval [0.144, 0.221]. Against a single null draw an untrained model also came out "above null", so the comparison uses several draws.
 - **QUAL-17, conformal.** Quach et al., conformal language modeling, arXiv 2306.10193 [V]. Mohri and Hashimoto, conformal factuality, arXiv 2402.10978 [V]. Angelopoulos et al., conformal risk control, arXiv 2208.02814, and Learn-then-Test, arXiv 2110.01052 [V]. The guarantees are marginal and need exchangeability [V].
 - **Regulation.**
   - EU AI Act, Regulation (EU) 2024/1689: Art. 9, 10, 12, 15 and Annex IV [V].

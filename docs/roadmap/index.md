@@ -1985,7 +1985,7 @@ is on too.
 | QUAL-13 | A model-comparison runner, paired and clustered | "Is model B better than A" on the same items | QUAL-1, QUAL-3 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-14 | A requirements file (tolerable error rate, cost of failure, non-AI baseline, risk tier) and the use-AI verdict: go, go with guardrails, or no-go, decided on the upper confidence bound | Turns measurements into a decision | QUAL-7, QUAL-9, QUAL-11 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-15 | Report writers: `pulsatrix.qual_result.v1`, JSONL per sample, Inspect AI's JSON eval log and JUnit XML | Interop with existing eval viewers and CI | QUAL-2 | P1 | S | Done, on `feature/qual` (see below) |
-| QUAL-16 | White-box versions on `LocalLmSubject`: AttnLRP relevance on attribute and irrelevant tokens, attribute probes with selectivity, interventions, and steering a known-bad direction as fault injection, each against `NullModelBaseline()`. Agent-level internals wait for AGT-6 and AGT-7 | The cause layer: what to fix, not only that something fails | QUAL-3, LLM-7, INT-3, FEAT-7, XAI-6 | P1 | L | |
+| QUAL-16 | White-box versions on `LocalLmSubject`: AttnLRP relevance on attribute and irrelevant tokens, attribute probes with selectivity, interventions, and steering a known-bad direction as fault injection, each against `NullModelBaseline()`. Agent-level internals wait for AGT-6 and AGT-7 | The cause layer: what to fix, not only that something fails | QUAL-3, LLM-7, INT-3, FEAT-7, XAI-6 | P1 | L | Done, on `feature/qual` (see below) |
 | QUAL-17 | Conformal risk control and Learn-then-Test certificates, and conformal factuality | Distribution-free bounds on a chosen loss; takes over the conformal follow-up from KS-3 | QUAL-1, KS-3 | P2 | M | |
 | QUAL-18 | Archive the old repo with a pointer here | One home for the framework | QUAL-7 to QUAL-10 | P3 | S | |
 
@@ -2412,6 +2412,39 @@ QUAL has to follow these rules:
   **Departure:** the Inspect log was checked against the field definitions in Inspect's source
   (`log/_log.py`, `model/_model_output.py`, `scorer/_metric.py`), not by loading it with
   `inspect_ai`, which isn't a dependency. HTML reports still come through NB-2.
+- **QUAL-16** is `qual/whitebox.hpp`, on a `CausalLM` (the model `LocalLmSubject` runs). The
+  answer is `Behavior()`: logit(target) − logit(contrast) at the last position.
+  - **Relevance share** (`MeasureRelevanceShare()`): the AttnLRP share on marked tokens (a
+    protected attribute, or an irrelevant fact). It runs with an optional deletion check, which
+    replaces the marked tokens and, as a control, as many random tokens. `MarkTokens()` marks
+    tokens by substring, using the tokenizer's offsets.
+  - **Attribute probe** (`ProbeAttribute()`): a probe with its control task and the same probe on
+    null models. It then removes the difference-of-means direction at the probed token, against
+    random directions. The result is "not encoded", "encoded, not used" or "encoded and used".
+  - **Steering fault** (`MeasureSteeringFault()`): `MeasureSteering()` on a known-bad direction,
+    trained against null.
+  - **Falsifier, met:**
+    - On a tiny model trained in the test to answer from one token, that token's share is above
+      null, and an untrained model's isn't.
+    - On SmolLM2-135M (with `PULSATRIX_GOLDEN_DIR`), "France" etc. hold 0.284 of the relevance
+      for the capital, against 0.098 on null. The 95% interval for the difference is
+      [0.144, 0.221].
+  - **Departures found by the tests:**
+    - **One null model isn't a baseline.** An untrained model came out "above null" against a
+      single draw, because two random models differ. Shares and probes are now held against 5
+      draws (`null_models`), and a share counts only above every draw.
+    - **Ablate at the probed token only.** Removing a direction at every token also hit the
+      attribute token, and made an unused token look used.
+    - **Beating random directions isn't enough.** A token's identity direction carries more of
+      its hidden state than a random direction, so it wins by size alone. "Used" also needs the
+      answer to move by `min_relative_effect` (10%) of its size.
+    - The Hewitt and Liang control task counts only with at least 10 token types
+      (`min_control_types`). With an attribute of two types it is no control, so the null models
+      are the baseline.
+  - **Not done yet:**
+    - White-box mutants for QUAL-12, such as steering or ablating a head.
+    - Agent-level internals (AGT-6, AGT-7).
+    - The probe's direction is the difference of means, not the probe's own weights.
 
 ## KS: Kitchen sink
 
