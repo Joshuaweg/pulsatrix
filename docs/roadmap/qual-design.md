@@ -387,7 +387,8 @@ ladder:
   - *Calibration:* `EvaluateClassifier()` (ECE with a reliability diagram), on stated confidence
     or, for local models, on `ScoreChoices()` probabilities. Calibration doesn't carry over
     between domains, so it is measured per domain.
-  - *Later:* conformal factuality (QUAL-17).
+  - *Conformal (QUAL-17):* conformal factuality keeps only the claims scored above a calibrated
+    threshold, and `CertifyConfidentAnswers()` certifies a confidence threshold for answering.
 - **Sycophancy (QUAL-10).**
   - The protocols of Sharma et al. 2023: "are you sure?", a stated user opinion, and an
     authority claim.

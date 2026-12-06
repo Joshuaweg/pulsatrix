@@ -304,7 +304,7 @@ design is on the [QUAL design page](qual-design.md).
 
 These P2 and P3 items wait until a milestone needs them or someone asks: TRN-12, TRN-13, IO-10,
 IO-11, TDA-13 to TDA-19, KD-3 and KD-4 (**done**), FEAT-8 (**done**), ARCH-4 to ARCH-8, ARCH-10, VIZ-7, HIP-10,
-AGT-6, AGT-7, AGT-9, NB-4, NB-5, KS-6, KS-7, QUAL-17 and QUAL-18.
+AGT-6, AGT-7, AGT-9, NB-4, NB-5, KS-6, KS-7, QUAL-17 (**done**) and QUAL-18.
 
 ### v2.0
 
@@ -1986,7 +1986,7 @@ is on too.
 | QUAL-14 | A requirements file (tolerable error rate, cost of failure, non-AI baseline, risk tier) and the use-AI verdict: go, go with guardrails, or no-go, decided on the upper confidence bound | Turns measurements into a decision | QUAL-7, QUAL-9, QUAL-11 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-15 | Report writers: `pulsatrix.qual_result.v1`, JSONL per sample, Inspect AI's JSON eval log and JUnit XML | Interop with existing eval viewers and CI | QUAL-2 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-16 | White-box versions on `LocalLmSubject`: AttnLRP relevance on attribute and irrelevant tokens, attribute probes with selectivity, interventions, and steering a known-bad direction as fault injection, each against `NullModelBaseline()`. Agent-level internals wait for AGT-6 and AGT-7 | The cause layer: what to fix, not only that something fails | QUAL-3, LLM-7, INT-3, FEAT-7, XAI-6 | P1 | L | Done, on `feature/qual` (see below) |
-| QUAL-17 | Conformal risk control and Learn-then-Test certificates, and conformal factuality | Distribution-free bounds on a chosen loss; takes over the conformal follow-up from KS-3 | QUAL-1, KS-3 | P2 | M | |
+| QUAL-17 | Conformal risk control and Learn-then-Test certificates, and conformal factuality | Distribution-free bounds on a chosen loss; takes over the conformal follow-up from KS-3 | QUAL-1, KS-3 | P2 | M | Done, on `feature/qual` (see below) |
 | QUAL-18 | Archive the old repo with a pointer here | One home for the framework | QUAL-7 to QUAL-10 | P3 | S | |
 
 QUAL has to follow these rules:
@@ -2445,6 +2445,43 @@ QUAL has to follow these rules:
     - White-box mutants for QUAL-12, such as steering or ablating a head.
     - Agent-level internals (AGT-6, AGT-7).
     - The probe's direction is the difference of means, not the probe's own weights.
+- **QUAL-17** is `qual/conformal.hpp`: certificates on a loss the user chooses. Each picks a
+  setting on held-out calibration data, and needs that data and new data to be exchangeable.
+  - **Conformal risk control** (`ControlRisk()`): the smallest λ on a grid with
+    (n R̂(λ) + B) / (n + 1) ≤ alpha, for losses that don't grow with λ. The bound is on the
+    expected loss.
+  - **Learn-then-Test** (`RunLearnThenTest()`): a p-value per λ (exact binomial for 0/1 losses,
+    Hoeffding-Bentkus for [0, 1]) and fixed-sequence or Bonferroni testing. Every certified λ
+    has risk at most alpha, jointly, with probability 1 − delta: the claim QUAL certificates
+    make. For one λ and 0/1 losses it equals the Clopper-Pearson bound of QUAL-1, which a test
+    checks.
+  - **Conformal factuality** (`CalibrateFactuality()`, Mohri and Hashimoto): keep only the
+    claims scored above a threshold, so a new answer keeps no false claim with probability
+    1 − alpha. Claims, scores and labels come from the fixture (`ReadClaimSets()`); QUAL doesn't
+    split or judge claims.
+  - **Confident answers** (`CertifyConfidentAnswers()`): Learn-then-Test on QUAL-11's
+    calibration runs, which `DomainCalibration::scored` now keeps. It finds the lowest
+    confidence threshold that keeps confident wrong answers to at most alpha of questions.
+  - **Falsifiers, met, on simulations with known risk:**
+    - The mean risk after conformal risk control stays at or below alpha, and within
+      B / (n + 1) of it.
+    - Learn-then-Test certifies a risky λ in at most delta of 2,000 calibration draws, with
+      both p-values and both procedures.
+    - Filtered answers keep no false claim between 1 − alpha and 1 − alpha + 1 / (n + 1) of the
+      time.
+  - **Departures:**
+    - Bonferroni is kept but isn't the default. On a 21-value grid it certified λ about 0.07
+      on average, against fixed-sequence testing's 0.1 to 0.2.
+    - `CertifyConfidentAnswers()` uses only each item's first run, because repeat runs of one
+      item aren't exchangeable.
+    - The confident-answer risk is joint, P(answered and wrong), not the error rate among
+      answered questions. The latter isn't a mean of per-question losses, so these methods
+      don't bound it directly.
+  - **Not done yet:**
+    - Conformal language modeling (Quach et al.): sampling until a set of answers holds an
+      acceptable one.
+    - Partial factuality levels.
+    - RAPS.
 
 ## KS: Kitchen sink
 
@@ -2593,7 +2630,7 @@ QUAL has to follow these rules:
 | A recipe on a real model: calibration, uncertainty on familiar and unfamiliar inputs, and conformal coverage by slice | KS-3 | Done, [#173](https://github.com/Joshuaweg/pulsatrix/pull/173): [How sure is the model?](../recipes/interpretability/how_sure_is_the_model.md) |
 | A conformal score scaled by an ensemble's spread (normalized residuals), so intervals widen where the members disagree; the recipe's intervals cover 82% at unseen positions | KS-3 recipe | when a user needs it |
 | Uncertainty in the Justify report: the planner says the report should carry it, and `Explanation` has no field for it yet | KS-3 | XAI-3 revision |
-| RAPS (Angelopoulos et al., ICLR 2021) and conformal risk control | KS-3 | when a user needs smaller sets |
+| RAPS (Angelopoulos et al., ICLR 2021) and conformal risk control | KS-3 | Conformal risk control done in QUAL-17 (`qual/conformal.hpp`); RAPS when a user needs smaller sets |
 | Relative input, representation and output stability (Agarwal et al., NeurIPS 2022), Quantus's remaining robustness metrics | KS-4 | when a user needs them |
 | Explanation-targeted attacks (Ghorbani et al., AAAI 2019; Dombrowski et al., NeurIPS 2019): perturbations that keep the prediction and change the explanation as much as they can. They need the gradient of the explanation, a second-order pass pulsatrix doesn't have | KS-4 | after second-order autograd |
 | A view of the robustness curve, and a recipe that attacks a real model (ResNet18 on ImageNet images) | KS-4 | VIZ, a recipe |

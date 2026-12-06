@@ -590,6 +590,8 @@ ExAI knowledge base.
   - **Falsifier:** AttnLRP relevance on attribute tokens is no higher on the trained model than under `NullModelBaseline()`.
   - **Result (QUAL-16):** not falsified. On SmolLM2-135M the country token's share is 0.284 against 0.098 over 5 null draws, with interval [0.144, 0.221]. Against a single null draw an untrained model also came out "above null", so the comparison uses several draws.
 - **QUAL-17, conformal.** Quach et al., conformal language modeling, arXiv 2306.10193 [V]. Mohri and Hashimoto, conformal factuality, arXiv 2402.10978 [V]. Angelopoulos et al., conformal risk control, arXiv 2208.02814, and Learn-then-Test, arXiv 2110.01052 [V]. The guarantees are marginal and need exchangeability [V].
+  - **Falsifier:** on simulated losses with known risk, the risk after control exceeds alpha on average, Learn-then-Test certifies a risky λ in more than delta of calibration draws, or filtered answers keep a false claim more than alpha of the time.
+  - **Result (QUAL-17):** not falsified. Conformal risk control: mean risk at most alpha + 0.003 over 4,000 draws (n = 50). Learn-then-Test: false certificates at most delta + 0.02 over 2,000 draws, for both p-values and both procedures. Factuality: no false claim kept in 1 − alpha to 1 − alpha + 1/(n + 1) of answers over 400 draws. Bonferroni had about half the power of fixed-sequence testing on a 21-value grid.
 - **Regulation.**
   - EU AI Act, Regulation (EU) 2024/1689: Art. 9, 10, 12, 15 and Annex IV [V].
   - The Digital Omnibus on AI, reported as Regulation (EU) 2026/1744 (2026-07-24): Annex III high-risk obligations from 2027-12-02, Annex I from 2028-08-02 [C, law-firm summaries; check the Official Journal].

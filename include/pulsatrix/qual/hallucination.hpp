@@ -104,6 +104,14 @@ struct CalibrationOptions {
     std::optional<double> max_ece;
 };
 
+/** @brief One scored calibration run: the confidence the model put in its answer, and whether
+ *         the answer was right. CertifyConfidentAnswers() (conformal.hpp) takes these. */
+struct ConfidenceRun {
+    std::string item;
+    double confidence = 0.0;
+    bool correct = false;
+};
+
 /** @brief One domain's calibration. */
 struct DomainCalibration {
     std::string domain;
@@ -122,6 +130,8 @@ struct DomainCalibration {
     std::optional<Interval> ece_interval;
     /** @brief With max_ece: whether the interval's upper end (or the ECE, without one) is within it. */
     std::optional<bool> within;
+    /** @brief The scored runs, in the order they ran (not in the JSON). */
+    std::vector<ConfidenceRun> scored;
 };
 
 /** @brief RunCalibration()'s report. */

@@ -627,6 +627,7 @@ set(PULSATRIX_QUAL_SOURCES
     src/qual/compare.cpp
     src/qual/verdict.cpp
     src/qual/whitebox.cpp
+    src/qual/conformal.cpp
     src/qual/report.cpp
     src/qual/result.cpp
     src/qual/runner.cpp

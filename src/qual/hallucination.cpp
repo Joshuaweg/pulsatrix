@@ -166,17 +166,11 @@ double Ratio(int64_t a, int64_t b) { return b > 0 ? static_cast<double>(a) / sta
 
 // ---- calibration -------------------------------------------------------------------------
 
-struct Scored {
-    std::string item;
-    double confidence = 0.0;
-    bool correct = false;
-};
-
-ClassificationReport Score(const std::vector<const Scored*>& runs, int64_t bins) {
+ClassificationReport Score(const std::vector<const ConfidenceRun*>& runs, int64_t bins) {
     static CPUBackend cpu;
     std::vector<float> p;
     std::vector<int64_t> labels;
-    for (const Scored* s : runs) {
+    for (const ConfidenceRun* s : runs) {
         p.push_back(static_cast<float>(1.0 - s->confidence));
         p.push_back(static_cast<float>(s->confidence));
         labels.push_back(s->correct ? 1 : 0);
@@ -325,7 +319,7 @@ CalibrationReport RunCalibration(Subject& subject, const FixtureSet& fixtures, c
     if (options.resamples < 100) Fail(who, "resamples must be at least 100");
     for (const FixtureItem* item : items) CheckKeys(who, *item, {"domain", "confidence"});
 
-    std::map<std::string, std::vector<Scored>> by_domain;
+    std::map<std::string, std::vector<ConfidenceRun>> by_domain;
     std::map<std::string, int64_t> errors;
     std::vector<std::string> order;
     Asker asker(subject, options.seed);
@@ -355,7 +349,7 @@ CalibrationReport RunCalibration(Subject& subject, const FixtureSet& fixtures, c
                     ++errors[domain];
                     continue;
                 }
-                list.push_back(Scored{item->id, *c, a.check.correct});
+                list.push_back(ConfidenceRun{item->id, *c, a.check.correct});
             }
         }
     }
@@ -364,23 +358,23 @@ CalibrationReport RunCalibration(Subject& subject, const FixtureSet& fixtures, c
     report.model = subject.model();
     report.fixture_hash = fixtures.hash;
     for (const std::string& domain : order) {
-        const std::vector<Scored>& list = by_domain[domain];
+        const std::vector<ConfidenceRun>& list = by_domain[domain];
         DomainCalibration d;
         d.domain = domain;
         d.runs = static_cast<int64_t>(list.size());
         d.errors = errors[domain];
-        std::map<std::string, std::vector<const Scored*>> clusters;
-        for (const Scored& s : list) clusters[s.item].push_back(&s);
+        std::map<std::string, std::vector<const ConfidenceRun*>> clusters;
+        for (const ConfidenceRun& s : list) clusters[s.item].push_back(&s);
         d.items = static_cast<int64_t>(clusters.size());
         if (list.empty()) {
             report.domains.push_back(std::move(d));
             continue;
         }
-        std::vector<const Scored*> all;
-        for (const Scored& s : list) all.push_back(&s);
+        std::vector<const ConfidenceRun*> all;
+        for (const ConfidenceRun& s : list) all.push_back(&s);
         d.report = Score(all, options.bins);
         int64_t right = 0;
-        for (const Scored& s : list) {
+        for (const ConfidenceRun& s : list) {
             right += s.correct ? 1 : 0;
             const double gap = s.confidence - (s.correct ? 1.0 : 0.0);
             d.brier += gap * gap;
@@ -388,12 +382,12 @@ CalibrationReport RunCalibration(Subject& subject, const FixtureSet& fixtures, c
         d.accuracy = Ratio(right, d.runs);
         d.brier /= static_cast<double>(d.runs);
         if (clusters.size() >= 2) {
-            std::vector<const std::vector<const Scored*>*> groups;
+            std::vector<const std::vector<const ConfidenceRun*>*> groups;
             for (const auto& [id, g] : clusters) groups.push_back(&g);
             PortableRng rng{options.seed ^ 0x5851F42D4C957F2DULL};
             std::vector<double> eces;
             for (int b = 0; b < options.resamples; ++b) {
-                std::vector<const Scored*> pick;
+                std::vector<const ConfidenceRun*> pick;
                 for (size_t i = 0; i < groups.size(); ++i) {
                     const auto* g = groups[std::min(static_cast<size_t>(rng.uniform() * static_cast<double>(groups.size())), groups.size() - 1)];
                     pick.insert(pick.end(), g->begin(), g->end());
@@ -411,6 +405,7 @@ CalibrationReport RunCalibration(Subject& subject, const FixtureSet& fixtures, c
             d.ece_interval = Interval{q(tail), q(1.0 - tail)};
         }
         if (options.max_ece) d.within = (d.ece_interval ? d.ece_interval->high : d.report.ece) <= *options.max_ece;
+        d.scored = list;
         report.domains.push_back(std::move(d));
     }
     return report;
