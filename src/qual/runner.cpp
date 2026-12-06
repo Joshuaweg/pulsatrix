@@ -56,6 +56,7 @@ FixtureRun RunFixtures(Subject& subject, const FixtureSet& fixtures, std::string
                         r.error = "invalid output: " + check.detail;
                     } else {
                         r.failed = !check.correct;
+                        r.answer = check.answer;
                         r.detail = check.detail;
                         if (check.correct) {
                             any_correct = true;

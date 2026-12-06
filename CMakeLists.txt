@@ -617,6 +617,7 @@ endif()
 # docs/roadmap/qual-design.md has the design.
 set(PULSATRIX_QUAL_SOURCES
     src/qual/catalogue.cpp
+    src/qual/consistency.cpp
     src/qual/fixture.cpp
     src/qual/result.cpp
     src/qual/runner.cpp

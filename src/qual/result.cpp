@@ -350,6 +350,7 @@ JsonValue ToJson(const Result& r) {
             {"run", JsonValue(run.run)},
             {"input", run.input},
             {"output", run.output},
+            {"answer", run.answer},
             {"failed", run.failed},
             {"verdict", std::string(to_string(run.verdict))},
             {"detail", run.detail},

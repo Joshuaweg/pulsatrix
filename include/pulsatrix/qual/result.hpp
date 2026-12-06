@@ -114,6 +114,9 @@ struct RunRecord {
     int64_t run = 0;
     std::string input;
     std::string output;
+    /** @brief The answer read from the output and normalized for comparison, when it was read
+     *         (fixture runs); empty otherwise. */
+    std::string answer;
     bool failed = false;
     Verdict verdict = Verdict::None;
     /** @brief What was expected and what came back, or what Verdict::Other means here. */

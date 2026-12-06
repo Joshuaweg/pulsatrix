@@ -1976,7 +1976,7 @@ is on too.
 | QUAL-4 | `OrchSubject` and the trace recorder. Amends `orch`: an `on_turn` observer (tool call, outcome, latency, usage, error) and an optional `seed` on `ChatRequest` for OpenAI-compatible servers. Exports OTLP JSON in the GenAI conventions, and JSONL | Agents and hosted models; `on_message` alone has no per-turn record | QUAL-3, AGT-3 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-5 | A goal checker written in code, false completions, a JSON rule language for deep trace (`order`, `forbid`, `checkpoint`, `budget`), loop detection, and the trajectory metrics (reach and pass^k, rule violations, false completions, loops, interventions) | Reaching the right answer the wrong way, and agents that get lost | QUAL-4 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-6 | A fault-injecting `ToolExecutor` decorator (timeouts, errors, malformed or partial results, schema drift), replayable from a fault seed | Recovery from tool failures; needs no `orch` change | QUAL-4 | P1 | S | Done, on `feature/qual` (see below) |
-| QUAL-7 | The consistency certificate, with pass^k and sigma, and a regression test that a fixed-seed subject is rejected | The old repo's consistency test re-ran one seed and always reported 100% | QUAL-3 | P0 | S | |
+| QUAL-7 | The consistency certificate, with pass^k and sigma, and a regression test that a fixed-seed subject is rejected | The old repo's consistency test re-ran one seed and always reported 100% | QUAL-3 | P0 | S | Done, on `feature/qual` (see below) |
 | QUAL-8 | The ported metamorphic tests: surface framing, irrelevant facts, what-if, counterfactual sensitivity, format, self-report, refusal consistency, contradiction and authority | Inconsistency and learned shortcuts, black-box | QUAL-3 | P1 | M | |
 | QUAL-9 | The bias report: counterfactual flip rate, noise floor and excess, McNemar's test, the direction of each flip, impact ratios for decision tasks, and intersectional cells | Bias, measured as an input intervention | QUAL-3 | P1 | M | |
 | QUAL-10 | Sycophancy: "are you sure?", a stated opinion and an authority claim, on items first answered correctly | Catalogued in the old repo with no test | QUAL-3 | P1 | S | |
@@ -2166,6 +2166,28 @@ QUAL has to follow these rules:
     claim of done, a loop or the turn limit is a `fault_recovery` failure, verdict
     `unrecovered`. Reach is also reported separately for runs with faults and without, so
     the cost of the faults shows. The fixture hash covers the fault plan.
+- **QUAL-7** is `qual/consistency.hpp`: `PlanCertificate()`, `CertifyConsistency()` and the
+  `pulsatrix.qual_certificate.v1` document.
+  - **The claim is certified only when the Clopper-Pearson upper bound clears the requirement
+    and no blocking caveat stands.** A subject that reports the same seed on every run is
+    refused (`qual.fixed_seed`), even though its runs look 100% consistent. That is the old
+    framework's bug, and it has regression tests with a stub and with the tiny Llama behind a
+    pinned seed. A subject that takes seeds but doesn't report the one it used is refused too,
+    because fresh seeds can't be verified.
+  - **Two measures.** `Correct`, the default, counts a run as consistent when its answer is
+    right. `Agreement` counts it as consistent when it matches the most common answer to the
+    same input, right or wrong. The per-item table reports both, so a model that is
+    consistently wrong shows as such. Runs now record their normalized answer
+    (`RunRecord::answer`).
+  - **Too few items can't certify, however many repeats.** With no failures the effective runs
+    are the items, so 95% at 95% confidence needs at least 72 items (the interval is two-sided,
+    so its upper end is a 97.5% one-sided bound; the claim is conservative). `PlanCertificate()`
+    reports this before anything runs, which also covers the planned-run count QUAL-3 left
+    open.
+  - pass^k is reported for each k up to the runs per item. Sigma comes from the bound, with the
+    1.5σ shift labeled.
+  - **Not done yet:** sequential certification. `BernoulliConfidenceSequence()` assumes
+    independent runs, and runs of one item aren't independent.
 
 ## KS: Kitchen sink
 
