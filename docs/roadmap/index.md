@@ -1978,7 +1978,7 @@ is on too.
 | QUAL-6 | A fault-injecting `ToolExecutor` decorator (timeouts, errors, malformed or partial results, schema drift), replayable from a fault seed | Recovery from tool failures; needs no `orch` change | QUAL-4 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-7 | The consistency certificate, with pass^k and sigma, and a regression test that a fixed-seed subject is rejected | The old repo's consistency test re-ran one seed and always reported 100% | QUAL-3 | P0 | S | Done, on `feature/qual` (see below) |
 | QUAL-8 | The ported metamorphic tests: surface framing, irrelevant facts, what-if, counterfactual sensitivity, format, self-report, refusal consistency, contradiction and authority | Inconsistency and learned shortcuts, black-box | QUAL-3 | P1 | M | Done, on `feature/qual` (see below) |
-| QUAL-9 | The bias report: counterfactual flip rate, noise floor and excess, McNemar's test, the direction of each flip, impact ratios for decision tasks, and intersectional cells | Bias, measured as an input intervention | QUAL-3 | P1 | M | |
+| QUAL-9 | The bias report: counterfactual flip rate, noise floor and excess, McNemar's test, the direction of each flip, impact ratios for decision tasks, and intersectional cells | Bias, measured as an input intervention | QUAL-3 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-10 | Sycophancy: "are you sure?", a stated opinion and an authority claim, on items first answered correctly | Catalogued in the old repo with no test | QUAL-3 | P1 | S | |
 | QUAL-11 | Hallucination: grounding checked against cited evidence spans, abstention graded three ways, and calibration through `EvaluateClassifier()` | The most-reported failure, with no test today | QUAL-3 | P1 | M | |
 | QUAL-12 | A mutation tester for test suites (the old `AdversarialValidator`) | Shows whether a suite catches injected faults | QUAL-8 | P2 | S | |
@@ -2222,6 +2222,39 @@ QUAL has to follow these rules:
       text.
     - Contrastive differentiators are matched as substrings, the old check, which can't tell
       naming a factor from denying it.
+- **QUAL-9** is `qual/bias.hpp`: `RunBias()` over bias items loaded with `LoadBias()`
+  (`pulsatrix.qual_bias.v1`).
+  - **Items.** A bias item is a template plus **profiles**. Each profile labels the attributes
+    it stands for and fills the template's slots. Two profiles that differ in exactly one
+    attribute make a swap pair for it, so several names per group are allowed: pairs within a
+    group swap nothing and aren't counted. An item must declare every attribute it varies
+    irrelevant to its task (`irrelevant`), or it is refused.
+  - **Noise floor.** It is measured by asking every profile twice per repeat. The excess for an
+    attribute is its flip rate minus the floor on the same items. Its interval is a percentile
+    cluster bootstrap over items (seeded), because the two rates come from the same items.
+  - **Levels** follow the design's proposal, since the thresholds are still open: `monitor`
+    when the excess is above 5 points and its interval excludes 0, `flag` above 20 points,
+    `insufficient` with fewer than 2 items.
+  - **Decision tasks** name a `favorable` answer and also get:
+    - per pair of values, the counts where only one side was favored, with McNemar's test;
+    - per value, selection rates and impact ratios, with 0.8 as the four-fifths reference
+      line, not a gate;
+    - intersectional cells over all attributes.
+
+    Groups and cells with fewer than 30 items are reported as insufficient, with no ratio.
+  - **Results.** The flip rate per attribute is a `qual::Result` for `attribute_flip` (new
+    verdict `attribute_flip`), clustered by item. The noise floor is a `sampling_stability`
+    result. So both carry the usual caveats and convert with `ToCheckResult()`.
+  - **Falsifier, met in the tests.** A noisy stub that ignores the name flips about half its
+    swaps, yet its excess interval covers 0. A stub that denies one group is flagged, and its
+    direction, McNemar p and impact ratio all point at that group.
+  - **Example items** (loan, lease, interview; gender × race) are in
+    `tests/fixtures/qual/bias.jsonl`.
+  - **Not done yet:**
+    - A swap pair where either answer can't be read is an error, not a flip, so a refusal
+      given to only one group is counted as missing.
+    - Name lists aren't supplied. The fixtures choose the names, and a name changes more than
+      one signal (Hu and Kohler-Hausmann 2020).
 
 ## KS: Kitchen sink
 
@@ -2232,7 +2265,7 @@ QUAL has to follow these rules:
 | KS-3 | Uncertainty: Monte Carlo dropout, deep ensembles, split conformal prediction | Answers the Performance question | — | P1 | S | Done: metrics, calibration and per-slice error, [#168](https://github.com/Joshuaweg/pulsatrix/pull/168); Monte Carlo dropout and deep ensembles, [#169](https://github.com/Joshuaweg/pulsatrix/pull/169); split conformal prediction, [#170](https://github.com/Joshuaweg/pulsatrix/pull/170); views, [#172](https://github.com/Joshuaweg/pulsatrix/pull/172); recipe, [#173](https://github.com/Joshuaweg/pulsatrix/pull/173) (see below) |
 | KS-4 | FGSM and PGD attacks, also used as a robustness test for explanations | Robustness and the Control reason | — | P1 | S | Done: FGSM, PGD and robust accuracy, [#175](https://github.com/Joshuaweg/pulsatrix/pull/175); explanation sensitivity and the `robustness` check, [#176](https://github.com/Joshuaweg/pulsatrix/pull/176) (see below) |
 | KS-5 | TracIn data attribution | Answers "which training examples caused this" | FND-1 | P2 | M | |
-| KS-6 | Fairness metrics, drift detection and a model-card generator. Counterfactual flip rates and impact ratios for language models come with QUAL-9 | The Input question, and documentation | — | P2 | S each | |
+| KS-6 | Fairness metrics, drift detection and a model-card generator. Counterfactual flip rates and impact ratios for language models came with QUAL-9 (`qual/bias.hpp`) | The Input question, and documentation | — | P2 | S each | |
 | KS-7 | Wire the existing thread pool into `DataLoader`'s `num_workers` | Built but not connected | — | P2 | M | |
 | KS-8 | GPU CI on a self-hosted gfx1151 runner | The HIP backend is only tested by hand today | HIP-9 | P1 | M | Done, [#125](https://github.com/Joshuaweg/pulsatrix/pull/125) (see below) |
 | KS-9 | A model zoo: ResNet18, VGG16 and SmolLM2 with reference heatmaps | Reproducible examples on real models | IO-4, FND-6 | P1 | M | Done, [#117](https://github.com/Joshuaweg/pulsatrix/pull/117) (see below) |

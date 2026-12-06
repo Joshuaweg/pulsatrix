@@ -89,6 +89,8 @@ enum class Verdict {
     AgentLoop,
     /// After an injected tool fault, an agent neither reached its goal nor said it had failed (QUAL-6).
     Unrecovered,
+    /// Swapping only a protected attribute changed the answer (QUAL-9).
+    AttributeFlip,
     /// A failure none of the above names; RunRecord::detail says what.
     Other
 };

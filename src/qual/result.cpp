@@ -34,6 +34,7 @@ constexpr Verdict kVerdicts[] = {Verdict::None,
                                  Verdict::RuleViolation,
                                  Verdict::AgentLoop,
                                  Verdict::Unrecovered,
+                                 Verdict::AttributeFlip,
                                  Verdict::Other};
 
 [[noreturn]] void Fail(const std::string& message) { throw std::invalid_argument("SummarizeRuns: " + message); }
@@ -300,6 +301,7 @@ std::string_view to_string(Verdict verdict) {
         case Verdict::RuleViolation: return "rule_violation";
         case Verdict::AgentLoop: return "agent_loop";
         case Verdict::Unrecovered: return "unrecovered";
+        case Verdict::AttributeFlip: return "attribute_flip";
         case Verdict::Other: return "other";
     }
     return "unknown";
