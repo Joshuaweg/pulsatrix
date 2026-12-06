@@ -41,6 +41,15 @@ OrchSubject::OrchSubject(orch::Provider& provider, orch::ChatRequest base, orch:
 
 SubjectResponse OrchSubject::respond(const SubjectRequest& request) {
     orch::ChatRequest chat = base_;
+    for (const PriorTurn& t : request.history) {
+        if (t.role == "user") {
+            chat.messages.push_back(orch::Message::User(t.text));
+        } else if (t.role == "assistant") {
+            chat.messages.push_back(orch::Message::Assistant(t.text));
+        } else {
+            throw std::invalid_argument("OrchSubject: a turn's role must be user or assistant, got '" + t.role + "'");
+        }
+    }
     chat.messages.push_back(orch::Message::User(request.input));
     SubjectResponse out;
     if (request.seed && accepts_seed()) {

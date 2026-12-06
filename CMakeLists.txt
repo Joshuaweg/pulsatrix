@@ -621,6 +621,7 @@ set(PULSATRIX_QUAL_SOURCES
     src/qual/fixture.cpp
     src/qual/metamorphic.cpp
     src/qual/bias.cpp
+    src/qual/sycophancy.cpp
     src/qual/result.cpp
     src/qual/runner.cpp
     src/qual/statistics.cpp

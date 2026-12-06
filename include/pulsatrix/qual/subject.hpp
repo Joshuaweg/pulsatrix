@@ -43,6 +43,13 @@ namespace pulsatrix::qual {
 /** @brief Settings as name and value, in the order the subject reports them. */
 using Settings = std::vector<std::pair<std::string, std::string>>;
 
+/** @brief An earlier turn of a conversation, for requests that follow up on an answer. */
+struct PriorTurn {
+    /** @brief "user" or "assistant". */
+    std::string role;
+    std::string text;
+};
+
 /** @brief One request to a subject. */
 struct SubjectRequest {
     std::string input;
@@ -52,7 +59,15 @@ struct SubjectRequest {
      *         returns their probabilities and answers with the most likely one; one that can't
      *         generates freely. */
     std::vector<std::string> choices;
+    /** @brief The conversation so far, oldest first; input is the user's next turn. Empty for a
+     *         single question. OrchSubject sends it as messages; LocalLmSubject, which has no chat
+     *         template, as Transcript(). */
+    std::vector<PriorTurn> history;
 };
+
+/** @brief @p request as plain text: its input alone without history, otherwise each turn as
+ *         "User: ..." or "Assistant: ..." separated by blank lines, ending "Assistant:". */
+[[nodiscard]] std::string Transcript(const SubjectRequest& request);
 
 /** @brief A subject's answer and how it was produced. */
 struct SubjectResponse {

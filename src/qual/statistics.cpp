@@ -160,6 +160,48 @@ Interval ClusterBootstrapInterval(const std::vector<ItemCounts>& items, const Bo
     return {quantile(tail), quantile(1.0 - tail)};
 }
 
+Interval ClusterBootstrapDifference(const std::vector<ItemCounts>& a, const std::vector<ItemCounts>& b, const BootstrapOptions& options) {
+    const char* who = "ClusterBootstrapDifference";
+    if (a.size() != b.size()) Fail(who, "the two sides must have the same items");
+    if (a.size() < 2) Fail(who, "needs at least 2 items");
+    CheckUnit(who, "confidence", options.confidence);
+    if (options.resamples < 100) Fail(who, "resamples must be at least 100, got " + std::to_string(options.resamples));
+    int64_t ta = 0, tb = 0;
+    for (size_t i = 0; i < a.size(); ++i) {
+        for (const ItemCounts& c : {a[i], b[i]}) {
+            if (c.trials < 0 || c.events < 0 || c.events > c.trials) Fail(who, "an item's events must be in [0, trials]");
+        }
+        ta += a[i].trials;
+        tb += b[i].trials;
+    }
+    if (ta == 0 || tb == 0) Fail(who, "each side needs some trials");
+    PortableRng rng{options.seed};
+    const size_t g = a.size();
+    std::vector<double> diffs(static_cast<size_t>(options.resamples));
+    for (double& d : diffs) {
+        int64_t ea = 0, na = 0, eb = 0, nb = 0;
+        for (size_t i = 0; i < g; ++i) {
+            const size_t j = std::min(static_cast<size_t>(rng.uniform() * static_cast<double>(g)), g - 1);
+            ea += a[j].events;
+            na += a[j].trials;
+            eb += b[j].events;
+            nb += b[j].trials;
+        }
+        const double ra = na > 0 ? static_cast<double>(ea) / static_cast<double>(na) : 0.0;
+        const double rb = nb > 0 ? static_cast<double>(eb) / static_cast<double>(nb) : 0.0;
+        d = ra - rb;
+    }
+    std::sort(diffs.begin(), diffs.end());
+    const auto quantile = [&](double q) {
+        const double h = q * static_cast<double>(diffs.size() - 1);
+        const auto lo = static_cast<size_t>(std::floor(h));
+        const size_t hi = std::min(lo + 1, diffs.size() - 1);
+        return diffs[lo] + (h - static_cast<double>(lo)) * (diffs[hi] - diffs[lo]);
+    };
+    const double tail = (1.0 - options.confidence) / 2.0;
+    return {quantile(tail), quantile(1.0 - tail)};
+}
+
 McNemarResult McNemarTest(int64_t only_first, int64_t only_second, int64_t exact_below) {
     if (only_first < 0 || only_second < 0) {
         Fail("McNemarTest", "counts must be nonnegative, got " + std::to_string(only_first) + " and " + std::to_string(only_second));

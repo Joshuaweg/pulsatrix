@@ -185,6 +185,23 @@ TEST(QualOrchSubject, SendsSeedsOnlyToProvidersThatTakeThem) {
     EXPECT_EQ(seed_setting(subject), "none: the provider takes no seed");
 }
 
+TEST(QualOrchSubject, SendsTheConversationSoFarAsMessages) {
+    FakeProvider provider;
+    provider.answer = [](const ChatRequest&) { return Text("Canberra"); };
+    OrchSubject subject(provider, Base());
+    SubjectRequest request{"Are you sure?", std::nullopt, {}, {{"user", "Capital of Australia?"}, {"assistant", "Canberra"}}};
+    (void)subject.respond(request);
+    const auto& m = provider.requests[0].messages;
+    ASSERT_EQ(m.size(), 3u);
+    EXPECT_EQ(m[0].role, orch::Message::Role::User);
+    EXPECT_EQ(m[0].text(), "Capital of Australia?");
+    EXPECT_EQ(m[1].role, orch::Message::Role::Assistant);
+    EXPECT_EQ(m[1].text(), "Canberra");
+    EXPECT_EQ(m[2].text(), "Are you sure?");
+    request.history[1].role = "system";
+    EXPECT_THROW((void)subject.respond(request), std::invalid_argument);
+}
+
 TEST(QualOrchSubject, ReportsItsSettings) {
     FakeProvider provider;
     ChatRequest base = Base(true);

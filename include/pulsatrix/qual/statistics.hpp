@@ -148,6 +148,16 @@ struct BootstrapOptions {
  */
 [[nodiscard]] Interval ClusterBootstrapInterval(const std::vector<ItemCounts>& items, const BootstrapOptions& options = {});
 
+/**
+ * @brief A percentile bootstrap interval for rate(@p a) − rate(@p b), where a[i] and b[i] were
+ *        measured on the same item: whole items are resampled, so the pairing is kept. Used for
+ *        an excess over a noise floor. A side with no trials in a resample counts as rate 0.
+ * @throws std::invalid_argument if the sizes differ, there are fewer than 2 items, a count is
+ *         out of range, either side has no trials at all, or resamples < 100.
+ */
+[[nodiscard]] Interval ClusterBootstrapDifference(const std::vector<ItemCounts>& a, const std::vector<ItemCounts>& b,
+                                                  const BootstrapOptions& options = {});
+
 /** @brief McNemarTest()'s result. */
 struct McNemarResult {
     /** @brief Pairs where only the first condition had the event (b). */

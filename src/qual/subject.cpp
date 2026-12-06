@@ -48,9 +48,19 @@ LocalLmSubject::LocalLmSubject(LocalLm lm, GenerationConfig generation) : lm_(st
     }
 }
 
+std::string Transcript(const SubjectRequest& request) {
+    if (request.history.empty()) return request.input;
+    std::string out;
+    for (const PriorTurn& t : request.history) {
+        if (t.role != "user" && t.role != "assistant") throw std::invalid_argument("Transcript: a turn's role must be user or assistant");
+        out += (t.role == "user" ? "User: " : "Assistant: ") + t.text + "\n\n";
+    }
+    return out + "User: " + request.input + "\n\nAssistant:";
+}
+
 SubjectResponse LocalLmSubject::respond(const SubjectRequest& request) {
     SubjectResponse r;
-    const std::vector<int64_t> prompt = lm_.encode(request.input, true);
+    const std::vector<int64_t> prompt = lm_.encode(Transcript(request), true);
     r.input_tokens = static_cast<int64_t>(prompt.size());
 
     if (!request.choices.empty() && lm_.score_choices) {

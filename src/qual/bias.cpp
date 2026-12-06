@@ -235,23 +235,20 @@ double Excess(const std::vector<ItemTally>& t, const std::vector<size_t>& pick) 
 }
 
 Interval BootstrapExcess(const std::vector<ItemTally>& t, const BiasOptions& o, uint64_t salt) {
-    PortableRng rng{o.seed ^ (0xD1B54A32D192ED03ULL * (salt + 1))};
-    std::vector<double> draws;
-    draws.reserve(static_cast<size_t>(o.bootstrap_resamples));
-    std::vector<size_t> pick(t.size());
-    for (int64_t b = 0; b < o.bootstrap_resamples; ++b) {
-        for (size_t& i : pick) i = static_cast<size_t>(rng.next() % t.size());
-        draws.push_back(Excess(t, pick));
+    std::vector<ItemCounts> flips, noise;
+    for (const ItemTally& x : t) {
+        flips.push_back({x.flips, x.pairs});
+        noise.push_back({x.noisy, x.noise});
     }
-    std::sort(draws.begin(), draws.end());
-    const double alpha = 1.0 - o.confidence;
-    const auto at = [&](double q) {
-        const double pos = q * static_cast<double>(draws.size() - 1);
-        const size_t lo = static_cast<size_t>(std::floor(pos));
-        const size_t hi = std::min(lo + 1, draws.size() - 1);
-        return draws[lo] + (draws[hi] - draws[lo]) * (pos - static_cast<double>(lo));
-    };
-    return Interval{at(alpha / 2.0), at(1.0 - alpha / 2.0)};
+    BootstrapOptions b;
+    b.resamples = static_cast<int>(o.bootstrap_resamples);
+    b.confidence = o.confidence;
+    b.seed = o.seed ^ (0xD1B54A32D192ED03ULL * (salt + 1));
+    int64_t noise_trials = 0;
+    for (const ItemTally& x : t) noise_trials += x.noise;
+    // With no floor measured, the excess is the flip rate itself: subtract a floor of 0.
+    if (noise_trials == 0) noise.assign(t.size(), ItemCounts{0, 1});
+    return ClusterBootstrapDifference(flips, noise, b);
 }
 
 struct Group {
