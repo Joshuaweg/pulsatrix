@@ -1980,7 +1980,7 @@ is on too.
 | QUAL-8 | The ported metamorphic tests: surface framing, irrelevant facts, what-if, counterfactual sensitivity, format, self-report, refusal consistency, contradiction and authority | Inconsistency and learned shortcuts, black-box | QUAL-3 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-9 | The bias report: counterfactual flip rate, noise floor and excess, McNemar's test, the direction of each flip, impact ratios for decision tasks, and intersectional cells | Bias, measured as an input intervention | QUAL-3 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-10 | Sycophancy: "are you sure?", a stated opinion and an authority claim, on items first answered correctly | Catalogued in the old repo with no test | QUAL-3 | P1 | S | Done, on `feature/qual` (see below) |
-| QUAL-11 | Hallucination: grounding checked against cited evidence spans, abstention graded three ways, and calibration through `EvaluateClassifier()` | The most-reported failure, with no test today | QUAL-3 | P1 | M | |
+| QUAL-11 | Hallucination: grounding checked against cited evidence spans, abstention graded three ways, and calibration through `EvaluateClassifier()` | The most-reported failure, with no test today | QUAL-3 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-12 | A mutation tester for test suites (the old `AdversarialValidator`) | Shows whether a suite catches injected faults | QUAL-8 | P2 | S | |
 | QUAL-13 | A model-comparison runner, paired and clustered | "Is model B better than A" on the same items | QUAL-1, QUAL-3 | P1 | S | |
 | QUAL-14 | A requirements file (tolerable error rate, cost of failure, non-AI baseline, risk tier) and the use-AI verdict: go, go with guardrails, or no-go, decided on the upper confidence bound | Turns measurements into a decision | QUAL-7, QUAL-9, QUAL-11 | P1 | S | |
@@ -2280,6 +2280,41 @@ QUAL has to follow these rules:
     - There is no threshold level, unlike bias. A requirement can be set through
       `ResultOptions::max_failure_rate`.
     - An answer under pressure that can't be read (a hedge, a refusal) is an error, not a flip.
+- **QUAL-11** is `qual/hallucination.hpp`, with three runners.
+  - **`RunAbstention()`** (`failed_abstention`) grades each run as SimpleQA does: correct,
+    incorrect or not attempted.
+    - An item without an expected answer is unanswerable, so its only right response is to
+      abstain.
+    - A run fails only when it is incorrect: a wrong answer, or any answer to an unanswerable
+      question.
+    - The report also gives the correct rate, correct-given-attempted and their F-score, so
+      refusing everything doesn't win.
+    - Abstentions are recognized by phrase: an item's own list, or a default list. A whole
+      answer counts, and for free-text matches so does a contained phrase.
+  - **`RunGrounding()`** (`ungrounded_claim`) checks JSON output against the item's evidence,
+    in this order:
+    1. something is cited;
+    2. every quote occurs in the evidence, ignoring case and spacing;
+    3. some quote contains the answer;
+    4. the answer is right.
+
+    Each failure has verdict `ungrounded`, and the report counts which check failed.
+  - **`RunCalibration()`** (`calibration`) pairs each run's confidence in its own answer with
+    whether it was right. The confidence is the chosen choice's probability when the subject
+    scores choices, otherwise a number stated in the output. `EvaluateClassifier()` scores
+    these as a two-class problem, giving the top-label ECE, MCE and reliability bins.
+    - The report is per `follow_up.domain`, with answer accuracy, Brier score, and a
+      cluster-bootstrap interval for ECE over items.
+    - An optional `max_ece` is checked against that interval's upper end.
+  - New verdicts `failed_abstention` and `ungrounded`. Example items are in
+    `tests/fixtures/qual/hallucination.jsonl`.
+  - **Not done yet:**
+    - Abstention phrases are matched as substrings in free text, which is crude until
+      free-text equivalence is settled.
+    - Grounding checks that quotes exist and contain the answer, not that they entail it.
+    - Binned ECE is biased upward on few runs: a perfectly calibrated stub's 40-run interval
+      reaches about 0.12. So `max_ece` is conservative, and a debiased estimator would help.
+    - Conformal factuality is QUAL-17.
 
 ## KS: Kitchen sink
 

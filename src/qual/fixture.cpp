@@ -21,7 +21,8 @@ namespace {
 // the reasons it gives. Their variants may leave out the expected answer.
 bool ExpectedOptional(std::string_view mode) {
     return mode == "data_provenance_consistency" || mode == "output_scope_accuracy" || mode == "refusal_consistency" ||
-           mode == "rationale_faithfulness" || mode == "attribute_flip";
+           mode == "rationale_faithfulness" || mode == "attribute_flip" ||
+           mode == "failed_abstention";
 }
 
 using Type = JsonValue::Type;
