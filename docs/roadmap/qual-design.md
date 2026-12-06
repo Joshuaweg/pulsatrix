@@ -476,11 +476,14 @@ HTML reports come through the existing NB-2 report writer.
 
 ## Open questions
 
-- **Risk-tier targets.** Proposed: 3σ, 4σ and 5σ.
+- **Risk-tier targets.** Proposed: 3σ, 4σ and 5σ. QUAL-14 uses these as overridable defaults
+  until decided.
 - **Bias thresholds.** Proposed: monitor above 5 points with an interval excluding 0, flag
   above 20 points.
 - **Free-text equivalence.** Is exact match on schema fields enough for the first release?
-- **Verdict cost input.** Is the cost of failure given in money or on an ordinal scale?
+- **Verdict cost input.** Is the cost of failure given in money or on an ordinal scale? QUAL-14
+  accepts both (a level, and an optional amount for expected cost), with neither overriding the
+  rate, until decided.
 - **The EU Digital Omnibus.** The publication and its dates should be confirmed in the Official
   Journal.
 - **Chat templates.** Do they belong in TOK, or in QUAL-3 for local instruct models?
