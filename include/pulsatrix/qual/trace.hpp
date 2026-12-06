@@ -31,6 +31,7 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "pulsatrix/json.hpp"
@@ -66,6 +67,9 @@ struct Trace {
      *         had a state snapshot (TraceOptions::state); empty otherwise. */
     std::optional<JsonValue> initial_state;
     std::vector<JsonValue> states;
+    /** @brief Faults injected into the run's tool calls (faults.hpp): the call's ordinal among
+     *         all the run's calls, from 1, and the fault's kind. Set by whoever injected them. */
+    std::vector<std::pair<int64_t, std::string>> faults;
     /** @brief The span id of each turn, and of each tool call within it. */
     std::vector<std::string> turn_span_ids;
     std::vector<std::vector<std::string>> tool_span_ids;

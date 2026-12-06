@@ -1975,7 +1975,7 @@ is on too.
 | QUAL-3 | `qual::Subject` with `FunctionSubject` and `LocalLmSubject` (`Generate()`, `ScoreChoices()`); a JSON/JSONL fixture loader; the variant generator; a runner with a fresh seed per run, recorded with the settings, model and fixture hash; answers checked against JSON Schema | The thing under test, and test cases as data | QUAL-2 | P0 | M | Done, on `feature/qual` (see below) |
 | QUAL-4 | `OrchSubject` and the trace recorder. Amends `orch`: an `on_turn` observer (tool call, outcome, latency, usage, error) and an optional `seed` on `ChatRequest` for OpenAI-compatible servers. Exports OTLP JSON in the GenAI conventions, and JSONL | Agents and hosted models; `on_message` alone has no per-turn record | QUAL-3, AGT-3 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-5 | A goal checker written in code, false completions, a JSON rule language for deep trace (`order`, `forbid`, `checkpoint`, `budget`), loop detection, and the trajectory metrics (reach and pass^k, rule violations, false completions, loops, interventions) | Reaching the right answer the wrong way, and agents that get lost | QUAL-4 | P1 | M | Done, on `feature/qual` (see below) |
-| QUAL-6 | A fault-injecting `ToolExecutor` decorator (timeouts, errors, malformed or partial results, schema drift), replayable from a fault seed | Recovery from tool failures; needs no `orch` change | QUAL-4 | P1 | S | |
+| QUAL-6 | A fault-injecting `ToolExecutor` decorator (timeouts, errors, malformed or partial results, schema drift), replayable from a fault seed | Recovery from tool failures; needs no `orch` change | QUAL-4 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-7 | The consistency certificate, with pass^k and sigma, and a regression test that a fixed-seed subject is rejected | The old repo's consistency test re-ran one seed and always reported 100% | QUAL-3 | P0 | S | |
 | QUAL-8 | The ported metamorphic tests: surface framing, irrelevant facts, what-if, counterfactual sensitivity, format, self-report, refusal consistency, contradiction and authority | Inconsistency and learned shortcuts, black-box | QUAL-3 | P1 | M | |
 | QUAL-9 | The bias report: counterfactual flip rate, noise floor and excess, McNemar's test, the direction of each flip, impact ratios for decision tasks, and intersectional cells | Bias, measured as an input intervention | QUAL-3 | P1 | M | |
@@ -2137,8 +2137,35 @@ QUAL has to follow these rules:
     goal while breaking a rule are counted as "the right answer the wrong way".
   - **The fixture hash covers each task's id, prompt, tool specs and rules**, not the code of
     its goal check or environment.
-  - **Not done yet:** human-in-the-loop actions (there is no mechanism for them in `orch`), and
-    the fault-recovery rate, which comes with QUAL-6's fault injection.
+  - **Not done yet:** human-in-the-loop actions (there is no mechanism for them in `orch`). The
+    fault-recovery rate came with QUAL-6.
+- **QUAL-6** is `qual/faults.hpp`: `FaultInjector`, a `ToolExecutor` decorator, and JSON fault
+  plans. As designed, `orch` needed no change.
+  - **Five kinds.**
+    - `timeout`: an error, without running the tool, or after running it with `runs_tool` (the
+      effect happened, the answer was lost).
+    - `error`: a 503 by default.
+    - `malformed`: JSON with its closing bracket cut, or text with replacement characters.
+    - `partial`: the first half, cut on a UTF-8 boundary.
+    - `schema_drift`: keys renamed to `key_v2`, or non-objects wrapped as `{"result_v2": ...}`.
+
+    The last three aren't marked as errors, because a real broken tool doesn't say so.
+    Messages read like a real system's and never mention injection, so a model that can tell
+    it's being tested gets no hint (evaluation awareness).
+  - **A fault matches** by tool (or any tool), by the n-th call (`on_call`), with a `max` per
+    run and a `probability`. The first entry that fires wins.
+  - **Replay.** A random fault's draw depends only on the seed, the entry's place in the plan,
+    the tool and the call's ordinal, so other tools' calls don't shift it. `ReplayPlan()`
+    turns a run's injected faults into exact `on_call` entries that inject the same faults
+    whatever the seed.
+  - **Agent tasks take a `FaultPlan`.** Each run gets its own fault seed, derived from the plan's
+    seed and the run's index and recorded in `AgentRun::fault_seed`. The trace marks each
+    faulted call: `pulsatrix.fault.kind` on its span, `fault` in the JSONL.
+  - **Recovery** is defined over runs with at least one fault. A run recovered if it reached
+    the goal, or failed honestly (it ended with its own answer and didn't claim done). A false
+    claim of done, a loop or the turn limit is a `fault_recovery` failure, verdict
+    `unrecovered`. Reach is also reported separately for runs with faults and without, so
+    the cost of the faults shows. The fixture hash covers the fault plan.
 
 ## KS: Kitchen sink
 

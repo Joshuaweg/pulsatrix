@@ -356,7 +356,7 @@ if(PULSATRIX_ENABLE_QUAL)
         qual_statistics_test.cpp qual_subject_test.cpp)
     target_link_libraries(pulsatrix_tests PRIVATE pulsatrix_qual)
     if(PULSATRIX_ENABLE_ORCHESTRATOR)
-        target_sources(pulsatrix_tests PRIVATE qual_agent_test.cpp qual_orch_subject_test.cpp qual_trajectory_test.cpp)
+        target_sources(pulsatrix_tests PRIVATE qual_agent_test.cpp qual_faults_test.cpp qual_orch_subject_test.cpp qual_trajectory_test.cpp)
     endif()
 endif()
 

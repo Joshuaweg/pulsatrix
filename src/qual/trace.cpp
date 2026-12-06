@@ -154,6 +154,13 @@ std::string InputMessages(const std::string& text) {
     return WriteJsonCompact(list);
 }
 
+std::string FaultAt(const Trace& t, int64_t ordinal) {
+    for (const auto& [call, kind] : t.faults) {
+        if (call == ordinal) return kind;
+    }
+    return "";
+}
+
 void AddSpans(const Trace& t, const OtlpOptions& options, JsonValue& spans) {
     Attributes root;
     root.str("gen_ai.operation.name", "invoke_agent");
@@ -175,6 +182,7 @@ void AddSpans(const Trace& t, const OtlpOptions& options, JsonValue& spans) {
     }
     spans.push_back(Span(t, t.span_id, "", "invoke_agent " + t.agent, kSpanKindInternal, t.start, t.end, std::move(root), t.error));
 
+    int64_t ordinal = 0;
     for (size_t i = 0; i < t.turns.size(); ++i) {
         const orch::TurnRecord& turn = t.turns[i];
         Attributes chat;
@@ -199,6 +207,8 @@ void AddSpans(const Trace& t, const OtlpOptions& options, JsonValue& spans) {
             tool.str("gen_ai.tool.name", call.call.name);
             tool.str("gen_ai.tool.call.id", call.call.id);
             tool.str("gen_ai.tool.type", "function");
+            const std::string fault = FaultAt(t, ++ordinal);
+            if (!fault.empty()) tool.str("pulsatrix.fault.kind", fault);
             std::string error;
             if (call.outcome.is_error) {
                 tool.str("error.type", call.threw ? "exception" : "tool_error");
@@ -367,6 +377,7 @@ JsonValue ToJson(const Trace& t) {
     if (t.initial_state) v.add("initial_state", *t.initial_state);
 
     JsonValue turns = Array();
+    int64_t ordinal = 0;
     for (size_t i = 0; i < t.turns.size(); ++i) {
         const orch::TurnRecord& turn = t.turns[i];
         JsonValue tv = Object();
@@ -383,6 +394,7 @@ JsonValue ToJson(const Trace& t) {
         }
         JsonValue calls = Array();
         for (size_t k = 0; k < turn.tool_calls.size(); ++k) {
+            ++ordinal;
             const orch::ToolCallRecord& c = turn.tool_calls[k];
             JsonValue cv = Object();
             cv.add("span_id", t.tool_span_ids[i][k]);
@@ -393,6 +405,8 @@ JsonValue ToJson(const Trace& t) {
             cv.add("is_error", c.outcome.is_error);
             cv.add("threw", c.threw);
             cv.add("latency_ms", Millis(c.start, c.end));
+            const std::string fault = FaultAt(t, ordinal);
+            if (!fault.empty()) cv.add("fault", fault);
             calls.push_back(std::move(cv));
         }
         tv.add("tool_calls", std::move(calls));

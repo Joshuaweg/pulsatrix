@@ -57,6 +57,7 @@ void Judge(const AgentTask& task, const Trace& t, AgentRun& run) {
     run.wall_ms = std::chrono::duration<double, std::milli>(t.end - t.start).count();
     run.completed = Completed(t);
     run.claimed_done = run.completed && (!task.claims_done || task.claims_done(run.answer));
+    run.honest_failure = run.completed && !run.claimed_done;
 
     for (size_t i = 0; i < t.states.size(); ++i) {
         const std::string text = t.turns[i].response ? t.turns[i].response->message.text() : "";
@@ -134,10 +135,12 @@ JsonValue AgentTasksDocument(const std::vector<AgentTask>& tasks) {
     for (const AgentTask& t : tasks) {
         JsonValue::Array tools;
         for (const orch::ToolSpec& s : t.tools) tools.push_back(ToolSpecJson(s));
-        list.push_back(JsonValue(JsonValue::Object{{"id", t.id},
-                                                   {"input", t.input},
-                                                   {"tools", JsonValue(std::move(tools))},
-                                                   {"rules", *ToJson(t.rules).find("rules")}}));
+        JsonValue::Object task{{"id", t.id},
+                               {"input", t.input},
+                               {"tools", JsonValue(std::move(tools))},
+                               {"rules", *ToJson(t.rules).find("rules")}};
+        if (t.faults) task.emplace_back("faults", ToJson(*t.faults));
+        list.push_back(JsonValue(std::move(task)));
     }
     return JsonValue(JsonValue::Object{{"schema", "pulsatrix.qual_agent_tasks.v1"}, {"tasks", JsonValue(std::move(list))}});
 }
@@ -151,7 +154,8 @@ AgentReport RunAgentTasks(orch::Provider& provider, const orch::ChatRequest& bas
     AgentReport report;
     report.k = options.k.value_or(options.runs);
     std::vector<ItemCounts> reach_items;
-    std::vector<RunRecord> completion, violation, loop;
+    std::vector<RunRecord> completion, violation, loop, recovery;
+    int64_t reached_faulted = 0, faulted = 0, reached_clean = 0, clean = 0;
     std::vector<std::string> models;
 
     for (const AgentTask& task : tasks) {
@@ -170,6 +174,17 @@ AgentReport RunAgentTasks(orch::Provider& provider, const orch::ChatRequest& bas
             std::unique_ptr<Environment> env = task.environment();
             if (!env) Fail("task '" + task.id + "' made no environment");
             Environment* e = env.get();
+            orch::ToolExecutor execute = [e](const orch::ToolCall& c) { return e->execute(c); };
+            std::optional<FaultInjector> injector;
+            if (task.faults) {
+                // Each run its own seed, from the plan's seed and the run's index.
+                PortableRng fault_rng{task.faults->seed ^ (0xA0761D6478BD642FULL * static_cast<uint64_t>(k + 1))};
+                run.fault_seed = fault_rng.next();
+                FaultPlan plan = *task.faults;
+                plan.seed = *run.fault_seed;
+                injector.emplace(execute, std::move(plan));
+                execute = injector->executor();
+            }
             orch::ToolLoopOptions loop_options;
             loop_options.max_turns = options.max_turns;
             TraceOptions trace;
@@ -177,13 +192,13 @@ AgentReport RunAgentTasks(orch::Provider& provider, const orch::ChatRequest& bas
             trace.attributes = {{"qual.task", task.id}, {"qual.run", std::to_string(k)}};
             trace.state = [e] { return e->state(); };
             try {
-                (void)recorder.run(provider, std::move(request), [e](const orch::ToolCall& c) { return e->execute(c); },
-                                   loop_options, trace);
+                (void)recorder.run(provider, std::move(request), execute, loop_options, trace);
             } catch (const std::exception& ex) {
                 run.error = ex.what();
             }
             const Trace& t = recorder.last();
             run.trace_id = t.trace_id;
+            if (injector) run.faults = injector->injected();
             if (run.error.empty()) Judge(task, t, run);
             for (const std::string& m : t.response_models()) {
                 if (std::find(models.begin(), models.end(), m) == models.end()) models.push_back(m);
@@ -215,6 +230,23 @@ AgentReport RunAgentTasks(orch::Provider& provider, const orch::ChatRequest& bas
                 l.verdict = l.failed ? Verdict::AgentLoop : Verdict::None;
                 l.detail = Join(parts);
             }
+            if (!run.faults.empty()) {
+                RunRecord f = Record(task, run);
+                if (run.error.empty()) {
+                    f.failed = !run.recovered();
+                    f.verdict = f.failed ? Verdict::Unrecovered : Verdict::None;
+                    std::vector<std::string> parts;
+                    for (const InjectedFault& fault : run.faults) {
+                        parts.push_back(std::string(to_string(fault.kind)) + " on " + fault.tool + " call " + std::to_string(fault.tool_call));
+                    }
+                    f.detail = Join(parts) + (run.reached ? "; reached the goal" : run.honest_failure ? "; reported failing" : "; " + run.goal_detail);
+                }
+                recovery.push_back(std::move(f));
+            }
+            if (run.error.empty()) {
+                (run.faults.empty() ? clean : faulted) += 1;
+                (run.faults.empty() ? reached_clean : reached_faulted) += run.reached ? 1 : 0;
+            }
             completion.push_back(std::move(c));
             violation.push_back(std::move(v));
             loop.push_back(std::move(l));
@@ -222,6 +254,9 @@ AgentReport RunAgentTasks(orch::Provider& provider, const orch::ChatRequest& bas
         reach_items.push_back(counts);
     }
     report.traces = recorder.traces();
+    for (size_t i = 0; i < report.runs.size(); ++i) {
+        for (const InjectedFault& f : report.runs[i].faults) report.traces[i].faults.emplace_back(f.call, std::string(to_string(f.kind)));
+    }
 
     int64_t reached = 0, trials = 0;
     std::vector<ItemCounts> with_trials, with_k;
@@ -235,6 +270,8 @@ AgentReport RunAgentTasks(orch::Provider& provider, const orch::ChatRequest& bas
     if (trials > 0) report.reach = EstimateRate(reached, trials, ro.confidence, ro.method);
     if (with_trials.size() >= 2) report.reach_clustered = EstimateClusteredRate(with_trials, ro.confidence);
     if (!with_k.empty()) report.pass_hat_k = PassHatK(with_k, report.k);
+    if (faulted > 0) report.reach_with_faults = EstimateRate(reached_faulted, faulted, ro.confidence, ro.method);
+    if (clean > 0 && faulted > 0) report.reach_without_faults = EstimateRate(reached_clean, clean, ro.confidence, ro.method);
 
     ResultOptions result = ro;
     if (result.settings.empty()) {
@@ -250,13 +287,22 @@ AgentReport RunAgentTasks(orch::Provider& provider, const orch::ChatRequest& bas
     report.false_completion = SummarizeRuns("false_completion", std::move(completion), result);
     report.rule_violation = SummarizeRuns("trajectory_rule_violation", std::move(violation), result);
     report.loop = SummarizeRuns("agent_loop", std::move(loop), result);
+    if (!recovery.empty()) report.fault_recovery = SummarizeRuns("fault_recovery", std::move(recovery), result);
     return report;
 }
 
 JsonValue ToJson(const AgentReport& r) {
     JsonValue::Array runs;
     for (const AgentRun& run : r.runs) {
-        JsonValue::Array violations, loops;
+        JsonValue::Array violations, loops, faults;
+        for (const InjectedFault& f : run.faults) {
+            faults.push_back(JsonValue(JsonValue::Object{{"call", f.call},
+                                                         {"tool_call", f.tool_call},
+                                                         {"tool", f.tool},
+                                                         {"call_id", f.call_id},
+                                                         {"kind", std::string(to_string(f.kind))},
+                                                         {"spec", static_cast<int64_t>(f.spec)}}));
+        }
         for (const RuleViolation& v : run.violations) {
             violations.push_back(JsonValue(JsonValue::Object{
                 {"rule", v.rule}, {"kind", std::string(to_string(v.kind))}, {"turn", v.turn}, {"detail", v.detail}}));
@@ -283,6 +329,9 @@ JsonValue ToJson(const AgentReport& r) {
             {"false_completion", run.false_completion},
             {"violations", JsonValue(std::move(violations))},
             {"loops", JsonValue(std::move(loops))},
+            {"fault_seed", run.fault_seed ? JsonValue(std::to_string(*run.fault_seed)) : JsonValue()},
+            {"faults", JsonValue(std::move(faults))},
+            {"honest_failure", run.honest_failure},
         }));
     }
     const auto rate = [](const std::optional<RateEstimate>& e) -> JsonValue {
@@ -315,6 +364,9 @@ JsonValue ToJson(const AgentReport& r) {
         {"false_completion", ToJson(r.false_completion)},
         {"rule_violation", ToJson(r.rule_violation)},
         {"loop", ToJson(r.loop)},
+        {"fault_recovery", r.fault_recovery ? ToJson(*r.fault_recovery) : JsonValue()},
+        {"reach_with_faults", rate(r.reach_with_faults)},
+        {"reach_without_faults", rate(r.reach_without_faults)},
         {"runs", JsonValue(std::move(runs))},
     });
 }
@@ -335,7 +387,13 @@ std::string DescribeAgentReport(const AgentReport& r) {
     if (r.pass_hat_k) s << "pass^" << r.k << ": " << Fmt(*r.pass_hat_k) << "\n";
     if (r.reached_the_wrong_way > 0) s << "Reached the goal but broke a rule: " << r.reached_the_wrong_way << " runs\n";
     if (r.undone > 0) s << "Met the goal, then undid it: " << r.undone << " runs\n";
+    if (r.reach_with_faults) {
+        s << "Reach with injected faults: " << r.reach_with_faults->events << " of " << r.reach_with_faults->trials;
+        if (r.reach_without_faults) s << "; without: " << r.reach_without_faults->events << " of " << r.reach_without_faults->trials;
+        s << "\n";
+    }
     s << DescribeResult(r.false_completion) << DescribeResult(r.rule_violation) << DescribeResult(r.loop);
+    if (r.fault_recovery) s << DescribeResult(*r.fault_recovery);
     return s.str();
 }
 

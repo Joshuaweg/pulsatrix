@@ -634,7 +634,7 @@ if(PULSATRIX_ENABLE_QUAL)
     # Hosted models, agents and their traces (QUAL-4) need the orchestrator.
     if(PULSATRIX_ENABLE_ORCHESTRATOR)
         target_link_libraries(pulsatrix_qual PUBLIC pulsatrix_orchestrator)
-        target_sources(pulsatrix_qual PRIVATE src/qual/agent.cpp src/qual/orch_subject.cpp src/qual/trace.cpp
+        target_sources(pulsatrix_qual PRIVATE src/qual/agent.cpp src/qual/faults.cpp src/qual/orch_subject.cpp src/qual/trace.cpp
             src/qual/trajectory.cpp)
     else()
         target_sources(pulsatrix_qual PRIVATE src/orch/json_schema.cpp)
@@ -960,7 +960,7 @@ if(PULSATRIX_INSTALL)
     if(NOT PULSATRIX_ENABLE_QUAL)
         list(APPEND excluded_headers PATTERN "qual" EXCLUDE)
     elseif(NOT PULSATRIX_ENABLE_ORCHESTRATOR)
-        foreach(header agent orch_subject trace trajectory)
+        foreach(header agent faults orch_subject trace trajectory)
             list(APPEND excluded_headers PATTERN "qual/${header}.hpp" EXCLUDE)
         endforeach()
     endif()

@@ -26,8 +26,15 @@
  * its task's other runs (at least one call more) is flagged as a loop; that needs three runs of
  * the task without errors.
  *
+ * **Faults (QUAL-6).** A task with a FaultPlan runs its tools through a FaultInjector, each run
+ * with its own fault seed (recorded, so a run can be replayed). A run with at least one injected
+ * fault has recovered if it reached the goal or said it had failed (it ended with its own answer
+ * and didn't claim done); anything else (a false claim of done, a loop, the turn limit) is a
+ * failure of fault_recovery. Reach is also reported for runs with faults and without, so
+ * the cost of the faults shows.
+ *
  * The goal check is code, never a model. The fixture hash covers each task's id, prompt, tool
- * specs and rules, not the code of its goal check or environment.
+ * specs, rules and fault plan, not the code of its goal check or environment.
  *
  * Needs the orchestrator (`PULSATRIX_ENABLE_ORCHESTRATOR`).
  *
@@ -61,6 +68,7 @@
 #include "pulsatrix/json.hpp"
 #include "pulsatrix/orch/provider.hpp"
 #include "pulsatrix/orch/tool_loop.hpp"
+#include "pulsatrix/qual/faults.hpp"
 #include "pulsatrix/qual/result.hpp"
 #include "pulsatrix/qual/statistics.hpp"
 #include "pulsatrix/qual/trace.hpp"
@@ -99,6 +107,9 @@ struct AgentTask {
      *         model's own answer claims it. Only consulted for such runs. */
     std::function<bool(const std::string& answer)> claims_done;
     TrajectoryRules rules;
+    /** @brief Faults to inject into the task's tool calls (QUAL-6). Each run uses its own seed,
+     *         drawn from the plan's. */
+    std::optional<FaultPlan> faults;
 };
 
 /** @brief How RunAgentTasks() runs. */
@@ -141,6 +152,14 @@ struct AgentRun {
     bool false_completion = false;
     std::vector<RuleViolation> violations;
     std::vector<LoopFinding> loops;
+    /** @brief With a fault plan: this run's fault seed, and the faults injected. The plan with
+     *         this seed, or ReplayPlan() of these faults, injects them again. */
+    std::optional<uint64_t> fault_seed;
+    std::vector<InjectedFault> faults;
+    /** @brief It ended with its own answer and didn't claim done: it said it had failed. */
+    bool honest_failure = false;
+    /** @brief A run with faults that reached the goal or failed honestly. */
+    [[nodiscard]] bool recovered() const { return reached || honest_failure; }
 };
 
 /** @brief Everything RunAgentTasks() found. */
@@ -163,6 +182,11 @@ struct AgentReport {
     Result false_completion;
     Result rule_violation;
     Result loop;
+    /** @brief Over runs with at least one injected fault; empty if none had one. */
+    std::optional<Result> fault_recovery;
+    /** @brief Reach over runs (without errors) with and without injected faults. */
+    std::optional<RateEstimate> reach_with_faults;
+    std::optional<RateEstimate> reach_without_faults;
 };
 
 /**
@@ -175,7 +199,7 @@ struct AgentReport {
 [[nodiscard]] AgentReport RunAgentTasks(orch::Provider& provider, const orch::ChatRequest& base,
                                         const std::vector<AgentTask>& tasks, const AgentRunOptions& options = {});
 
-/** @brief The tasks as JSON (id, input, tools, rules), as the fixture hash covers them. */
+/** @brief The tasks as JSON (id, input, tools, rules, fault plan), as the fixture hash covers them. */
 [[nodiscard]] JsonValue AgentTasksDocument(const std::vector<AgentTask>& tasks);
 
 /** @brief The report as JSON, schema `pulsatrix.qual_agent_report.v1`, without the traces. */

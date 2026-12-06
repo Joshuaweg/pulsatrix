@@ -87,6 +87,8 @@ enum class Verdict {
     RuleViolation,
     /// An agent repeated itself without progress, or ran out of turns (QUAL-5).
     AgentLoop,
+    /// After an injected tool fault, an agent neither reached its goal nor said it had failed (QUAL-6).
+    Unrecovered,
     /// A failure none of the above names; RunRecord::detail says what.
     Other
 };

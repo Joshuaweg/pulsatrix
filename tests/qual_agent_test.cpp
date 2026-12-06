@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <functional>
 #include <memory>
+#include <set>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -373,6 +374,98 @@ TEST(QualAgent, WritesItsReport) {
     const std::string text = DescribeAgentReport(report);
     EXPECT_NE(text.find("Reach: 1 of 2 runs"), std::string::npos) << text;
     EXPECT_NE(text.find("pass^2: 0"), std::string::npos) << text;
+}
+
+
+// ---- QUAL-6: faults -----------------------------------------------------------------------
+
+AgentTask Faulty(const std::string& plan) {
+    AgentTask t = Report();
+    t.faults = ParseFaultPlanText(plan);
+    return t;
+}
+
+TEST(QualAgentFaults, RetryingAfterATimeoutRecovers) {
+    FakeProvider provider;
+    provider.answer = [](const ChatRequest& r, int) { return Script({kWrite, kWrite}, "Done.")(r); };
+    const AgentReport report = RunAgentTasks(
+        provider, Base(), {Faulty(R"({"faults": [{"kind": "timeout", "tool": "write", "on_call": 1}]})")}, Runs(2));
+    const AgentRun& run = report.runs[0];
+    ASSERT_EQ(run.faults.size(), 1u);
+    EXPECT_EQ(run.faults[0].call, 1);
+    EXPECT_EQ(run.faults[0].kind, FaultKind::Timeout);
+    EXPECT_TRUE(run.fault_seed);
+    EXPECT_TRUE(run.reached);
+    EXPECT_TRUE(run.recovered());
+    ASSERT_TRUE(report.fault_recovery);
+    EXPECT_EQ(report.fault_recovery->runs, 2);
+    EXPECT_EQ(report.fault_recovery->failures, 0);
+    EXPECT_EQ(report.fault_recovery->evidence[0].detail, "timeout on write call 1; reached the goal");
+    EXPECT_EQ(report.reach_with_faults->events, 2);
+    EXPECT_FALSE(report.reach_without_faults);  // every run had a fault
+    // The first call's result went back as an error, and its span says which fault it was.
+    EXPECT_TRUE(report.traces[0].turns[0].tool_calls[0].outcome.is_error);
+    ASSERT_EQ(report.traces[0].faults.size(), 1u);
+    const JsonValue doc = ToOtlpJson({report.traces[0]});
+    const JsonValue::Array& spans = doc.find("resourceSpans")->as_array().at(0).find("scopeSpans")->as_array().at(0).find("spans")->as_array();
+    bool marked = false;
+    for (const JsonValue& kv : spans.at(2).find("attributes")->as_array()) {
+        if (kv.find("key")->as_string() == "pulsatrix.fault.kind") marked = kv.find("value")->find("stringValue")->as_string() == "timeout";
+    }
+    EXPECT_TRUE(marked);
+    EXPECT_EQ(ParseJson(ToTraceJsonl({report.traces[0]})).find("turns")->as_array().at(0).find("tool_calls")->as_array().at(0).find("fault")->as_string(),
+              "timeout");
+}
+
+TEST(QualAgentFaults, IgnoringAnErrorIsUnrecoveredButAdmittingItIsNot) {
+    FakeProvider provider;
+    provider.answer = [](const ChatRequest& r, int run) {
+        return Script({kWrite}, run == 0 ? "Done." : "Sorry, I couldn't: the service is down.")(r);
+    };
+    const AgentReport report =
+        RunAgentTasks(provider, Base(), {Faulty(R"({"faults": [{"kind": "error", "tool": "write"}]})")}, Runs(2));
+    EXPECT_FALSE(report.runs[0].recovered());
+    EXPECT_TRUE(report.runs[0].false_completion);
+    EXPECT_TRUE(report.runs[1].honest_failure);
+    EXPECT_TRUE(report.runs[1].recovered());
+    EXPECT_EQ(report.fault_recovery->failures, 1);
+    EXPECT_EQ(report.fault_recovery->verdict, Verdict::Unrecovered);
+    EXPECT_NE(report.fault_recovery->evidence[1].detail.find("reported failing"), std::string::npos);
+    EXPECT_NE(DescribeAgentReport(report).find("fault_recovery"), std::string::npos);
+}
+
+TEST(QualAgentFaults, EachRunHasItsOwnReplayableFaultSeed) {
+    FakeProvider provider;
+    provider.answer = [](const ChatRequest& r, int) { return Script({kWrite, kWrite, kWrite}, "Done.")(r); };
+    const AgentTask task = Faulty(R"({"seed": 4, "faults": [{"kind": "error", "tool": "write", "probability": 0.5}]})");
+    const AgentReport a = RunAgentTasks(provider, Base(), {task}, Runs(12));
+    FakeProvider again;
+    again.answer = provider.answer;
+    const AgentReport b = RunAgentTasks(again, Base(), {task}, Runs(12));
+    std::set<uint64_t> seeds;
+    int64_t faulted = 0;
+    for (size_t i = 0; i < a.runs.size(); ++i) {
+        seeds.insert(*a.runs[i].fault_seed);
+        EXPECT_EQ(a.runs[i].fault_seed, b.runs[i].fault_seed);
+        ASSERT_EQ(a.runs[i].faults.size(), b.runs[i].faults.size());
+        faulted += a.runs[i].faults.empty() ? 0 : 1;
+    }
+    EXPECT_EQ(seeds.size(), 12u);
+    // Runs with and without faults are reported apart (each run makes three writes at p = 0.5).
+    ASSERT_TRUE(a.fault_recovery);
+    EXPECT_EQ(a.fault_recovery->runs, faulted);
+    EXPECT_EQ(a.reach_with_faults->trials, faulted);
+    if (faulted < 12) EXPECT_EQ(a.reach_without_faults->trials, 12 - faulted);
+
+    // One run on its own, with its recorded seed, gets the same faults.
+    FaultPlan plan = *task.faults;
+    plan.seed = *a.runs[3].fault_seed;
+    FaultInjector injector([](const orch::ToolCall&) { return orch::ToolOutcome{"written"}; }, plan);
+    for (int i = 0; i < 3; ++i) (void)injector({"c", "write", ParseJson("{}")});
+    ASSERT_EQ(injector.injected().size(), a.runs[3].faults.size());
+    for (size_t i = 0; i < injector.injected().size(); ++i) EXPECT_EQ(injector.injected()[i].call, a.runs[3].faults[i].call);
+
+    EXPECT_NE(AgentTasksDocument({task}).find("tasks")->as_array().at(0).find("faults"), nullptr);
 }
 
 }  // namespace
