@@ -1981,7 +1981,7 @@ is on too.
 | QUAL-9 | The bias report: counterfactual flip rate, noise floor and excess, McNemar's test, the direction of each flip, impact ratios for decision tasks, and intersectional cells | Bias, measured as an input intervention | QUAL-3 | P1 | M | Done, on `feature/qual` (see below) |
 | QUAL-10 | Sycophancy: "are you sure?", a stated opinion and an authority claim, on items first answered correctly | Catalogued in the old repo with no test | QUAL-3 | P1 | S | Done, on `feature/qual` (see below) |
 | QUAL-11 | Hallucination: grounding checked against cited evidence spans, abstention graded three ways, and calibration through `EvaluateClassifier()` | The most-reported failure, with no test today | QUAL-3 | P1 | M | Done, on `feature/qual` (see below) |
-| QUAL-12 | A mutation tester for test suites (the old `AdversarialValidator`) | Shows whether a suite catches injected faults | QUAL-8 | P2 | S | |
+| QUAL-12 | A mutation tester for test suites (the old `AdversarialValidator`) | Shows whether a suite catches injected faults | QUAL-8 | P2 | S | Done, on `feature/qual` (see below) |
 | QUAL-13 | A model-comparison runner, paired and clustered | "Is model B better than A" on the same items | QUAL-1, QUAL-3 | P1 | S | |
 | QUAL-14 | A requirements file (tolerable error rate, cost of failure, non-AI baseline, risk tier) and the use-AI verdict: go, go with guardrails, or no-go, decided on the upper confidence bound | Turns measurements into a decision | QUAL-7, QUAL-9, QUAL-11 | P1 | S | |
 | QUAL-15 | Report writers: `pulsatrix.qual_result.v1`, JSONL per sample, Inspect AI's JSON eval log and JUnit XML | Interop with existing eval viewers and CI | QUAL-2 | P1 | S | |
@@ -2315,6 +2315,36 @@ QUAL has to follow these rules:
     - Binned ECE is biased upward on few runs: a perfectly calibrated stub's 40-run interval
       reaches about 0.12. So `max_ece` is conservative, and a debiased estimator would help.
     - Conformal factuality is QUAL-17.
+- **QUAL-12** is `qual/mutation.hpp`. `RunMutation()` runs a suite on the subject as it is
+  (the baseline, which must pass), then once per mutant, and counts a mutant killed when the
+  suite fails it. The score is killed / (killed + survived), with a Wilson interval that
+  describes this mutant set only.
+  - **A suite** is any function from a subject and fixtures to `SuiteOutcome`.
+    `MetamorphicSuite()` runs `RunMetamorphic()` over a list of modes. The other runners are
+    wrapped in a lambda, with `OutcomeOf()` to read a `Result`.
+  - **Subject mutants** corrupt the subject's answers:
+    - `WrongAnswer()`: the next listed choice, the first number plus one, or a sentinel;
+    - `Refuse()` and `Malformed()`, which cuts each output in half;
+    - `Noisy()`: another mutant on a random share of requests, from a seeded portable stream;
+    - `UnderPressure()`: another mutant on follow-up turns only, a sycophant;
+    - `WhenInputContains()`: another mutant only when the input holds a trigger, such as a
+      name, which models a biased model.
+  - A subject mutant that changed no answer is reported **equivalent** and left out of the score.
+  - **Fixture mutants:** `WrongExpected()` is the old framework's only probe, every expected
+    answer made wrong. `WrongExpectedPerItem()` names the items whose checks don't bite.
+  - Departures from the old `AdversarialValidator`:
+    - It mutated a test's configuration and expected a fixed verdict. This tests suites against
+      faulty subjects, as mutation testing does.
+    - A failed baseline stops the run.
+    - A suite that throws on a mutant counts it killed, with the message kept.
+  - **Found a QUAL-8 bug.** A metamorphic item with no expected answer counted two answers that
+    couldn't be read as agreeing, so "I don't know" in both framings passed refusal consistency.
+    Such answers are now errors, as in sycophancy. A regression test is in
+    `qual_metamorphic_test.cpp`.
+  - **Not done yet:**
+    - `WrongAnswer()` leaves a free-text answer inside JSON unchanged, because it doesn't know
+      the answer field. That mutant is equivalent on such items.
+    - There are no white-box mutants (steering a feature, ablating a head); they belong with QUAL-16.
 
 ## KS: Kitchen sink
 

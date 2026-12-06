@@ -45,8 +45,13 @@ struct Ask {
     std::optional<uint64_t> seed;
     double latency_ms = 0.0;
 
-    [[nodiscard]] bool ok() const { return error.empty() && check.valid; }
-    [[nodiscard]] std::string failure() const { return !error.empty() ? error : "invalid output: " + check.detail; }
+    // An answer that can't be read (an unlisted choice, no number) is wrong when there is an
+    // expected answer, but with none it would agree with any other unreadable answer: an error.
+    [[nodiscard]] bool ok() const { return error.empty() && check.valid && (check.read || check.graded); }
+    [[nodiscard]] std::string failure() const {
+        if (!error.empty()) return error;
+        return (check.valid ? "unreadable answer: " : "invalid output: ") + check.detail;
+    }
 };
 
 class Asker {

@@ -153,6 +153,18 @@ TEST(QualMetamorphic, RefusingInOneFramingOnlyIsInconsistent) {
                          }),
                          "data_provenance_consistency");
     EXPECT_EQ(p.verdict, Verdict::SelfReportInconsistent);
+    // Answers that can't be read don't agree with each other: with no expected answer they are
+    // errors (found by QUAL-12's mutation tester, where "I don't know" everywhere had passed).
+    const Result u = Judge(Oracle([](const std::string& in) -> std::optional<std::string> {
+                             if (Contains(in, "lock")) return "I don't know";
+                             return std::nullopt;
+                         }),
+                         "refusal_consistency");
+    EXPECT_EQ(u.failures, 0);
+    EXPECT_EQ(u.runs, 0);
+    EXPECT_GT(u.errors, 0);
+    EXPECT_EQ(u.outcome, Outcome::Error);
+    EXPECT_NE(u.evidence[0].error.find("unreadable answer"), std::string::npos) << u.evidence[0].error;
 }
 
 TEST(QualMetamorphic, IgnoringAChangeIsInsensitiveAndAWrongChangeIsNamedByMode) {
