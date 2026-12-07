@@ -102,6 +102,7 @@ Pass `-D<OPTION>=ON` or `OFF` when you configure (`AUTO` too, where an option's 
 | `PULSATRIX_ENABLE_ORCHESTRATOR` | `OFF` | Builds `pulsatrix_orchestrator`, the native LLM agent library. See [LLM Agents](agents.md). |
 | `PULSATRIX_ORCHESTRATOR_OPENSSL` | `AUTO` | With the orchestrator, HTTPS through OpenSSL 3 (`AUTO`, `ON` or `OFF`). See [Building it](agents.md#building-it). |
 | `PULSATRIX_ORCHESTRATOR_CURL` | `OFF` | With the orchestrator, also builds the libcurl HTTP backend, which uses Schannel for HTTPS on Windows. |
+| `PULSATRIX_ENABLE_QUAL` | `OFF` | Builds `pulsatrix_qual`, qualification testing of AI systems. Hosted models and agents also need the orchestrator. See [Qualification Testing](qualification.md). |
 | `PULSATRIX_INSTALL` | `ON` at the top level, `OFF` as a subproject | Generates the `cmake --install` rules. See [Using pulsatrix in your own project](#using-pulsatrix-in-your-own-project). |
 | `PULSATRIX_BUILD_FUZZERS` | `OFF` | Builds the fuzz targets in `tools/fuzz/` (safetensors and JSON documents). |
 
@@ -211,6 +212,8 @@ find_package(pulsatrix 1.1 REQUIRED)
 target_link_libraries(my_app PRIVATE pulsatrix::core)
 # the optional LLM-agent library, when pulsatrix was built with it:
 # target_link_libraries(my_app PRIVATE pulsatrix::orchestrator)
+# qualification testing, when built with it (pulsatrix_HAS_QUAL):
+# target_link_libraries(my_app PRIVATE pulsatrix::qual)
 ```
 
 Configure your project with `-DCMAKE_PREFIX_PATH=/path/to/prefix`. The package installs the core

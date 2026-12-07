@@ -113,6 +113,13 @@ llama-server, vLLM or Ollama from C++, with streaming and retries, and let it ca
 functions as tools. A tool registry checks each input against its JSON Schema before your
 function runs. No Python or SDK; turn it on with `-DPULSATRIX_ENABLE_ORCHESTRATOR=ON`.
 
+**[Qualification Testing](qualification.md)** (optional): test an AI system before you rely on
+it. The system can be a local model, a model behind an API, an agent or any function. Each
+result is a failure rate with an interval, for the fixtures, settings and model version tested.
+It covers consistency certificates, metamorphic, bias, sycophancy and hallucination tests,
+agent trajectories with fault injection, white-box tests against null models and conformal
+certificates. Test cases are JSON. Turn it on with `-DPULSATRIX_ENABLE_QUAL=ON`.
+
 **[System Monitoring](system-monitoring.md)**: log CPU/GPU utilization, memory and
 temperatures while you train.
 
