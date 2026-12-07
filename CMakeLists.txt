@@ -4,11 +4,18 @@ project(pulsatrix VERSION 1.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# No fused multiply-add contraction. GCC and Clang fuse a * b + c into one rounding when the
+# target has FMA, either through -march or because the distribution's default target does. That
+# breaks results the tests require to be bit-identical to the plain dot-product order, and moves
+# seeded training runs. MSVC doesn't contract by default.
+add_compile_options("$<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:GNU,Clang,AppleClang>>:-ffp-contract=off>")
+
 option(PULSATRIX_ENABLE_CUDA "Build the CUDA DeviceBackend" OFF)
 option(PULSATRIX_ENABLE_HIP "Build the HIP/ROCm DeviceBackend" OFF)
 option(PULSATRIX_ENABLE_PYTHON "Build Python bindings via pybind11" OFF)
 option(PULSATRIX_ENABLE_VIZ "Build the Dear ImGui + ImPlot native visualization module" OFF)
 option(PULSATRIX_ENABLE_ORCHESTRATOR "Build pulsatrix_orchestrator, the native LLM agent library (pulsatrix::orch)" OFF)
+option(PULSATRIX_ENABLE_QUAL "Build pulsatrix_qual, statistical qualification testing of AI systems (pulsatrix::qual)" OFF)
 option(PULSATRIX_BUILD_TESTS "Build the GoogleTest suite" ON)
 option(PULSATRIX_BUILD_EXAMPLES "Build standalone example executables (examples/)" ON)
 option(PULSATRIX_BUILD_FUZZERS "Build fuzz targets (tools/fuzz/); add sanitizer flags yourself" OFF)
@@ -610,6 +617,47 @@ if(PULSATRIX_ENABLE_ORCHESTRATOR)
     endif()
 endif()
 
+# pulsatrix_qual (QUAL): statistical qualification testing of AI systems, in namespace
+# pulsatrix::qual. Optional like the orchestrator, and it needs no networking: the parts that
+# drive orch providers build only when PULSATRIX_ENABLE_ORCHESTRATOR is on as well.
+# docs/roadmap/qual-design.md has the design.
+set(PULSATRIX_QUAL_SOURCES
+    src/qual/catalogue.cpp
+    src/qual/consistency.cpp
+    src/qual/fixture.cpp
+    src/qual/metamorphic.cpp
+    src/qual/bias.cpp
+    src/qual/sycophancy.cpp
+    src/qual/hallucination.cpp
+    src/qual/mutation.cpp
+    src/qual/compare.cpp
+    src/qual/verdict.cpp
+    src/qual/whitebox.cpp
+    src/qual/conformal.cpp
+    src/qual/report.cpp
+    src/qual/result.cpp
+    src/qual/runner.cpp
+    src/qual/statistics.cpp
+    src/qual/subject.cpp
+)
+if(PULSATRIX_ENABLE_QUAL)
+    add_library(pulsatrix_qual ${PULSATRIX_QUAL_SOURCES})
+    add_library(pulsatrix::qual ALIAS pulsatrix_qual)
+    set_target_properties(pulsatrix_qual PROPERTIES EXPORT_NAME qual)
+    target_link_libraries(pulsatrix_qual PUBLIC pulsatrix_core)
+    # Fixtures check structured answers with the orchestrator's JSON Schema validator, which
+    # needs only json.hpp. With the orchestrator on, QUAL links it; without, QUAL compiles the
+    # validator itself, so the two never both define it.
+    # Hosted models, agents and their traces (QUAL-4) need the orchestrator.
+    if(PULSATRIX_ENABLE_ORCHESTRATOR)
+        target_link_libraries(pulsatrix_qual PUBLIC pulsatrix_orchestrator)
+        target_sources(pulsatrix_qual PRIVATE src/qual/agent.cpp src/qual/faults.cpp src/qual/orch_subject.cpp src/qual/trace.cpp
+            src/qual/trajectory.cpp)
+    else()
+        target_sources(pulsatrix_qual PRIVATE src/orch/json_schema.cpp)
+    endif()
+endif()
+
 find_package(Doxygen QUIET)
 if(DOXYGEN_FOUND)
     set(DOXYGEN_EXTRACT_ALL YES)
@@ -910,7 +958,8 @@ endif()
 # KS-1: `cmake --install` and find_package(pulsatrix). Installs pulsatrix_core as
 # pulsatrix::core with its headers and a package config that finds the same dependencies
 # (threads, and the CUDA or ROCm libraries when this build has those backends), plus
-# pulsatrix_orchestrator as pulsatrix::orchestrator when this build has it. pulsatrix_viz
+# pulsatrix_orchestrator as pulsatrix::orchestrator and pulsatrix_qual as pulsatrix::qual when
+# this build has them. pulsatrix_viz
 # and the Python module aren't installed: viz would also have to install its fetched
 # ImGui, ImPlot and GLFW, and the Python module is loaded from the build tree.
 if(PULSATRIX_INSTALL)
@@ -924,6 +973,13 @@ if(PULSATRIX_INSTALL)
     endforeach()
     if(NOT PULSATRIX_ENABLE_ORCHESTRATOR)
         list(APPEND excluded_headers PATTERN "orch" EXCLUDE)
+    endif()
+    if(NOT PULSATRIX_ENABLE_QUAL)
+        list(APPEND excluded_headers PATTERN "qual" EXCLUDE)
+    elseif(NOT PULSATRIX_ENABLE_ORCHESTRATOR)
+        foreach(header agent faults orch_subject trace trajectory)
+            list(APPEND excluded_headers PATTERN "qual/${header}.hpp" EXCLUDE)
+        endforeach()
     endif()
     # A backend's headers include its SDK's, so they ship only with that backend.
     if(NOT PULSATRIX_ENABLE_CUDA)
@@ -945,6 +1001,9 @@ if(PULSATRIX_INSTALL)
     set(pulsatrix_installed_libraries pulsatrix_core)
     if(PULSATRIX_ENABLE_ORCHESTRATOR)
         list(APPEND pulsatrix_installed_libraries pulsatrix_orchestrator)
+    endif()
+    if(PULSATRIX_ENABLE_QUAL)
+        list(APPEND pulsatrix_installed_libraries pulsatrix_qual)
     endif()
     install(TARGETS ${pulsatrix_installed_libraries}
         EXPORT pulsatrixTargets

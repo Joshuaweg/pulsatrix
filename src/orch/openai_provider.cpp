@@ -210,6 +210,7 @@ public:
     }
 
     std::string name() const override { return "openai-compatible (" + options_.base_url + ")"; }
+    bool supports_seed() const override { return true; }
 
 private:
     static JsonValue build_body(const ChatRequest& request) {
@@ -218,6 +219,9 @@ private:
         body.add("max_tokens", request.max_tokens);
         if (request.temperature) {
             body.add("temperature", *request.temperature);
+        }
+        if (request.seed) {
+            body.add("seed", *request.seed);
         }
         body.add("stream", true);
         JsonValue stream_options = EmptyObject();

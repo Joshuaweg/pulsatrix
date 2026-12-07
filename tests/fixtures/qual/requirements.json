@@ -1,0 +1,8 @@
+{"schema": "pulsatrix.qual_requirements.v1",
+ "task": "first-pass loan triage",
+ "risk_tier": "business_critical",
+ "failure_cost": {"level": "major", "amount": 4000, "currency": "USD"},
+ "baseline": {"description": "two human reviewers", "failures": 40, "runs": 500},
+ "ai_cost_per_task": 0.05,
+ "modes": {"surface_framing": {}, "failed_abstention": {"tolerable_failure_rate": 0.01}},
+ "max_ece": 0.1}

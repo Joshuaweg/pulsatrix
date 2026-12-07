@@ -103,6 +103,11 @@ struct ChatRequest {
     std::vector<ToolSpec> tools;
     int64_t max_tokens = 4096;
     std::optional<double> temperature;
+    /** @brief The sampling seed, for providers that take one (Provider::supports_seed()). The
+     *         OpenAI-compatible provider sends it as `seed`; the Anthropic API has none, so the
+     *         Anthropic provider leaves it out. A seed narrows the variation but doesn't remove
+     *         it: OpenAI calls it best effort, and llama-server and vLLM still vary with batching. */
+    std::optional<int64_t> seed;
     /** @brief Whether the model may call the tools. False sends them anyway, for the cache, and
      *         tells the model not to call any. A specific tool can't be forced: current Claude
      *         models reject that with HTTP 400. */

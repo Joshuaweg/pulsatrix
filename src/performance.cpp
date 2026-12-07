@@ -9,10 +9,12 @@
 #include <cstdio>
 #include <numeric>
 #include <stdexcept>
+#include <tuple>
 #include <utility>
 
 #include "normal_quantile.hpp"
 #include "portable_random.hpp"
+#include "wilson_interval.hpp"
 
 namespace pulsatrix {
 namespace {
@@ -249,10 +251,7 @@ SliceErrorReport PerSliceError(const std::vector<double>& errors, const std::vec
         const int64_t rest = total - count[s];
         e.rest_error = rest > 0 ? (all - sum[s]) / static_cast<double>(rest) : 0.0;
         if (binary) {
-            const double centre = (e.error + z * z / (2 * n)) / (1 + z * z / n);
-            const double half = z / (1 + z * z / n) * std::sqrt(e.error * (1 - e.error) / n + z * z / (4 * n * n));
-            e.lower = centre - half;
-            e.upper = centre + half;
+            std::tie(e.lower, e.upper) = WilsonScoreInterval(e.error, n, z);
         } else {
             const double variance = n > 1 ? std::max(0.0, (sum_sq[s] - n * e.error * e.error) / (n - 1)) : 0.0;
             e.lower = e.error - z * std::sqrt(variance / n);

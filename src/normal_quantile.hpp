@@ -5,8 +5,8 @@
 
 namespace pulsatrix {
 
-// The standard normal quantile (Acklam's rational approximation, relative error < 1.2e-9).
-inline double NormalQuantile(double p) {
+// Acklam's rational approximation to the standard normal quantile (relative error < 1.2e-9).
+inline double NormalQuantileApprox(double p) {
     static const double a[] = {-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
                                1.383577518672690e+02,  -3.066479806614716e+01, 2.506628277459239e+00};
     static const double b[] = {-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
@@ -30,6 +30,17 @@ inline double NormalQuantile(double p) {
     const double r = q * q;
     return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
            (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1.0);
+}
+
+// The standard normal quantile to near machine precision: Acklam's approximation refined by one
+// Halley step on the exact CDF, as Acklam recommends. QUAL's intervals and sigma levels match
+// SciPy to about 1e-15 with it; the approximation alone is off by about 1e-10.
+inline double NormalQuantile(double p) {
+    if (p <= 0.0 || p >= 1.0) return NormalQuantileApprox(p);
+    const double x = NormalQuantileApprox(p);
+    const double e = 0.5 * std::erfc(-x / std::sqrt(2.0)) - p;
+    const double u = e * std::sqrt(2.0 * 3.14159265358979323846) * std::exp(x * x / 2.0);
+    return x - u / (1.0 + x * u / 2.0);
 }
 
 }  // namespace pulsatrix

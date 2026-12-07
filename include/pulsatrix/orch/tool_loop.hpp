@@ -4,7 +4,9 @@
  */
 #pragma once
 
+#include <chrono>
 #include <functional>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -32,6 +34,37 @@ struct ToolOutcome {
  */
 using ToolExecutor = std::function<ToolOutcome(const ToolCall&)>;
 
+/** @brief One tool call of a turn, as the loop ran it. */
+struct ToolCallRecord {
+    ToolCall call;
+    /** @brief What went back to the model; for a tool that threw, the message the loop made. */
+    ToolOutcome outcome;
+    /** @brief Whether the executor threw rather than returning. */
+    bool threw = false;
+    std::chrono::system_clock::time_point start;
+    std::chrono::system_clock::time_point end;
+};
+
+/**
+ * @brief One turn of a tool loop: one request to the provider and the tool calls its answer
+ *        made, with their timing. ToolLoopOptions::on_turn receives one per request.
+ */
+struct TurnRecord {
+    /** @brief 1 for the first request. */
+    int turn = 0;
+    /** @brief When the request was sent and when its answer was complete. */
+    std::chrono::system_clock::time_point start;
+    std::chrono::system_clock::time_point end;
+    /** @brief The answer; empty when the request failed. Its usage is this turn's. */
+    std::optional<ChatResponse> response;
+    /** @brief The calls the answer made, in order, each with its outcome. */
+    std::vector<ToolCallRecord> tool_calls;
+    /** @brief When the request failed: the exception's message, and the provider's error type
+     *         (ProviderError::type()), or "exception" for anything else. The loop rethrows. */
+    std::string error;
+    std::string error_type;
+};
+
 /** @brief Settings for RunToolLoop(). */
 struct ToolLoopOptions {
     /** @brief The most requests to make. The loop stops there even if the model wants more tools. */
@@ -39,6 +72,10 @@ struct ToolLoopOptions {
     StreamCallbacks stream;
     /** @brief Called with each message the loop adds: the model's answers and the tool results. */
     std::function<void(const Message&)> on_message;
+    /** @brief Called at the end of each turn, after its tool calls ran, with the request's
+     *         answer, the calls and their outcomes and timing. Also called for a request that
+     *         failed, with the error, before the loop rethrows it. */
+    std::function<void(const TurnRecord&)> on_turn;
 };
 
 /** @brief How a tool loop ended. */

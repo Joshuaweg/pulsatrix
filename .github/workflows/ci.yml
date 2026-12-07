@@ -62,7 +62,7 @@ jobs:
         shell: bash
         run: >
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release ${{ matrix.compilers }}
-          -DPULSATRIX_ENABLE_ORCHESTRATOR=ON ${{ matrix.orchestrator }}
+          -DPULSATRIX_ENABLE_ORCHESTRATOR=ON -DPULSATRIX_ENABLE_QUAL=ON ${{ matrix.orchestrator }}
           -DCMAKE_C_COMPILER_LAUNCHER=${{ matrix.launcher }}
           -DCMAKE_CXX_COMPILER_LAUNCHER=${{ matrix.launcher }}
 

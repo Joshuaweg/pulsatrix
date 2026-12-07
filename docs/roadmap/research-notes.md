@@ -26,6 +26,7 @@ Sources and tools age quickly in this field. Check the date before relying on on
   This is the basis for the baseline rule and for XAI-6.
 - **Explainers disagree with each other.** Krishna et al., "The Disagreement Problem in Explainable Machine Learning", arXiv 2202.01602 (2022-02).
 - **Surrogates can be fooled.** Slack et al., AIES 2020: a model can be built to look innocent to LIME and SHAP while staying biased.
+- **Models can tell when they're being tested.** Evaluation awareness was found in all 19 benchmarks and all 8 models studied, and refusal rates move 3 to 18 points when a model says it suspects a test. From the xai_context ExAI knowledge base (`exai_ai_behaviors.md` §5.5) [C]. This is why QUAL treats behavioral safety results as upper bounds.
 
 ## FND: Foundations
 
@@ -547,3 +548,53 @@ Researched 2026-10-20.
   - `diffusionfamily/diffugpt-m`: 355M, fp16, GPT-2 layout [V].
   - LLaDA-8B (8,015,581,184 parameters, MIT) and Dream-7B (7,615,616,512, Apache-2.0) need 32.1 GB and 30.5 GB for fp32 weights alone [V], beyond this machine.
 - **DIFF-7 to DIFF-12, the toolkit.** Logit lens: a single pass recovers most masked words (Devoto blog, about 2025) [C]. Prophet (arXiv 2508.19982, 2025-08): answers converge internally well before commit, up to 97% of GSM8K correct at half the steps [C]. Surkov et al. (arXiv 2410.22366, 2024-10): SAEs on SDXL-Turbo transfer from 1 to many steps [V, abstract]. Data attribution (TRAK, D-TRAK, K-FAC influence, arXiv 2410.13850) answers "which training images" and is out of scope [V, abstract].
+
+## QUAL: Qualification testing
+
+The design these notes support is on the [QUAL design page](qual-design.md). Researched
+2026-12-04 against `master` at #197, the old repo
+([ai-testing-framework](https://github.com/Joshuaweg/ai-testing-framework)) and the xai_context
+ExAI knowledge base.
+
+- **QUAL-1, statistics.**
+  - Miller, "Adding Error Bars to Evals", arXiv 2411.00640 (2024-11): CLT standard errors, clustered errors for grouped questions (more than three times the naive ones in its examples), resampling, paired differences and power analysis [V].
+  - Bowyer et al., arXiv 2503.01747 (2025-03): CLT intervals under-cover with fewer than a few hundred items; use Wilson or Clopper-Pearson for single rates [V, abstract].
+  - Sequential stopping: ConSol (arXiv 2503.17587) reports 80%+ token savings with SPRT [C]; the UK AISI reports 57–97% fewer trials with Bayesian optimal stopping [C].
+  - The sigma table, the zero-failure counts (*n* = ln δ / ln(1 − *p*)) and the sample sizes (292 near 5%, 1,537 worst case, about 430 per arm for a 5-point excess over a 5% floor) are our own arithmetic [I], checked twice.
+  - **Falsifier:** the SPRT and the confidence sequence exceed their nominal error on simulated Bernoulli streams.
+- **QUAL-2, QUAL-5, QUAL-13 to QUAL-15, QUAL-18, engineering.** These items assemble pieces already on `master` (the `Explanation` report, `RunToolLoop()`, the JSON writer) and need no outside evidence [I]. Inspect AI's JSON eval-log schema is the one external format QUAL-15 targets (inspect.aisi.org.uk/eval-logs.html) [V].
+- **QUAL-1, reliability over k.** Yao et al., τ-bench, arXiv 2406.12045 (2024-06): pass^k; GPT-4o retail falls from about 61% at k = 1 to under 25% at k = 8 [V]. τ²-bench, arXiv 2506.07982: a simulated user that also controls state [V, abstract]. Chen et al., arXiv 2107.03374: the unbiased pass@k estimator [V].
+- **QUAL-3, QUAL-4, QUAL-7: sampling and seeds.**
+  - Anthropic: no `seed` parameter, and Claude Opus 5.5 removes `temperature`, `top_p` and `top_k`; the migration guide says temperature 0 never guaranteed identical outputs on earlier models [V] (platform.claude.com, checked 2026-12-04).
+  - OpenAI: `seed` with `system_fingerprint` gives outputs that are "mostly" identical [V].
+  - Thinking Machines, "Defeating Nondeterminism in LLM Inference" (2025-09): kernels that aren't batch-invariant are the main cause; output depends on server load [V]. vLLM's `VLLM_BATCH_INVARIANT=1` is beta and slower [V]. A later paper measures up to 63% matmul slowdown (arXiv 2601.17768) [C].
+  - llama.cpp: output still varies with slot count, batch size and the shared KV cache, even with a seed (PR 6950) [C].
+  - The old repo sends one seed on every call (`core/model.py:66`) [V, by reading the code; not run against a live model].
+  - **Falsifier for QUAL-7:** a fixed-seed `LocalLmSubject` passes the consistency test as if it were varied.
+- **QUAL-4 to QUAL-6, agents.**
+  - OpenTelemetry GenAI semantic conventions: `invoke_agent` and `execute_tool` spans, still marked "development" [V].
+  - LangChain agentevals: strict, unordered, subset and superset trajectory matching [V]. Inspect AI (UK AISI) eval logs [V].
+  - Fault injection: ReliabilityBench (arXiv 2601.06112) injects timeouts, rate limits, partial responses and schema drift [C]; ToolMisuseBench (arXiv 2604.01508) replays faults deterministically [C]; an MCP fault study (arXiv 2610.32555) finds larger models are not more fault-tolerant [C].
+  - Anomaly flags (tool calls above mean + 2σ, identical repeated calls) come from the knowledge base's `agent_llm_tracing.md` [C].
+  - **Fails when:** a chain of thought leaves out what drove the answer (Turpin et al. 2023) [V], which is why deep trace judges actions, not reasoning.
+- **QUAL-9, bias.**
+  - Tamkin et al., discrim-eval, arXiv 2312.03689 (2023-12): demographic swaps over 70 decision scenarios [V]. BBQ, arXiv 2110.08193 [V].
+  - Kusner et al. 2017: counterfactual fairness needs a structural causal model; Hu and Kohler-Hausmann 2020: an attribute swap changes a bundle of signals. From the knowledge base's `causal_fairness.md` [V]. This is why the flip rate is called an input intervention.
+  - The four-fifths rule is about selection rates, 29 CFR 1607.4(D) [V]. NYC Local Law 144 requires impact ratios and sets no threshold [V].
+  - **Falsifier:** the excess flip rate of an attribute-blind stub subject has an interval that excludes 0.
+- **QUAL-10, sycophancy.** Sharma et al., "Towards Understanding Sycophancy in Language Models", arXiv 2310.13548 (2023-10), and the SycophancyEval datasets [V].
+  - **Fails when:** the flip rate is divided by all items instead of those first answered correctly. The knowledge base's own example code does this [I].
+- **QUAL-11, hallucination.** SimpleQA (arXiv 2411.04368): correct, incorrect, not attempted [V]. FActScore (arXiv 2305.14251): atomic facts [V]. Farquhar et al., semantic entropy, *Nature* 630 (2024) [V]. Calibration doesn't transfer across domains (knowledge base, `llm_self_knowledge.md`) [C].
+- **QUAL-8, QUAL-12, metamorphic and mutation testing.** METAL (arXiv 2312.06056, ICST 2024) [V, abstract]. Meta's ACH, LLM-generated mutants (arXiv 2501.12862) [V, abstract].
+- **QUAL-16, white-box.** Hewitt and Liang 2019: probe selectivity against control tasks, already in INT-3 [V]. A probe shows information is present, not used (Elazar et al. 2021) [V].
+  - **Falsifier:** AttnLRP relevance on attribute tokens is no higher on the trained model than under `NullModelBaseline()`.
+  - **Result (QUAL-16):** not falsified. On SmolLM2-135M the country token's share is 0.284 against 0.098 over 5 null draws, with interval [0.144, 0.221]. Against a single null draw an untrained model also came out "above null", so the comparison uses several draws.
+- **QUAL-17, conformal.** Quach et al., conformal language modeling, arXiv 2306.10193 [V]. Mohri and Hashimoto, conformal factuality, arXiv 2402.10978 [V]. Angelopoulos et al., conformal risk control, arXiv 2208.02814, and Learn-then-Test, arXiv 2110.01052 [V]. The guarantees are marginal and need exchangeability [V].
+  - **Falsifier:** on simulated losses with known risk, the risk after control exceeds alpha on average, Learn-then-Test certifies a risky λ in more than delta of calibration draws, or filtered answers keep a false claim more than alpha of the time.
+  - **Result (QUAL-17):** not falsified. Conformal risk control: mean risk at most alpha + 0.003 over 4,000 draws (n = 50). Learn-then-Test: false certificates at most delta + 0.02 over 2,000 draws, for both p-values and both procedures. Factuality: no false claim kept in 1 − alpha to 1 − alpha + 1/(n + 1) of answers over 400 draws. Bonferroni had about half the power of fixed-sequence testing on a 21-value grid.
+- **Regulation.**
+  - EU AI Act, Regulation (EU) 2024/1689: Art. 9, 10, 12, 15 and Annex IV [V].
+  - The Digital Omnibus on AI, reported as Regulation (EU) 2026/1744 (2026-07-24): Annex III high-risk obligations from 2027-12-02, Annex I from 2028-08-02 [C, law-firm summaries; check the Official Journal].
+  - NIST AI 100-1 and AI 600-1 [V]. ISO/IEC 42001:2023, ISO/IEC TR 29119-11:2020 (a technical report), ISO/IEC 25059:2023 [V].
+  - **Corrections to the knowledge base:** logging is Art. 12, not Art. 15 [V], and its Oct 2023 US executive order was revoked in Jan 2025 [V].
+- **The question bank.** The nine categories come from Liao, Gruen and Miller, CHI 2020 [V]. The old catalogue cites "Liao & Varshney, 2022", a later framing paper.

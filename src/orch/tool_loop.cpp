@@ -1,5 +1,6 @@
 #include "pulsatrix/orch/tool_loop.hpp"
 
+#include <chrono>
 #include <exception>
 #include <stdexcept>
 #include <string>
@@ -9,13 +10,40 @@ namespace pulsatrix::orch {
 
 namespace {
 
-ToolOutcome RunOne(const ToolExecutor& execute, const ToolCall& call) {
+ToolOutcome RunOne(const ToolExecutor& execute, const ToolCall& call, bool& threw) {
+    threw = true;
     try {
-        return execute(call);
+        ToolOutcome outcome = execute(call);
+        threw = false;
+        return outcome;
     } catch (const std::exception& e) {
         return {std::string("The tool failed: ") + e.what(), true};
     } catch (...) {
         return {"The tool failed with an unknown error.", true};
+    }
+}
+
+// Sends the request, reporting a failure to on_turn before it propagates.
+ChatResponse Chat(Provider& provider, const ChatRequest& request, const ToolLoopOptions& options, TurnRecord& turn) {
+    turn.start = std::chrono::system_clock::now();
+    const auto fail = [&](std::string message, std::string type) {
+        turn.end = std::chrono::system_clock::now();
+        turn.error = std::move(message);
+        turn.error_type = std::move(type);
+        if (options.on_turn) {
+            options.on_turn(turn);
+        }
+    };
+    try {
+        ChatResponse response = provider.chat(request, options.stream);
+        turn.end = std::chrono::system_clock::now();
+        return response;
+    } catch (const ProviderError& e) {
+        fail(e.what(), e.type().empty() ? "provider_error" : e.type());
+        throw;
+    } catch (const std::exception& e) {
+        fail(e.what(), "exception");
+        throw;
     }
 }
 
@@ -30,7 +58,9 @@ ToolLoopResult RunToolLoop(Provider& provider, ChatRequest request, const ToolEx
     }
     ToolLoopResult result;
     while (true) {
-        ChatResponse response = provider.chat(request, options.stream);
+        TurnRecord turn;
+        turn.turn = result.turns + 1;
+        ChatResponse response = Chat(provider, request, options, turn);
         ++result.turns;
         result.usage += response.usage;
         request.messages.push_back(response.message);
@@ -39,6 +69,10 @@ ToolLoopResult RunToolLoop(Provider& provider, ChatRequest request, const ToolEx
         }
         const StopReason stop = response.stop_reason;
         const bool wants_tools = stop == StopReason::ToolUse && !response.message.tool_uses().empty();
+        if (options.on_turn && !wants_tools) {
+            turn.response = response;
+            options.on_turn(turn);
+        }
         result.last = std::move(response);
 
         if (stop == StopReason::PauseTurn) {
@@ -57,12 +91,23 @@ ToolLoopResult RunToolLoop(Provider& provider, ChatRequest request, const ToolEx
         Message results;
         results.role = Message::Role::User;
         for (const ContentBlock* call : request.messages.back().tool_uses()) {
-            const ToolOutcome outcome = RunOne(execute, {call->id, call->name, call->input});
-            results.content.push_back(ContentBlock::ToolResult(call->id, outcome.content, outcome.is_error));
+            ToolCallRecord record;
+            record.call = {call->id, call->name, call->input};
+            record.start = std::chrono::system_clock::now();
+            record.outcome = RunOne(execute, record.call, record.threw);
+            record.end = std::chrono::system_clock::now();
+            results.content.push_back(ContentBlock::ToolResult(call->id, record.outcome.content, record.outcome.is_error));
+            if (options.on_turn) {
+                turn.tool_calls.push_back(std::move(record));
+            }
         }
         request.messages.push_back(results);
         if (options.on_message) {
             options.on_message(results);
+        }
+        if (options.on_turn) {
+            turn.response = result.last;
+            options.on_turn(turn);
         }
         if (result.turns >= options.max_turns) {
             result.hit_turn_limit = true;
