@@ -1408,6 +1408,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../qualification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qualification Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1417,10 +1444,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
         
           
-          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
             
   
   
@@ -1438,8 +1465,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_14">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1802,10 +1829,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -1823,8 +1850,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2584,10 +2611,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
         
           
-          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
             
   
   
@@ -2605,8 +2632,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_21">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3104,6 +3131,11 @@ network's predictions. The core of it looks like this (full source:
 <td>With the orchestrator, also builds the libcurl HTTP backend, which uses Schannel for HTTPS on Windows.</td>
 </tr>
 <tr>
+<td><code>PULSATRIX_ENABLE_QUAL</code></td>
+<td><code>OFF</code></td>
+<td>Builds <code>pulsatrix_qual</code>, qualification testing of AI systems. Hosted models and agents also need the orchestrator. See <a href="../qualification/">Qualification Testing</a>.</td>
+</tr>
+<tr>
 <td><code>PULSATRIX_INSTALL</code></td>
 <td><code>ON</code> at the top level, <code>OFF</code> as a subproject</td>
 <td>Generates the <code>cmake --install</code> rules. See <a href="#using-pulsatrix-in-your-own-project">Using pulsatrix in your own project</a>.</td>
@@ -3191,6 +3223,8 @@ cmake<span class="w"> </span>--install<span class="w"> </span>build<span class="
 <span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">pulsatrix::core</span><span class="p">)</span>
 <span class="c"># the optional LLM-agent library, when pulsatrix was built with it:</span>
 <span class="c"># target_link_libraries(my_app PRIVATE pulsatrix::orchestrator)</span>
+<span class="c"># qualification testing, when built with it (pulsatrix_HAS_QUAL):</span>
+<span class="c"># target_link_libraries(my_app PRIVATE pulsatrix::qual)</span>
 </code></pre></div>
 <p>Configure your project with <code>-DCMAKE_PREFIX_PATH=/path/to/prefix</code>. The package installs the core
 library, its headers and the command-line tools:

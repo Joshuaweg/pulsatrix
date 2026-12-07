@@ -16,7 +16,7 @@
         <link rel="prev" href="../hyperparameter-optimization/">
       
       
-        <link rel="next" href="../visualization/">
+        <link rel="next" href="../qualification/">
       
       
         
@@ -1403,6 +1403,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../qualification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qualification Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1412,10 +1439,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
         
           
-          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
             
   
   
@@ -1433,8 +1460,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_14">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1797,10 +1824,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -1818,8 +1845,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2579,10 +2606,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
         
           
-          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
             
   
   
@@ -2600,8 +2627,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_21">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3032,7 +3059,10 @@ request (every Claude call) then fails at run time with an <code>HttpError</code
   llama-server, vLLM or Ollama running on your own machine.</li>
 </ul>
 <p>Both take the same <code>ChatRequest</code> and return the same <code>ChatResponse</code>, so code written for one
-works with the other:</p>
+works with the other. <code>ChatRequest::seed</code> asks for a sampling seed where the provider takes
+one (<code>supports_seed()</code>): the OpenAI-compatible provider sends it, and the Anthropic provider
+leaves it out because the Claude API has none. A seed narrows the variation between runs, but
+doesn't remove it.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"pulsatrix/orch/provider.hpp"</span>
 
 <span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">pulsatrix</span><span class="o">::</span><span class="nn">orch</span><span class="p">;</span>
@@ -3113,6 +3143,9 @@ result it can act on, never as an exception in your program:</p>
 <li><code>stream</code>: callbacks for the streamed text and thinking, as in <code>chat()</code>.</li>
 <li><code>on_message</code>: called with each message the loop adds, the model's answers and the tool
   results, for logging or showing progress.</li>
+<li><code>on_turn</code>: called once per request with a <code>TurnRecord</code>. It holds the answer, its usage, each
+  tool call with its outcome and timing, and the error if the request failed (the loop then
+  rethrows). <a href="../qualification/">Qualification testing</a> builds its traces from these.</li>
 </ul>
 <p><code>result.messages</code> is the whole conversation, ready to continue with another request, and
 <code>result.usage</code> adds up the tokens of every request.</p>
