@@ -265,9 +265,11 @@ TEST(QualReport, WriteReportsWritesEveryForm) {
     EXPECT_EQ(fs::path(paths[4]).filename(), "samples.jsonl");
     EXPECT_EQ(fs::path(paths[5]).filename(), "junit.xml");
     EXPECT_EQ(WriteJson(ToJson(LoadResult(paths[0]))), WriteJson(ToJson(a)));
-    std::ifstream inspect(paths[1]);
     std::stringstream text;
-    text << inspect.rdbuf();
+    {
+        std::ifstream inspect(paths[1]);
+        text << inspect.rdbuf();
+    }  // closed before the directory is removed: Windows can't delete an open file
     EXPECT_EQ(text.str(), WriteJson(ToInspectLog(a, Stamped())));
     fs::remove_all(dir);
 }
