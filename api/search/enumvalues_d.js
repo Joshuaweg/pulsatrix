@@ -2,12 +2,20 @@ var searchData=
 [
   ['neg_0',['Neg',['../namespacepulsatrix.html#afec27fa326532e4ad62b32d54558b503afb278fa5defd7e699fcbc930c3e76ccd',1,'pulsatrix']]],
   ['negative_1',['Negative',['../namespacepulsatrix.html#aeafb34c87ad858963e6f06a87ee9bbc3affb9356ff2b7da85c75c92fa7ea03b8b',1,'pulsatrix']]],
-  ['never_2',['Never',['../namespacepulsatrix.html#ad7a1ebc92bdef322b1c30385aac7c066a6e7b34fa59e1bd229b207892956dc41c',1,'pulsatrix']]],
-  ['noisylinear_3',['NoisyLinear',['../structpulsatrix_1_1Imputation.html#a295743774684f4e01cfa7ead34138deba6af93a8f0693d291b9842bea105979c5',1,'pulsatrix::Imputation']]],
-  ['none_4',['None',['../namespacepulsatrix.html#aeafb34c87ad858963e6f06a87ee9bbc3a6adf97f83acf6453d4a6a4b1070f3754',1,'pulsatrix']]],
-  ['normalization_5',['Normalization',['../namespacepulsatrix.html#a94d9ac6240473b5362d1e8e5c11157bbaac61f2e17250a818dee4d12b112aa88f',1,'pulsatrix']]],
-  ['note_6',['Note',['../namespacepulsatrix.html#acb493e7128783caad38099b6b83c42f3a3b0649c72650c313a357338dcdfb64ec',1,'pulsatrix']]],
-  ['notrun_7',['NotRun',['../namespacepulsatrix.html#a4fc35ff5910d5ef172a504adc0677192a74fabe97ee9218565bedba910ea8934b',1,'pulsatrix']]],
-  ['null_8',['Null',['../classpulsatrix_1_1JsonValue.html#abc4394f62a71b7f447ca50e841ecc98dabbb93ef26e3c101ff11cdd21cab08a94',1,'pulsatrix::JsonValue']]],
-  ['number_9',['Number',['../classpulsatrix_1_1JsonValue.html#abc4394f62a71b7f447ca50e841ecc98dab2ee912b91d69b435159c7c3f6df7f5f',1,'pulsatrix::JsonValue']]]
+  ['negligible_2',['Negligible',['../namespacepulsatrix_1_1qual.html#ae64dabfe25aa5b1ad8dd2c90903bb946aa295493d972709c15ec5098fb718e14a',1,'pulsatrix::qual']]],
+  ['never_3',['Never',['../namespacepulsatrix.html#ad7a1ebc92bdef322b1c30385aac7c066a6e7b34fa59e1bd229b207892956dc41c',1,'pulsatrix']]],
+  ['nodifference_4',['NoDifference',['../namespacepulsatrix_1_1qual.html#a4dbb9ac3c0ced39e6522ae4ecbe79f82a1822593a950a9c60a01093bb13c043cb',1,'pulsatrix::qual']]],
+  ['nogo_5',['NoGo',['../namespacepulsatrix_1_1qual.html#ae11a3bebfe545cc102e6a6e90dc8048aa494dd37d54694f507f0d7a174a4b4d6e',1,'pulsatrix::qual']]],
+  ['noisylinear_6',['NoisyLinear',['../structpulsatrix_1_1Imputation.html#a295743774684f4e01cfa7ead34138deba6af93a8f0693d291b9842bea105979c5',1,'pulsatrix::Imputation']]],
+  ['none_7',['None',['../namespacepulsatrix.html#aeafb34c87ad858963e6f06a87ee9bbc3a6adf97f83acf6453d4a6a4b1070f3754',1,'pulsatrix::None'],['../namespacepulsatrix_1_1qual.html#a837b7f1f414292df282cb18d08df43aca6adf97f83acf6453d4a6a4b1070f3754',1,'pulsatrix::qual::None'],['../namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a6adf97f83acf6453d4a6a4b1070f3754',1,'pulsatrix::qual::None']]],
+  ['normalization_8',['Normalization',['../namespacepulsatrix.html#a94d9ac6240473b5362d1e8e5c11157bbaac61f2e17250a818dee4d12b112aa88f',1,'pulsatrix']]],
+  ['normalized_9',['Normalized',['../namespacepulsatrix_1_1qual.html#a30c2ddefb2af25155f2ced36344b4a3da66b28fcf83c9f24cd5b4d7bdc8f8ba0e',1,'pulsatrix::qual']]],
+  ['notabovenull_10',['NotAboveNull',['../namespacepulsatrix_1_1qual.html#af272d4c0582a24026df5063e40ae5b59a235ebd208a2cbc2336ee7615ec64255d',1,'pulsatrix::qual']]],
+  ['notattempted_11',['NotAttempted',['../namespacepulsatrix_1_1qual.html#a8f2b5f2804c3ea6bd543041e564f8d55aa65db4b39dd3b01787474dcdb81af5f0',1,'pulsatrix::qual']]],
+  ['note_12',['Note',['../namespacepulsatrix.html#acb493e7128783caad38099b6b83c42f3a3b0649c72650c313a357338dcdfb64ec',1,'pulsatrix']]],
+  ['notencoded_13',['NotEncoded',['../namespacepulsatrix_1_1qual.html#a5339eac4492b7d95f6d01c217c963630a503b4e3e4b64dce22b6acb747d251000',1,'pulsatrix::qual']]],
+  ['notrun_14',['NotRun',['../namespacepulsatrix.html#a4fc35ff5910d5ef172a504adc0677192a74fabe97ee9218565bedba910ea8934b',1,'pulsatrix']]],
+  ['notsusceptible_15',['NotSusceptible',['../namespacepulsatrix_1_1qual.html#aa8515d9ad07feac95fad309583769b84a36b09005db176af2d843646d73f675bc',1,'pulsatrix::qual']]],
+  ['null_16',['Null',['../classpulsatrix_1_1JsonValue.html#abc4394f62a71b7f447ca50e841ecc98dabbb93ef26e3c101ff11cdd21cab08a94',1,'pulsatrix::JsonValue']]],
+  ['number_17',['Number',['../classpulsatrix_1_1JsonValue.html#abc4394f62a71b7f447ca50e841ecc98dab2ee912b91d69b435159c7c3f6df7f5f',1,'pulsatrix::JsonValue::Number'],['../namespacepulsatrix_1_1qual.html#a30c2ddefb2af25155f2ced36344b4a3dab2ee912b91d69b435159c7c3f6df7f5f',1,'pulsatrix::qual::Number']]]
 ];

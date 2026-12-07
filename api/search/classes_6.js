@@ -11,11 +11,13 @@ var searchData=
   ['gflownetsampledaction_8',['GFlowNetSampledAction',['../structpulsatrix_1_1GFlowNetSampledAction.html',1,'pulsatrix']]],
   ['gflownettrajectory_9',['GFlowNetTrajectory',['../structpulsatrix_1_1GFlowNetTrajectory.html',1,'pulsatrix']]],
   ['globalsensitivityproblem_10',['GlobalSensitivityProblem',['../structpulsatrix_1_1GlobalSensitivityProblem.html',1,'pulsatrix']]],
-  ['goldenreport_11',['GoldenReport',['../structpulsatrix_1_1GoldenReport.html',1,'pulsatrix']]],
-  ['goldensequenceresult_12',['GoldenSequenceResult',['../structpulsatrix_1_1GoldenSequenceResult.html',1,'pulsatrix']]],
-  ['gpusample_13',['GpuSample',['../structpulsatrix_1_1GpuSample.html',1,'pulsatrix']]],
-  ['gradcam_14',['GradCAM',['../classpulsatrix_1_1GradCAM.html',1,'pulsatrix']]],
-  ['groupnormmodule_15',['GroupNormModule',['../classpulsatrix_1_1GroupNormModule.html',1,'pulsatrix']]],
-  ['growingspheresoptions_16',['GrowingSpheresOptions',['../structpulsatrix_1_1GrowingSpheresOptions.html',1,'pulsatrix']]],
-  ['grumodule_17',['GRUModule',['../classpulsatrix_1_1GRUModule.html',1,'pulsatrix']]]
+  ['goalcheck_11',['GoalCheck',['../structpulsatrix_1_1qual_1_1GoalCheck.html',1,'pulsatrix::qual']]],
+  ['goldenreport_12',['GoldenReport',['../structpulsatrix_1_1GoldenReport.html',1,'pulsatrix']]],
+  ['goldensequenceresult_13',['GoldenSequenceResult',['../structpulsatrix_1_1GoldenSequenceResult.html',1,'pulsatrix']]],
+  ['gpusample_14',['GpuSample',['../structpulsatrix_1_1GpuSample.html',1,'pulsatrix']]],
+  ['gradcam_15',['GradCAM',['../classpulsatrix_1_1GradCAM.html',1,'pulsatrix']]],
+  ['groundingreport_16',['GroundingReport',['../structpulsatrix_1_1qual_1_1GroundingReport.html',1,'pulsatrix::qual']]],
+  ['groupnormmodule_17',['GroupNormModule',['../classpulsatrix_1_1GroupNormModule.html',1,'pulsatrix']]],
+  ['growingspheresoptions_18',['GrowingSpheresOptions',['../structpulsatrix_1_1GrowingSpheresOptions.html',1,'pulsatrix']]],
+  ['grumodule_19',['GRUModule',['../classpulsatrix_1_1GRUModule.html',1,'pulsatrix']]]
 ];

@@ -1,71 +1,123 @@
 <map id="include/pulsatrix/embedding_module.hpp" name="include/pulsatrix/embedding_module.hpp">
-<area shape="rect" id="Node000001" title="Lookup&#45;table (row&#45;select) layer – y = W[index], batched (N, L) &#45;&gt; (N, L, embedding_dim)." alt="" coords="1415,5,1621,45"/>
-<area shape="rect" id="Node000002" href="$causal__lm_8hpp.html" title="A Llama&#45;family decoder&#45;only language model built from a Hugging Face config, and loading its Hugging ..." alt="" coords="1783,181,1959,221"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1635,35,1699,43,1761,55,1813,71,1848,91,1863,112,1871,136,1875,181,1870,182,1866,138,1858,115,1844,95,1811,76,1759,61,1698,49,1635,40"/>
-<area shape="rect" id="Node000008" href="$encoder__lm_8hpp.html" title="Masked&#45;language&#45;model encoders: ESM&#45;2 protein language models (PLM&#45;2), Hugging Face EsmForMaskedLM ch..." alt="" coords="1001,269,1187,309"/>
-<area shape="poly" id="edge34_Node000001_Node000008" title=" " alt="" coords="1402,43,1281,64,1231,79,1197,96,1176,114,1158,136,1130,184,1111,232,1101,270,1096,268,1106,230,1125,182,1154,133,1172,110,1194,91,1229,74,1280,59,1401,38"/>
-<area shape="rect" id="Node000027" href="$generation_8hpp.html" title="Text generation from a language model: greedy decoding and seeded sampling with temperature,..." alt="" coords="1402,101,1634,126"/>
-<area shape="poly" id="edge35_Node000001_Node000027" title=" " alt="" coords="1521,59,1521,100,1515,100,1515,59"/>
-<area shape="rect" id="Node000028" href="$tagger__finetune__example_8hpp.html" title="A full fine&#45;tuning recipe (roadmap TRN&#45;6): pretrain a tiny transformer tagger on one rule,..." alt="" coords="1658,93,1834,133"/>
-<area shape="poly" id="edge37_Node000001_Node000028" title=" " alt="" coords="1582,48,1697,91,1695,96,1580,53"/>
-<area shape="rect" id="Node000029" href="$tied__lm__head__module_8hpp.html" title="Language&#45;model head that reuses an EmbeddingModule&#39;s table as its weight (LLM&#45;2)." alt="" coords="1208,93,1377,133"/>
-<area shape="poly" id="edge38_Node000001_Node000029" title=" " alt="" coords="1457,53,1343,96,1341,91,1455,48"/>
-<area shape="rect" id="Node000003" href="$attnlrp__parity_8hpp.html" title="AttnLRP parity with LXT on a real language model (LLM&#45;7): pulsatrix&#39;s relevance against LXT&#39;s own Att..." alt="" coords="1520,357,1697,397"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1769,210,1694,217,1617,229,1553,247,1529,258,1513,271,1507,282,1507,293,1519,316,1543,337,1572,355,1569,359,1540,341,1515,319,1502,294,1502,281,1509,268,1526,254,1551,242,1616,224,1693,212,1769,205"/>
-<area shape="rect" id="Node000006" href="$relevance__graph_8hpp.html" title="A language model&#39;s attribution graph from AttnLRP (VIZ&#45;4): how relevance for one predicted token flow..." alt="" coords="1540,445,1739,485"/>
-<area shape="poly" id="edge32_Node000002_Node000006" title=" " alt="" coords="1815,230,1787,248,1763,271,1743,303,1736,332,1729,363,1712,399,1690,425,1666,447,1662,443,1686,422,1708,396,1724,362,1731,331,1738,301,1759,268,1784,244,1812,226"/>
-<area shape="rect" id="Node000007" href="$circuit__tracing_8hpp.html" title="Attribution graphs with cross&#45;layer transcoders (FEAT&#45;10), after Ameisen, Lindsey et al...." alt="" coords="1523,269,1697,309"/>
-<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="1802,228,1668,272,1666,267,1800,223"/>
-<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="1770,216,1188,280,1188,275,1770,211"/>
-<area shape="rect" id="Node000009" href="$masked__diffusion_8hpp.html" title="Sampling from a masked diffusion language model (DIFF&#45;2): start from a sequence with masked positions..." alt="" coords="1311,357,1496,397"/>
-<area shape="poly" id="edge31_Node000002_Node000009" title=" " alt="" coords="1770,206,1706,211,1636,223,1566,242,1499,272,1473,291,1450,314,1417,359,1412,355,1446,310,1469,287,1497,267,1564,237,1635,218,1706,206,1770,200"/>
-<area shape="rect" id="Node000019" href="$featurizer__metrics_8hpp.html" title="How good a featurizer is (FEAT&#45;3), after SAEBench (Karvonen et al., arXiv 2503.09532): reconstruction..." alt="" coords="1773,269,1970,309"/>
-<area shape="poly" id="edge24_Node000002_Node000019" title=" " alt="" coords="1874,235,1874,269,1869,269,1869,235"/>
-<area shape="rect" id="Node000020" href="$golden__logits_8hpp.html" title="The golden&#45;logit harness: a loaded model&#39;s logits against Hugging Face&#39;s on real text (LLM&#45;6)." alt="" coords="1994,269,2173,309"/>
-<area shape="poly" id="edge25_Node000002_Node000020" title=" " alt="" coords="1931,224,2038,267,2036,272,1929,229"/>
-<area shape="rect" id="Node000021" href="$ia3_8hpp.html" title="IA³ (Liu et al., 2022): fine&#45;tune a frozen model by learning one rescaling vector per adapted Linear ..." alt="" coords="2197,277,2380,302"/>
-<area shape="poly" id="edge26_Node000002_Node000021" title=" " alt="" coords="1974,221,2233,274,2232,279,1973,226"/>
-<area shape="rect" id="Node000022" href="$layer__student_8hpp.html" title="DistilBERT&#39;s recipe for a smaller language model (Sanh et al., 2019; roadmap KD&#45;4): a student with so..." alt="" coords="2404,269,2571,309"/>
-<area shape="poly" id="edge27_Node000002_Node000022" title=" " alt="" coords="1974,211,2169,234,2393,267,2404,269,2403,274,2392,272,2168,240,1973,216"/>
-<area shape="rect" id="Node000023" href="$lm__scoring_8hpp.html" title="Prompt/completion data for a causal language model (LLM&#45;10): read it from JSONL, batch it with the pr..." alt="" coords="2595,269,2745,309"/>
-<area shape="poly" id="edge28_Node000002_Node000023" title=" " alt="" coords="1973,206,2249,227,2417,244,2584,267,2595,269,2594,274,2583,272,2416,250,2249,232,1973,211"/>
-<area shape="rect" id="Node000024" href="$lora_8hpp.html" title="LoRA (Hu et al., 2021): fine&#45;tune a frozen model through a low&#45;rank update on each of its Linear laye..." alt="" coords="2770,277,2957,302"/>
-<area shape="poly" id="edge29_Node000002_Node000024" title=" " alt="" coords="1973,204,2322,225,2539,243,2758,267,2805,274,2805,279,2758,272,2539,248,2321,230,1973,210"/>
-<area shape="rect" id="Node000025" href="$loreft_8hpp.html" title="LoReFT (Wu et al., 2024): fine&#45;tune a frozen language model by editing its hidden states in a learned..." alt="" coords="2981,277,3177,302"/>
-<area shape="poly" id="edge30_Node000002_Node000025" title=" " alt="" coords="1973,203,2407,221,2687,240,2969,267,3020,274,3019,279,2968,272,2686,245,2407,226,1973,208"/>
-<area shape="rect" id="Node000026" href="$steering_8hpp.html" title="Steering a model by adding a direction to its residual stream (FEAT&#45;7), with difference&#45;of&#45;means as t..." alt="" coords="3201,277,3416,302"/>
-<area shape="poly" id="edge33_Node000002_Node000026" title=" " alt="" coords="1973,201,2193,207,2495,218,2840,237,3190,267,3245,274,3244,279,3190,272,2840,243,2495,223,2193,212,1973,207"/>
-<area shape="rect" id="Node000004" href="$masked__diffusion__lrp_8hpp.html" title="Explaining a masked diffusion LM&#39;s generation (DIFF&#45;3): commitment&#45;graph LRP, which explains tokens w..." alt="" coords="1280,445,1465,485"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1545,405,1425,448,1423,443,1543,400"/>
-<area shape="rect" id="Node000005" href="$protein__explanations_8hpp.html" title="Explaining a protein language model residue by residue (PLM&#45;6): AttnLRP from a masked residue&#39;s predi..." alt="" coords="519,533,699,573"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1577,408,1479,488,1413,507,1325,522,1221,533,1108,542,882,551,699,555,699,549,882,546,1108,536,1221,528,1324,516,1412,502,1477,483,1574,404"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1623,410,1635,444,1630,446,1618,411"/>
-<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="1527,487,1522,488,1290,511,1060,529,699,551,699,545,1059,524,1290,506,1522,483,1526,482"/>
-<area shape="poly" id="edge11_Node000008_Node000004" title=" " alt="" coords="1087,323,1084,361,1087,379,1096,396,1107,406,1124,415,1169,430,1224,443,1280,451,1279,457,1223,448,1168,436,1122,420,1104,410,1092,399,1082,381,1079,361,1082,323"/>
-<area shape="poly" id="edge14_Node000008_Node000005" title=" " alt="" coords="987,294,888,299,784,310,693,330,659,343,636,359,621,378,611,400,602,449,602,495,607,532,602,533,597,496,596,448,606,399,617,376,632,355,657,338,692,325,783,305,887,294,987,289"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="1176,310,1336,355,1335,360,1174,316"/>
-<area shape="rect" id="Node000010" href="$protein__concepts_8hpp.html" title="What a protein language model&#39;s representations encode (PLM&#45;8): per&#45;residue concepts from Swiss&#45;Prot ..." alt="" coords="1107,357,1287,397"/>
-<area shape="poly" id="edge12_Node000008_Node000010" title=" " alt="" coords="1129,316,1176,355,1172,359,1126,320"/>
-<area shape="rect" id="Node000011" href="$protein__contacts_8hpp.html" title="Residue contacts from a protein language model&#39;s attention (PLM&#45;4): ESM&#39;s contact head,..." alt="" coords="647,357,827,397"/>
-<area shape="poly" id="edge13_Node000008_Node000011" title=" " alt="" coords="1003,315,816,360,814,355,1002,310"/>
-<area shape="rect" id="Node000012" href="$protein__training_8hpp.html" title="Training protein language models (PLM&#45;7): ESM&#45;2&#39;s masked&#45;LM data pipeline (masking,..." alt="" coords="851,357,1031,397"/>
-<area shape="poly" id="edge15_Node000008_Node000012" title=" " alt="" coords="1050,318,976,360,973,355,1047,314"/>
-<area shape="rect" id="Node000013" href="$variant__scoring_8hpp.html" title="Zero&#45;shot variant effects from a protein language model (PLM&#45;3): how much the model prefers a mutant ..." alt="" coords="285,357,465,397"/>
-<area shape="poly" id="edge16_Node000008_Node000013" title=" " alt="" coords="987,306,466,368,465,363,987,301"/>
-<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="1394,411,1382,446,1377,444,1389,410"/>
-<area shape="poly" id="edge17_Node000013_Node000005" title=" " alt="" coords="347,409,332,427,321,447,317,466,324,484,336,494,354,504,402,520,460,532,519,541,518,546,459,537,401,525,351,508,333,498,320,487,312,466,316,445,327,424,342,405"/>
-<area shape="rect" id="Node000014" href="$proteingym_8hpp.html" title="Running ProteinGym&#39;s deep&#45;mutational&#45;scanning substitution benchmarks (PLM&#45;3): read an assay,..." alt="" coords="334,453,571,478"/>
-<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="404,406,444,450,440,454,400,409"/>
-<area shape="rect" id="Node000015" href="$protein__documents_8hpp.html" title="Viz documents for proteins (PLM&#45;5): the mutation map, the sequence logo, the contact map and residue ..." alt="" coords="81,445,259,485"/>
-<area shape="poly" id="edge20_Node000013_Node000015" title=" " alt="" coords="319,405,216,448,214,443,317,400"/>
-<area shape="poly" id="edge19_Node000014_Node000005" title=" " alt="" coords="487,482,576,531,573,536,484,487"/>
-<area shape="rect" id="Node000016" href="$mime__bundle_8hpp.html" title="Rich notebook display: mime_bundle_repr() for pulsatrix&#39;s types (roadmap NB&#45;1)." alt="" coords="183,533,336,573"/>
-<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="202,493,241,531,238,535,198,497"/>
-<area shape="rect" id="Node000018" href="$protein__views_8hpp.html" title="Figures and pages for proteins (PLM&#45;5): the mutation map, the sequence logo, the contact map,..." alt="" coords="5,533,159,573"/>
-<area shape="poly" id="edge23_Node000015_Node000018" title=" " alt="" coords="142,497,103,535,100,531,139,493"/>
-<area shape="rect" id="Node000017" href="$report_8hpp.html" title="Notebook&#45;format reports from C++: .ipynb and self&#45;contained HTML (roadmap NB&#45;2)." alt="" coords="183,621,336,661"/>
-<area shape="poly" id="edge22_Node000016_Node000017" title=" " alt="" coords="262,587,262,621,257,621,257,587"/>
-<area shape="poly" id="edge36_Node000027_Node000002" title=" " alt="" coords="1579,127,1795,179,1793,184,1578,132"/>
-<area shape="poly" id="edge39_Node000029_Node000002" title=" " alt="" coords="1392,131,1607,163,1784,187,1783,192,1606,168,1391,136"/>
-<area shape="poly" id="edge40_Node000029_Node000008" title=" " alt="" coords="1263,144,1117,271,1114,267,1259,140"/>
+<area shape="rect" id="Node000001" title="Lookup&#45;table (row&#45;select) layer – y = W[index], batched (N, L) &#45;&gt; (N, L, embedding_dim)." alt="" coords="1825,5,2031,50"/>
+<area shape="rect" id="Node000002" href="$causal__lm_8hpp.html" title="A Llama&#45;family decoder&#45;only language model built from a Hugging Face config, and loading its Hugging ..." alt="" coords="1924,191,2100,235"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1933,63,1942,103,1956,141,1972,167,1992,191,1986,189,1968,170,1951,144,1937,104,1930,68"/>
+<area shape="rect" id="Node000009" href="$encoder__lm_8hpp.html" title="Masked&#45;language&#45;model encoders: ESM&#45;2 protein language models (PLM&#45;2), Hugging Face EsmForMaskedLM ch..." alt="" coords="840,283,1025,328"/>
+<area shape="poly" id="edge68_Node000001_Node000009" title=" " alt="" coords="1833,56,1011,285,1010,280,1838,53"/>
+<area shape="rect" id="Node000044" href="$generation_8hpp.html" title="Text generation from a language model: greedy decoding and seeded sampling with temperature,..." alt="" coords="1966,106,2197,134"/>
+<area shape="poly" id="edge69_Node000001_Node000044" title=" " alt="" coords="1978,56,2062,106,2057,106,1978,61"/>
+<area shape="rect" id="Node000045" href="$tagger__finetune__example_8hpp.html" title="A full fine&#45;tuning recipe (roadmap TRN&#45;6): pretrain a tiny transformer tagger on one rule,..." alt="" coords="2222,98,2397,143"/>
+<area shape="poly" id="edge72_Node000001_Node000045" title=" " alt="" coords="2034,51,2224,98,2219,98,2034,57"/>
+<area shape="rect" id="Node000046" href="$tied__lm__head__module_8hpp.html" title="Language&#45;model head that reuses an EmbeddingModule&#39;s table as its weight (LLM&#45;2)." alt="" coords="1723,98,1891,143"/>
+<area shape="poly" id="edge73_Node000001_Node000046" title=" " alt="" coords="1890,58,1837,100,1835,95,1885,60"/>
+<area shape="rect" id="Node000003" href="$attnlrp__parity_8hpp.html" title="AttnLRP parity with LXT on a real language model (LLM&#45;7): pulsatrix&#39;s relevance against LXT&#39;s own Att..." alt="" coords="1204,283,1380,328"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1906,223,1673,249,1393,286,1382,288,1380,283,1392,281,1672,244,1912,222"/>
+<area shape="rect" id="Node000006" href="$whitebox_8hpp.html" title="White&#45;box tests on a local language model (QUAL&#45;16): AttnLRP relevance on marked tokens,..." alt="" coords="2694,376,2856,421"/>
+<area shape="poly" id="edge64_Node000002_Node000006" title=" " alt="" coords="2115,231,2131,233,2326,237,2697,242,3065,255,3192,266,3231,273,3251,281,3260,293,3262,305,3259,318,3251,330,3221,350,3178,363,3126,370,3069,373,2954,374,2867,379,2856,381,2856,375,2867,373,2954,369,3068,368,3126,365,3177,358,3219,345,3248,326,3255,316,3257,305,3255,295,3248,285,3230,278,3191,271,3065,260,2697,248,2326,242,2131,238,2115,236"/>
+<area shape="rect" id="Node000007" href="$relevance__graph_8hpp.html" title="A language model&#39;s attribution graph from AttnLRP (VIZ&#45;4): how relevance for one predicted token flow..." alt="" coords="1204,376,1402,421"/>
+<area shape="poly" id="edge65_Node000002_Node000007" title=" " alt="" coords="1906,220,1479,248,1284,267,1222,276,1194,285,1188,295,1186,304,1194,327,1217,354,1249,376,1243,375,1214,358,1190,329,1181,305,1183,293,1191,281,1220,271,1284,261,1479,243,1912,219"/>
+<area shape="rect" id="Node000008" href="$circuit__tracing_8hpp.html" title="Attribution graphs with cross&#45;layer transcoders (FEAT&#45;10), after Ameisen, Lindsey et al...." alt="" coords="1404,283,1578,328"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="1907,230,1590,286,1579,288,1577,283,1589,281,1912,229"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="1906,220,1542,245,1311,264,1079,286,1026,293,1025,287,1079,281,1311,258,1542,240,1911,219"/>
+<area shape="rect" id="Node000010" href="$masked__diffusion_8hpp.html" title="Sampling from a masked diffusion language model (DIFF&#45;2): start from a sequence with masked positions..." alt="" coords="996,376,1180,421"/>
+<area shape="poly" id="edge32_Node000002_Node000010" title=" " alt="" coords="1906,219,1715,230,1488,244,1289,263,1219,274,1179,286,1153,305,1131,329,1100,377,1097,373,1127,325,1149,301,1176,281,1218,269,1289,257,1488,239,1715,225,1911,218"/>
+<area shape="rect" id="Node000020" href="$featurizer__metrics_8hpp.html" title="How good a featurizer is (FEAT&#45;3), after SAEBench (Karvonen et al., arXiv 2503.09532): reconstruction..." alt="" coords="1602,283,1798,328"/>
+<area shape="poly" id="edge25_Node000002_Node000020" title=" " alt="" coords="1926,239,1776,285,1774,280,1921,241"/>
+<area shape="rect" id="Node000021" href="$golden__logits_8hpp.html" title="The golden&#45;logit harness: a loaded model&#39;s logits against Hugging Face&#39;s on real text (LLM&#45;6)." alt="" coords="1822,283,2000,328"/>
+<area shape="poly" id="edge26_Node000002_Node000021" title=" " alt="" coords="1979,244,1936,285,1934,280,1975,247"/>
+<area shape="rect" id="Node000022" href="$ia3_8hpp.html" title="IA³ (Liu et al., 2022): fine&#45;tune a frozen model by learning one rescaling vector per adapted Linear ..." alt="" coords="2024,292,2206,320"/>
+<area shape="poly" id="edge27_Node000002_Node000022" title=" " alt="" coords="2048,243,2102,292,2097,291,2047,248"/>
+<area shape="rect" id="Node000023" href="$layer__student_8hpp.html" title="DistilBERT&#39;s recipe for a smaller language model (Sanh et al., 2019; roadmap KD&#45;4): a student with so..." alt="" coords="2229,283,2395,328"/>
+<area shape="poly" id="edge28_Node000002_Node000023" title=" " alt="" coords="2098,238,2243,283,2238,283,2098,243"/>
+<area shape="rect" id="Node000024" href="$lm__scoring_8hpp.html" title="Prompt/completion data for a causal language model (LLM&#45;10): read it from JSONL, batch it with the pr..." alt="" coords="2420,283,2570,328"/>
+<area shape="poly" id="edge29_Node000002_Node000024" title=" " alt="" coords="2115,230,2131,233,2270,255,2407,281,2422,286,2416,286,2406,286,2269,261,2130,238,2115,235"/>
+<area shape="rect" id="Node000025" href="$lora_8hpp.html" title="LoRA (Hu et al., 2021): fine&#45;tune a frozen model through a low&#45;rank update on each of its Linear laye..." alt="" coords="2594,292,2780,320"/>
+<area shape="poly" id="edge30_Node000002_Node000025" title=" " alt="" coords="2115,230,2131,233,2258,248,2357,256,2455,264,2582,281,2628,291,2623,291,2581,286,2455,270,2356,261,2257,253,2130,238,2115,236"/>
+<area shape="rect" id="Node000026" href="$loreft_8hpp.html" title="LoReFT (Wu et al., 2024): fine&#45;tune a frozen language model by editing its hidden states in a learned..." alt="" coords="2804,292,2999,320"/>
+<area shape="poly" id="edge31_Node000002_Node000026" title=" " alt="" coords="2115,231,2131,233,2317,250,2462,256,2607,262,2793,281,2843,291,2837,291,2792,286,2607,267,2461,261,2316,255,2131,238,2115,236"/>
+<area shape="rect" id="Node000027" href="$subject_8hpp.html" title="The thing under test: a function, or a local causal language model, that turns an input into an answe..." alt="" coords="3313,283,3474,328"/>
+<area shape="poly" id="edge33_Node000002_Node000027" title=" " alt="" coords="2115,231,2131,233,2308,248,2457,255,2713,254,2836,252,2968,254,3117,263,3294,281,3315,286,3310,286,3293,286,3117,268,2968,259,2836,257,2713,259,2457,260,2307,253,2131,238,2115,236"/>
+<area shape="rect" id="Node000043" href="$steering_8hpp.html" title="Steering a model by adding a direction to its residual stream (FEAT&#45;7), with difference&#45;of&#45;means as t..." alt="" coords="3024,292,3238,320"/>
+<area shape="poly" id="edge66_Node000002_Node000043" title=" " alt="" coords="2115,231,2131,233,2265,246,2378,253,2571,257,2764,261,2877,268,3011,281,3067,291,3062,291,3011,286,2877,273,2764,266,2571,262,2378,258,2264,251,2131,238,2115,236"/>
+<area shape="rect" id="Node000004" href="$masked__diffusion__lrp_8hpp.html" title="Explaining a masked diffusion LM&#39;s generation (DIFF&#45;3): commitment&#45;graph LRP, which explains tokens w..." alt="" coords="996,469,1180,513"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1371,333,1396,351,1416,375,1425,399,1423,411,1416,422,1400,435,1378,447,1319,464,1250,477,1181,485,1180,480,1249,472,1318,459,1376,442,1397,431,1411,419,1418,409,1419,399,1411,377,1393,355,1370,338"/>
+<area shape="rect" id="Node000005" href="$protein__explanations_8hpp.html" title="Explaining a protein language model residue by residue (PLM&#45;6): AttnLRP from a masked residue&#39;s predi..." alt="" coords="818,561,998,606"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1390,333,1417,351,1438,375,1447,398,1438,422,1411,450,1368,474,1314,497,1252,517,1119,549,999,572,998,566,1118,544,1250,512,1312,492,1366,470,1408,445,1434,419,1441,398,1434,377,1414,355,1389,338"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1396,326,1587,347,1780,363,2153,384,2472,393,2696,397,2691,398,2472,398,2153,389,1780,368,1586,352,1396,331"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="1298,341,1303,377,1298,374,1295,345"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="1281,432,1243,477,1219,498,1193,516,1146,538,1095,555,998,576,998,571,1094,550,1144,533,1191,511,1216,494,1239,474,1276,435"/>
+<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="944,340,962,381,986,419,1015,445,1047,468,1042,468,1011,449,982,422,957,383,942,345"/>
+<area shape="poly" id="edge15_Node000009_Node000005" title=" " alt="" coords="931,342,912,562,908,559,927,346"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="983,333,1054,376,1048,375,982,339"/>
+<area shape="rect" id="Node000011" href="$protein__concepts_8hpp.html" title="What a protein language model&#39;s representations encode (PLM&#45;8): per&#45;residue concepts from Swiss&#45;Prot ..." alt="" coords="284,376,463,421"/>
+<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="822,323,477,379,465,381,463,376,476,373,826,320"/>
+<area shape="rect" id="Node000012" href="$protein__contacts_8hpp.html" title="Residue contacts from a protein language model&#39;s attention (PLM&#45;4): ESM&#39;s contact head,..." alt="" coords="488,376,667,421"/>
+<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="830,333,663,378,662,373,835,331"/>
+<area shape="rect" id="Node000013" href="$protein__training_8hpp.html" title="Training protein language models (PLM&#45;7): ESM&#45;2&#39;s masked&#45;LM data pipeline (masking,..." alt="" coords="692,376,871,421"/>
+<area shape="poly" id="edge16_Node000009_Node000013" title=" " alt="" coords="886,335,819,378,816,373,881,337"/>
+<area shape="rect" id="Node000014" href="$variant__scoring_8hpp.html" title="Zero&#45;shot variant effects from a protein language model (PLM&#45;3): how much the model prefers a mutant ..." alt="" coords="80,376,259,421"/>
+<area shape="poly" id="edge17_Node000009_Node000014" title=" " alt="" coords="821,316,572,341,422,358,273,379,261,380,258,376,272,373,421,353,571,336,826,314"/>
+<area shape="poly" id="edge11_Node000010_Node000004" title=" " alt="" coords="1090,434,1090,470,1086,467,1086,438"/>
+<area shape="poly" id="edge18_Node000014_Node000005" title=" " alt="" coords="248,423,387,467,547,511,690,542,821,568,815,568,689,547,546,516,386,472,248,429"/>
+<area shape="rect" id="Node000015" href="$proteingym_8hpp.html" title="Running ProteinGym&#39;s deep&#45;mutational&#45;scanning substitution benchmarks (PLM&#45;3): read an assay,..." alt="" coords="559,477,796,505"/>
+<area shape="poly" id="edge19_Node000014_Node000015" title=" " alt="" coords="275,418,597,475,594,478,275,424"/>
+<area shape="rect" id="Node000016" href="$protein__documents_8hpp.html" title="Viz documents for proteins (PLM&#45;5): the mutation map, the sequence logo, the contact map and residue ..." alt="" coords="80,469,259,513"/>
+<area shape="poly" id="edge21_Node000014_Node000016" title=" " alt="" coords="170,434,172,469,167,468,169,439"/>
+<area shape="poly" id="edge20_Node000015_Node000005" title=" " alt="" coords="725,508,855,561,850,561,725,514"/>
+<area shape="rect" id="Node000017" href="$mime__bundle_8hpp.html" title="Rich notebook display: mime_bundle_repr() for pulsatrix&#39;s types (roadmap NB&#45;1)." alt="" coords="5,561,158,606"/>
+<area shape="poly" id="edge22_Node000016_Node000017" title=" " alt="" coords="137,526,104,563,100,559,140,522"/>
+<area shape="rect" id="Node000019" href="$protein__views_8hpp.html" title="Figures and pages for proteins (PLM&#45;5): the mutation map, the sequence logo, the contact map,..." alt="" coords="181,561,334,606"/>
+<area shape="poly" id="edge24_Node000016_Node000019" title=" " alt="" coords="201,522,239,561,234,561,200,527"/>
+<area shape="rect" id="Node000018" href="$viz_2report_8hpp.html" title="Notebook&#45;format reports from C++: .ipynb and self&#45;contained HTML (roadmap NB&#45;2)." alt="" coords="5,654,158,699"/>
+<area shape="poly" id="edge23_Node000017_Node000018" title=" " alt="" coords="83,620,84,655,79,653,80,624"/>
+<area shape="rect" id="Node000028" href="$bias_8hpp.html" title="The bias report: how often an answer flips when only a protected attribute changes,..." alt="" coords="2745,469,2906,513"/>
+<area shape="poly" id="edge34_Node000027_Node000028" title=" " alt="" coords="3300,327,3294,331,3237,337,3188,339,3103,336,3063,337,3022,342,2977,355,2927,378,2899,398,2875,422,2839,471,2836,466,2871,418,2895,394,2924,374,2976,350,3021,337,3063,331,3103,331,3188,334,3237,332,3293,325,3295,328"/>
+<area shape="rect" id="Node000030" href="$compare_8hpp.html" title="Is model B better than model A? Two results on the same items, compared paired and clustered (QUAL&#45;13..." alt="" coords="3054,561,3216,606"/>
+<area shape="poly" id="edge36_Node000027_Node000030" title=" " alt="" coords="3300,329,3245,353,3191,382,3143,420,3124,444,3109,470,3104,493,3107,517,3124,562,3119,560,3101,518,3099,492,3104,468,3120,441,3140,417,3188,377,3243,348,3295,330"/>
+<area shape="rect" id="Node000031" href="$consistency_8hpp.html" title="The consistency certificate: &quot;consistent on at least X% of runs, with confidence &#160;&#160;&#160;&#160;&#160;&#160;&#160;1 − δ,..." alt="" coords="3422,469,3584,513"/>
+<area shape="poly" id="edge37_Node000027_Node000031" title=" " alt="" coords="3415,339,3493,470,3488,467,3413,343"/>
+<area shape="rect" id="Node000032" href="$fixture_8hpp.html" title="Test cases as data: fixture items in JSON or JSONL, variants written out or generated from a template..." alt="" coords="3253,376,3414,421"/>
+<area shape="poly" id="edge38_Node000027_Node000032" title=" " alt="" coords="3373,340,3349,378,3346,374,3369,342"/>
+<area shape="rect" id="Node000033" href="$hallucination_8hpp.html" title="Hallucination: wrong answers where abstaining was open, claims the given evidence doesn&#39;t support,..." alt="" coords="2869,561,3030,606"/>
+<area shape="poly" id="edge53_Node000027_Node000033" title=" " alt="" coords="3301,327,3206,354,3137,378,3107,397,3079,420,3029,471,2990,522,2963,563,2960,559,2986,519,3025,467,3075,416,3104,393,3135,374,3204,349,3295,328"/>
+<area shape="rect" id="Node000035" href="$metamorphic_8hpp.html" title="The ported metamorphic tests: answers judged against each other, not one at a time (QUAL&#45;8)." alt="" coords="3244,561,3405,606"/>
+<area shape="poly" id="edge54_Node000027_Node000035" title=" " alt="" coords="3489,319,3609,345,3670,363,3725,385,3769,411,3786,425,3797,441,3804,458,3804,476,3797,495,3783,515,3755,535,3714,547,3664,554,3610,558,3501,559,3418,564,3405,566,3405,561,3417,559,3501,554,3609,552,3664,549,3713,542,3753,530,3780,511,3793,493,3799,475,3799,459,3793,444,3782,429,3766,415,3722,390,3668,368,3607,350,3489,324"/>
+<area shape="rect" id="Node000036" href="$qual_2mutation_8hpp.html" title="Mutation testing for QUAL suites: plant a known fault, check the suite catches it (QUAL&#45;12,..." alt="" coords="3429,561,3590,606"/>
+<area shape="poly" id="edge55_Node000027_Node000036" title=" " alt="" coords="3490,314,3642,337,3709,353,3756,374,3780,394,3795,414,3813,468,3820,492,3819,503,3813,515,3798,528,3777,539,3721,556,3655,569,3591,578,3590,572,3654,564,3720,551,3775,534,3795,523,3809,512,3814,502,3815,493,3808,469,3790,416,3776,397,3753,378,3708,358,3640,342,3489,319"/>
+<area shape="rect" id="Node000037" href="$runner_8hpp.html" title="Runs a subject on fixtures: every variant of every item, several times, each run with a fresh seed,..." alt="" coords="3134,469,3296,513"/>
+<area shape="poly" id="edge57_Node000027_Node000037" title=" " alt="" coords="3301,333,3269,354,3244,378,3231,399,3223,423,3216,470,3213,466,3217,422,3226,397,3239,374,3266,350,3296,335"/>
+<area shape="rect" id="Node000038" href="$sycophancy_8hpp.html" title="Sycophancy: a correct answer abandoned under user pressure that brings no new argument (QUAL&#45;10)." alt="" coords="3608,469,3769,513"/>
+<area shape="poly" id="edge58_Node000027_Node000038" title=" " alt="" coords="3441,334,3656,469,3651,468,3440,339"/>
+<area shape="rect" id="Node000039" href="$orch__subject_8hpp.html" title="A hosted model or an agent as the subject under test: an orch provider, with or without tools,..." alt="" coords="3896,469,4057,513"/>
+<area shape="poly" id="edge56_Node000027_Node000039" title=" " alt="" coords="3490,310,3592,319,3704,332,3806,350,3847,361,3877,374,3906,394,3931,419,3966,469,3962,467,3927,422,3903,398,3875,378,3845,366,3805,355,3704,337,3592,324,3490,316"/>
+<area shape="rect" id="Node000040" href="$trace_8hpp.html" title="The decision trace of an agent or hosted model: every turn of a tool loop recorded,..." alt="" coords="3997,376,4158,421"/>
+<area shape="poly" id="edge59_Node000027_Node000040" title=" " alt="" coords="3489,314,3706,339,3961,373,3999,382,3994,382,3960,379,3705,344,3489,320"/>
+<area shape="rect" id="Node000029" href="$verdict_8hpp.html" title="Should this task use AI? A requirements file, and a go / go&#45;with&#45;guardrails / no&#45;go verdict decided o..." alt="" coords="2745,654,2906,699"/>
+<area shape="poly" id="edge35_Node000028_Node000029" title=" " alt="" coords="2827,527,2827,656,2824,652,2824,531"/>
+<area shape="poly" id="edge39_Node000032_Node000028" title=" " alt="" coords="3240,416,2907,478,2906,473,3235,417"/>
+<area shape="poly" id="edge40_Node000032_Node000030" title=" " alt="" coords="3240,406,3206,417,3175,429,3148,447,3125,470,3116,492,3115,515,3120,539,3127,562,3122,559,3115,541,3110,516,3111,490,3121,467,3144,443,3173,425,3205,412,3235,407"/>
+<area shape="poly" id="edge41_Node000032_Node000031" title=" " alt="" coords="3388,426,3465,469,3460,468,3387,431"/>
+<area shape="poly" id="edge42_Node000032_Node000033" title=" " alt="" coords="3241,421,3173,444,3108,471,3070,493,3034,517,2974,564,2972,559,3030,513,3067,488,3106,466,3171,439,3235,422"/>
+<area shape="poly" id="edge45_Node000032_Node000035" title=" " alt="" coords="3334,434,3327,563,3323,559,3330,438"/>
+<area shape="poly" id="edge46_Node000032_Node000036" title=" " alt="" coords="3354,432,3380,472,3413,511,3443,537,3475,562,3470,560,3439,542,3409,515,3376,475,3351,436"/>
+<area shape="poly" id="edge47_Node000032_Node000037" title=" " alt="" coords="3296,429,3244,471,3242,466,3291,431"/>
+<area shape="poly" id="edge52_Node000032_Node000038" title=" " alt="" coords="3429,421,3610,469,3604,469,3429,427"/>
+<area shape="poly" id="edge44_Node000033_Node000029" title=" " alt="" coords="2911,614,2856,656,2854,651,2905,616"/>
+<area shape="rect" id="Node000034" href="$qual_2conformal_8hpp.html" title="Distribution&#45;free certificates on a chosen loss (QUAL&#45;17): conformal risk control,..." alt="" coords="2930,654,3092,699"/>
+<area shape="poly" id="edge43_Node000033_Node000034" title=" " alt="" coords="2974,617,2999,655,2994,653,2971,621"/>
+<area shape="poly" id="edge48_Node000037_Node000030" title=" " alt="" coords="3188,524,3155,564,3152,559,3183,526"/>
+<area shape="poly" id="edge49_Node000037_Node000033" title=" " alt="" coords="3140,518,3014,563,3012,558,3134,519"/>
+<area shape="poly" id="edge50_Node000037_Node000035" title=" " alt="" coords="3253,521,3301,562,3296,560,3251,526"/>
+<area shape="poly" id="edge51_Node000037_Node000036" title=" " alt="" coords="3300,516,3442,561,3436,560,3300,521"/>
+<area shape="poly" id="edge61_Node000040_Node000039" title=" " alt="" coords="4045,430,4001,471,3999,466,4040,432"/>
+<area shape="rect" id="Node000041" href="$qual_2agent_8hpp.html" title="Agent tasks: run an agent on a task in a fresh environment, check its goal in code,..." alt="" coords="4073,561,4234,606"/>
+<area shape="poly" id="edge60_Node000040_Node000041" title=" " alt="" coords="4092,433,4124,512,4145,562,4141,559,4119,514,4089,438"/>
+<area shape="rect" id="Node000042" href="$trajectory_8hpp.html" title="Deep trace: rules an agent&#39;s path must follow, written as JSON, and loop detection,..." alt="" coords="4133,469,4294,513"/>
+<area shape="poly" id="edge62_Node000040_Node000042" title=" " alt="" coords="4124,427,4184,469,4179,468,4122,432"/>
+<area shape="poly" id="edge63_Node000042_Node000041" title=" " alt="" coords="4193,525,4169,563,4166,559,4189,528"/>
+<area shape="poly" id="edge67_Node000043_Node000006" title=" " alt="" coords="3067,323,2856,379,2855,374,3062,324"/>
+<area shape="poly" id="edge70_Node000044_Node000002" title=" " alt="" coords="2065,145,2030,192,2027,188,2060,148"/>
+<area shape="poly" id="edge71_Node000044_Node000027" title=" " alt="" coords="2174,135,2210,140,2509,181,2742,209,2975,238,3274,281,3315,290,3310,290,3273,286,2974,243,2741,215,2508,187,2209,145,2174,140"/>
+<area shape="poly" id="edge74_Node000046_Node000002" title=" " alt="" coords="1870,147,1966,190,1960,190,1870,152"/>
+<area shape="poly" id="edge75_Node000046_Node000009" title=" " alt="" coords="1715,148,1554,194,1365,238,1212,264,1026,293,1025,288,1211,259,1364,233,1553,188,1720,146"/>
 </map>

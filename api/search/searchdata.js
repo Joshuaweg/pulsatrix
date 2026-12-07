@@ -11,8 +11,8 @@ var indexSectionsWithContent =
   8: "abcdefghijklmnoprstuvwz",
   9: "bjlp",
   10: "p",
-  11: "abcdeghilmnoprstvw",
-  12: "p"
+  11: "abcdeghilmnopqrstvw",
+  12: "gmnptw"
 };
 
 var indexSectionNames =

@@ -1,42 +1,42 @@
 <map id="include/pulsatrix/environment.hpp" name="include/pulsatrix/environment.hpp">
-<area shape="rect" id="Node000001" title="Abstract RL environment interface (gymnasium&#45;shaped reset/step) + StepResult." alt="" coords="88,5,333,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="348,299,414,324"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,33,127,70,91,95,57,124,29,155,12,187,9,203,9,218,14,234,24,249,45,264,76,277,160,294,253,303,333,307,333,312,253,308,159,299,74,282,42,269,20,252,9,236,4,219,3,202,7,185,25,152,53,120,87,91,124,66,186,28"/>
-<area shape="rect" id="Node000003" href="$tensor_8hpp.html" title="N&#45;dimensional tensor – owns a buffer via DeviceBackend*, RAII (Rule of Five)." alt="" coords="350,79,500,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="246,28,378,72,376,77,244,33"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="874,152,933,177"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="501,98,664,119,856,149,861,150,860,156,855,155,663,124,500,104"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="35,225,122,251"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="397,107,279,154,118,222,116,217,277,150,395,102"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="146,225,256,251"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="404,106,321,154,229,219,225,215,318,150,402,102"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="280,225,343,251"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="400,106,368,126,339,154,324,183,317,212,312,211,319,181,335,150,365,122,398,102"/>
-<area shape="rect" id="Node000008" href="$assert_8hpp.html" title="PULSATRIX_ASSERT – debug&#45;only invariant check for programmer errors, distinct from throw (used for ca..." alt="" coords="891,225,1042,251"/>
-<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="501,94,647,111,731,127,813,150,935,216,933,221,811,154,729,132,646,116,500,99"/>
-<area shape="rect" id="Node000011" href="$device__backend_8hpp.html" title="Abstract interface isolating vendor&#45;specific memory/compute operations from Tensor/ComputationGraph." alt="" coords="600,225,815,251"/>
-<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="449,102,674,217,672,222,446,107"/>
-<area shape="rect" id="Node000013" href="$host__guard_8hpp.html" title="PULSATRIX_REQUIRE_HOST – always&#45;on guard for code paths that dereference Tensor::data() on the host." alt="" coords="616,152,799,177"/>
-<area shape="poly" id="edge13_Node000003_Node000013" title=" " alt="" coords="471,101,649,146,648,151,470,107"/>
-<area shape="rect" id="Node000014" href="$shape_8hpp.html" title="Tensor dimension arithmetic – rank, element count, per&#45;dimension access." alt="" coords="350,152,500,177"/>
-<area shape="poly" id="edge17_Node000003_Node000014" title=" " alt="" coords="428,104,428,138,422,138,422,104"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="992,299,1053,324"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="978,249,1007,286,1003,289,973,253"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="860,299,926,324"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="956,253,917,291,913,287,952,249"/>
-<area shape="poly" id="edge12_Node000011_Node000002" title=" " alt="" coords="656,253,428,303,427,297,654,248"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="672,299,743,324"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="710,251,710,285,705,285,705,251"/>
-<area shape="poly" id="edge14_Node000013_Node000009" title=" " alt="" coords="799,173,957,195,1022,208,1044,216,1056,224,1063,240,1061,257,1044,289,1039,287,1056,256,1058,241,1052,227,1041,220,1020,213,956,200,799,178"/>
-<area shape="poly" id="edge15_Node000013_Node000010" title=" " alt="" coords="741,175,785,195,829,223,859,254,881,285,877,288,855,257,826,227,782,199,739,180"/>
-<area shape="poly" id="edge16_Node000013_Node000011" title=" " alt="" coords="710,178,710,212,705,212,705,178"/>
-<area shape="poly" id="edge18_Node000014_Node000002" title=" " alt="" coords="424,178,409,226,391,286,386,285,404,225,419,177"/>
-<area shape="poly" id="edge22_Node000014_Node000005" title=" " alt="" coords="369,180,135,228,134,222,368,175"/>
-<area shape="poly" id="edge19_Node000014_Node000006" title=" " alt="" coords="390,180,251,224,249,219,388,175"/>
-<area shape="poly" id="edge23_Node000014_Node000007" title=" " alt="" coords="408,180,343,220,340,216,405,175"/>
-<area shape="poly" id="edge24_Node000014_Node000008" title=" " alt="" coords="501,173,877,222,876,228,500,179"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="517,225,576,251"/>
-<area shape="poly" id="edge20_Node000014_Node000015" title=" " alt="" coords="446,175,516,216,513,221,443,180"/>
-<area shape="rect" id="Node000016" title=" " alt="" coords="418,225,493,251"/>
-<area shape="poly" id="edge21_Node000014_Node000016" title=" " alt="" coords="432,177,448,212,443,214,427,179"/>
+<area shape="rect" id="Node000001" title="Abstract RL environment interface (gymnasium&#45;shaped reset/step) + StepResult." alt="" coords="86,5,330,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="343,308,409,336"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,36,123,75,88,101,54,131,28,163,11,195,8,211,9,227,14,243,25,258,45,273,75,286,157,303,249,313,331,319,325,320,249,318,157,309,74,291,42,278,21,262,10,245,4,228,3,211,6,194,23,160,51,127,84,97,120,70,185,31"/>
+<area shape="rect" id="Node000003" href="$tensor_8hpp.html" title="N&#45;dimensional tensor – owns a buffer via DeviceBackend*, RAII (Rule of Five)." alt="" coords="345,81,495,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="246,31,370,74,365,77,246,36"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="867,157,925,184"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="496,102,659,122,848,154,855,157,849,158,847,159,658,128,496,107"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="35,232,120,260"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="385,111,274,159,121,228,118,223,272,154,389,108"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="144,232,253,260"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="397,108,316,159,227,225,224,220,313,154,393,111"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="277,232,339,260"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="394,108,363,131,335,158,321,187,313,218,309,215,316,185,331,155,359,127,390,111"/>
+<area shape="rect" id="Node000008" href="$assert_8hpp.html" title="PULSATRIX_ASSERT – debug&#45;only invariant check for programmer errors, distinct from throw (used for ca..." alt="" coords="882,232,1032,260"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="495,97,641,114,724,131,805,154,925,224,920,224,803,159,723,136,640,119,496,103"/>
+<area shape="rect" id="Node000011" href="$device__backend_8hpp.html" title="Abstract interface isolating vendor&#45;specific memory/compute operations from Tensor/ComputationGraph." alt="" coords="594,232,808,260"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="445,107,666,224,661,225,444,112"/>
+<area shape="rect" id="Node000013" href="$host__guard_8hpp.html" title="PULSATRIX_REQUIRE_HOST – always&#45;on guard for code paths that dereference Tensor::data() on the host." alt="" coords="610,157,792,184"/>
+<area shape="poly" id="edge13_Node000003_Node000013" title=" " alt="" coords="470,107,639,152,634,153,470,112"/>
+<area shape="rect" id="Node000014" href="$shape_8hpp.html" title="Tensor dimension arithmetic – rank, element count, per&#45;dimension access." alt="" coords="345,157,495,184"/>
+<area shape="poly" id="edge17_Node000003_Node000014" title=" " alt="" coords="421,107,422,142,418,140,418,111"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="983,308,1043,336"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="968,258,997,297,992,295,966,263"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="825,308,889,336"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="942,260,888,301,886,296,937,261"/>
+<area shape="poly" id="edge12_Node000011_Node000002" title=" " alt="" coords="645,260,425,312,424,307,640,261"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="667,308,736,336"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="703,259,703,294,699,291,699,262"/>
+<area shape="poly" id="edge14_Node000013_Node000009" title=" " alt="" coords="793,179,949,202,1012,215,1034,223,1046,231,1053,247,1052,264,1035,298,1032,294,1047,263,1048,248,1042,234,1031,228,1011,221,948,207,793,185"/>
+<area shape="poly" id="edge15_Node000013_Node000010" title=" " alt="" coords="744,182,785,202,822,231,842,261,853,294,849,291,837,263,818,234,782,206,743,188"/>
+<area shape="poly" id="edge16_Node000013_Node000011" title=" " alt="" coords="703,183,703,218,699,215,700,187"/>
+<area shape="poly" id="edge18_Node000014_Node000002" title=" " alt="" coords="418,183,404,233,386,295,382,291,399,232,414,187"/>
+<area shape="poly" id="edge22_Node000014_Node000005" title=" " alt="" coords="355,188,135,234,134,229,356,182"/>
+<area shape="poly" id="edge19_Node000014_Node000006" title=" " alt="" coords="378,186,254,230,252,225,383,184"/>
+<area shape="poly" id="edge23_Node000014_Node000007" title=" " alt="" coords="402,184,342,226,339,221,398,186"/>
+<area shape="poly" id="edge24_Node000014_Node000008" title=" " alt="" coords="495,179,869,231,864,234,495,185"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="512,232,570,260"/>
+<area shape="poly" id="edge20_Node000014_Node000015" title=" " alt="" coords="442,182,510,224,504,224,441,187"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="413,232,488,260"/>
+<area shape="poly" id="edge21_Node000014_Node000016" title=" " alt="" coords="427,183,442,219,437,217,424,187"/>
 </map>

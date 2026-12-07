@@ -7,5 +7,7 @@ var searchData=
   ['why_4',['Why',['../namespacepulsatrix.html#a7d304e7a712c6931b0f6fb22e532c6b8a91164770fc34b877cc56ccaf61d6eee8',1,'pulsatrix']]],
   ['whynot_5',['WhyNot',['../namespacepulsatrix.html#a7d304e7a712c6931b0f6fb22e532c6b8aac4e5472f1024a04f55b310dc84d1dbd',1,'pulsatrix']]],
   ['wildtypemarginals_6',['WildTypeMarginals',['../namespacepulsatrix.html#ad459b72b938b5edbe52c75cbc8ee743aa8fea96a293e0c36852a4c4d7c139bdb6',1,'pulsatrix']]],
-  ['wordsandpunctuation_7',['WordsAndPunctuation',['../namespacepulsatrix.html#a1c796f1d1ffa3966d6cc310c29a720b4a79e192157e129c1c826c7488bb3769b4',1,'pulsatrix']]]
+  ['wilson_7',['Wilson',['../namespacepulsatrix_1_1qual.html#a0c2472af8f9ac0369b79cace1998e072a72626c2e45e149d005a0d408e80dcfea',1,'pulsatrix::qual']]],
+  ['wordsandpunctuation_8',['WordsAndPunctuation',['../namespacepulsatrix.html#a1c796f1d1ffa3966d6cc310c29a720b4a79e192157e129c1c826c7488bb3769b4',1,'pulsatrix']]],
+  ['wrongoutcome_9',['WrongOutcome',['../namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994aa95ac275fa01340c7eb8c1ae9e13b79b',1,'pulsatrix::qual']]]
 ];

@@ -20,7 +20,7 @@ var group__visualization =
     [ "plot_data.hpp", "plot__data_8hpp.html", null ],
     [ "protein_documents.hpp", "protein__documents_8hpp.html", null ],
     [ "protein_views.hpp", "protein__views_8hpp.html", null ],
-    [ "report.hpp", "report_8hpp.html", null ],
+    [ "report.hpp", "viz_2report_8hpp.html", null ],
     [ "saliency_heatmap_view.hpp", "saliency__heatmap__view_8hpp.html", null ],
     [ "series.hpp", "series_8hpp.html", null ],
     [ "svg.hpp", "svg_8hpp.html", null ],

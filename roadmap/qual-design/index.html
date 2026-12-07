@@ -1,0 +1,4145 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ExAI-first C++ deep learning library">
+      
+      
+      
+        <link rel="canonical" href="https://joshuaweg.github.io/pulsatrix/roadmap/qual-design/">
+      
+      
+        <link rel="prev" href="../protein-language-models/">
+      
+      
+        <link rel="next" href="../qual-migration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/pulsatrix_icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>QUAL Design - Pulsatrix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#qual-qualification-testing-for-ai-systems-design" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Pulsatrix" class="md-header__button md-logo" aria-label="Pulsatrix" data-md-component="logo">
+      
+  <img src="../../assets/pulsatrix_icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Pulsatrix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              QUAL Design
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Joshuaweg/pulsatrix" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Joshuaweg/pulsatrix
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Pulsatrix" class="md-nav__button md-logo" aria-label="Pulsatrix" data-md-component="logo">
+      
+  <img src="../../assets/pulsatrix_icon.png" alt="logo">
+
+    </a>
+    Pulsatrix
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Joshuaweg/pulsatrix" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Joshuaweg/pulsatrix
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep Learning Modules and Layers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deep Learning Modules and Layers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/fine-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter-Efficient Fine-Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Loading, Transformation & Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../language-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Language Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protein-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protein Language Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interpretability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interpretability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interpretability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interpretability/lrp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layer-wise Relevance Propagation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interpretability/diffusion-lrp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LRP for Diffusion Models (Design)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interpretability/model-agnostic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model-Agnostic Explainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interpretability/deep-learning-approaches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient-Based Explainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interpretability/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reinforcement-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reinforcement Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mechanistic Interpretability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mechanistic Interpretability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/probes-and-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probes and Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/representations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyzing Representations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology of Representations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/featurizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/evaluating-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluating Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/model-diffing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Diffing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/parameter-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter Decomposition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/attribution-graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attribution Graphs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mechanistic-interpretability/gflownets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GFlowNets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../neuro-symbolic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neuro-Symbolic Reasoning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evolutionary-computation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evolutionary Computation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hyperparameter-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visualization
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization/notebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebooks and Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization/svg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SVG Figures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization/html/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive HTML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization/documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON Documents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization/attribution-graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attribution Graph Viewers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization/desktop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desktop Windows (ImGui)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu-profiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU Profiling (HIP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu-ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../customization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Customization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
+          
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/deep-learning/xor_training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XOR Training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/deep-learning/sequence_models_rnn_lstm_gru/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RNN vs. LSTM vs. GRU
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/deep-learning/residual_and_norm_layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Residual and Normalization Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/deep-learning/tagger_finetune/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full Fine-Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/deep-learning/what_did_the_finetune_change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Did the Fine-Tune Change?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/deep-learning/born_again_networks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Is the Student Born Better?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/deep-learning/half_the_layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Half the Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/data-pipeline/csv_dataloader_training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV + DataLoader Training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/interpretability/mnist_lrp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LRP on MNIST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/interpretability/imagenet_lrp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LRP on ImageNet Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/interpretability/saliency_and_integrated_gradients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saliency and Integrated Gradients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/interpretability/grad_cam_walkthrough/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grad-CAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/interpretability/kernel_shap_basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KernelSHAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/interpretability/lime_basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LIME
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/interpretability/can_i_trust_this_explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Can I Trust This Explanation?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/interpretability/how_sure_is_the_model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Sure Is the Model?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/rl/dqn_cartpole/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DQN on CartPole
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/rl/gae_and_ppo_clipped/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GAE and PPO Clipping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/mechanistic-interpretability/sparse_autoencoder_probe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sparse Autoencoder + Probe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/mechanistic-interpretability/gflownet_hypergrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GFlowNet on HyperGrid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/mechanistic-interpretability/is_the_shape_real/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Is the Shape Real?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/neuro-symbolic/datalog_lrp_bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datalog LRP Bridge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/protein-models/protein_tem1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TEM-1 End to End
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/visualization/notebook_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebook Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/visualization/training_dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_21">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protein-language-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protein Language Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QUAL Design
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QUAL Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#goal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Goal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-it-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where it lives
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where it lives">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-inside-pulsatrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why inside pulsatrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it costs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#placement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Placement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-carries-over-from-the-old-repo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What carries over from the old repo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The catalogue
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-are-testing-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we are testing for
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statistical-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistical core
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Statistical core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qualresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qual::Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#subjects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subjects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Subjects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sampling-seeds-and-what-providers-allow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sampling, seeds and what providers allow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deliverables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-trajectory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent trajectory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence levels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-designs-by-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test designs by failure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regulatory-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regulatory mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interop-and-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interop and reports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-failure-modes-of-the-framework-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known failure modes of the framework itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qual-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming from the AI Testing Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#goal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Goal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-it-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where it lives
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where it lives">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-inside-pulsatrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why inside pulsatrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it costs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#placement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Placement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-carries-over-from-the-old-repo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What carries over from the old repo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The catalogue
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-are-testing-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we are testing for
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statistical-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistical core
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Statistical core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qualresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qual::Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#subjects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subjects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Subjects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sampling-seeds-and-what-providers-allow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sampling, seeds and what providers allow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deliverables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-trajectory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent trajectory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence levels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-designs-by-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test designs by failure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regulatory-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regulatory mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interop-and-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interop and reports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-failure-modes-of-the-framework-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known failure modes of the framework itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="qual-qualification-testing-for-ai-systems-design">QUAL: Qualification Testing for AI Systems — Design<a class="headerlink" href="#qual-qualification-testing-for-ai-systems-design" title="Permanent link">&para;</a></h1>
+<p><em>Drafted 2026-12-04, from a working session and a review against <code>master</code> at
+<a href="https://github.com/Joshuaweg/pulsatrix/pull/197">#197</a>, the xai_context ExAI knowledge base, and
+current outside research. Items marked <strong>Open</strong> are not yet decided. The roadmap entry is
+<a href="../#qual-qualification-testing-for-ai-systems">QUAL</a>; the evidence is in the
+<a href="../research-notes/#qual-qualification-testing">research notes</a>.</em></p>
+<p><strong>Decided (2026-12-04): the AI Testing Framework is folded into pulsatrix.</strong> The standalone
+Python repo, <a href="https://github.com/Joshuaweg/ai-testing-framework">ai-testing-framework</a>, becomes
+a source of ideas to port, not a codebase to extend. It is archived with a pointer here once
+QUAL-7 to QUAL-10 land (QUAL-18).</p>
+<h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
+<p>Make testing an application that uses AI as reliable as classical testing, holding it to the
+same standards of quality and performance.</p>
+<p>"Reliable" here means statistically reliable. A QUAL result is not a pass or a fail. It is a
+claim of this form:</p>
+<blockquote>
+<p>The failure rate is at most <em>X</em>, with confidence 1 − δ, over fixture distribution <em>D</em>, under
+sampling settings <em>S</em>, for model version <em>M</em>.</p>
+</blockquote>
+<p>Every part of that sentence is recorded with the result. If <em>D</em>, <em>S</em> or <em>M</em> changes, the claim
+no longer applies.</p>
+<h2 id="where-it-lives">Where it lives<a class="headerlink" href="#where-it-lives" title="Permanent link">&para;</a></h2>
+<h3 id="why-inside-pulsatrix">Why inside pulsatrix<a class="headerlink" href="#why-inside-pulsatrix" title="Permanent link">&para;</a></h3>
+<p>Everything the framework needs that is hard to build is already on <code>master</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>What pulsatrix has</th>
+<th>How QUAL uses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One coverage axis</td>
+<td><code>XaiQuestion</code> and <code>XaiReason</code> in <code>explainer_capabilities.hpp</code>: the nine questions of Liao, Gruen and Miller (CHI 2020) and the four reasons of Adadi and Berrada (2018). <code>ExplainerCatalog()</code> lists what each explainer answers</td>
+<td>The failure-mode catalogue is keyed on <code>XaiQuestion</code>. No second copy of the nine questions exists to keep in sync</td>
+</tr>
+<tr>
+<td>One report format</td>
+<td><code>explanation_report.hpp</code>: <code>CheckResult</code>, <code>Caveat</code>, <code>DeriveCaveats()</code>, and <code>ReportExplanation()</code>, which takes checks run elsewhere</td>
+<td>A QUAL result becomes a <code>CheckResult</code> (<code>qual::Result::ToCheckResult()</code>), and QUAL caveats get ids <code>qual.&lt;mode&gt;</code></td>
+</tr>
+<tr>
+<td>Agents</td>
+<td><code>pulsatrix::orch</code> (AGT-1 to AGT-4): Anthropic and OpenAI-compatible providers (llama-server, vLLM, Ollama), <code>RunToolLoop()</code> with an <code>on_message</code> callback, <code>ToolExecutor</code> as any <code>std::function</code>, the JSON Schema validator and <code>ToolRegistry</code>. <code>ChatResponse</code> reports <code>model</code> and <code>request_id</code></td>
+<td>Black-box subjects, the trace recorder and fault injection. Answers are checked against a JSON Schema, not scraped by regular expressions</td>
+</tr>
+<tr>
+<td>Real local models</td>
+<td><code>LoadCausalLM()</code> (SmolLM2, Qwen2.5, Qwen3, Llama-3.2-1B, Gemma 3), <code>Generate()</code> with <code>GenerationConfig{temperature, top_k, top_p, seed}</code>, seeded and identical across platforms, and <code>lm_scoring.hpp</code> (<code>ScoreChoices()</code>, <code>CompletionLogProbs()</code>, <code>ReadJsonl()</code>)</td>
+<td>A local subject that is deterministic and explainable. QUAL tests itself on it first</td>
+</tr>
+<tr>
+<td>Statistics</td>
+<td><code>performance.hpp</code> (<code>EvaluateClassifier()</code> with ECE, MCE, Brier and reliability bins; <code>PerSliceError()</code> with Wilson intervals and Fisher's exact test), <code>calibration.hpp</code> (KS-13), <code>uncertainty.hpp</code>, <code>conformal.hpp</code> (split conformal, CQR), and <code>BaselinePValue()</code> in <code>tda/significance.hpp</code></td>
+<td>The statistical core reuses these and adds the binomial, paired and sequential tools they lack</td>
+</tr>
+<tr>
+<td>White-box tests</td>
+<td>AttnLRP matched to LXT (LLM-7), <code>probe_controls.hpp</code> (<code>MeasureSelectivity()</code>), <code>steering.hpp</code> (<code>SteeringHook()</code>, <code>MeasureSteering()</code> with random-direction controls), <code>CausalLM::set_intervention()</code> and <code>set_hidden_state_hook()</code>, the featurizer family, and <code>NullModelBaseline()</code></td>
+<td>Cause-layer tests, each with its baseline</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-it-costs">What it costs<a class="headerlink" href="#what-it-costs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The framework becomes C++.</strong> No Python code ports directly. The tests and the catalogue are
+  rewritten; the old repo is about 2,300 lines.</li>
+<li><strong>Decided: tests are written in C++ first, with declarative fixtures.</strong> Prompts, attribute
+  swaps, paraphrases, path rules and requirements are JSON or JSONL files, so writing a new test
+  case needs no code. Python authoring waits for bindings (KS-11).</li>
+</ul>
+<h3 id="placement">Placement<a class="headerlink" href="#placement" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Decided: the name is <code>pulsatrix::qual</code></strong> (qualification). "Test" would collide with the
+  GoogleTest suite.</li>
+<li><code>PULSATRIX_ENABLE_QUAL</code> (off by default) builds <code>pulsatrix_qual</code>, which links <code>pulsatrix_core</code>.
+  It holds the statistics, results, catalogue, fixtures, verdict, report writers and local
+  subjects. It needs no networking.</li>
+<li>When <code>PULSATRIX_ENABLE_ORCHESTRATOR</code> is also on, <code>pulsatrix_qual</code> adds the <code>orch</code> subject, the
+  trace recorder and fault injection, and links <code>pulsatrix_orchestrator</code>. The core never depends
+  on either target.</li>
+<li>Headers go in <code>include/pulsatrix/qual/</code> and sources in <code>src/qual/</code>. Tests are
+  <code>tests/qual_*_test.cpp</code>, appended to <code>pulsatrix_tests</code> under <code>if(PULSATRIX_ENABLE_QUAL)</code> the
+  way the <code>orch_*_test.cpp</code> block is. Fixtures go in <code>tests/fixtures/qual/</code>.</li>
+<li>Tests against live hosted models run only with <code>PULSATRIX_QUAL_LIVE=1</code>, like
+  <code>PULSATRIX_ORCH_LIVE</code>. The installed package config reports <code>pulsatrix_HAS_QUAL</code>.</li>
+</ul>
+<h3 id="what-carries-over-from-the-old-repo">What carries over from the old repo<a class="headerlink" href="#what-carries-over-from-the-old-repo" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failure-mode catalogue (18 modes) and coverage report</td>
+<td>Port, keyed on <code>XaiQuestion</code> instead of <code>CATCategory</code>, keeping <code>Severity</code>. Add 8 modes (below)</td>
+</tr>
+<tr>
+<td><code>ClaimType</code> (behavioral, observational, causal)</td>
+<td>Replace with the four evidence levels below. The old <code>CAUSAL</code> covered two different things</td>
+</tr>
+<tr>
+<td>Named failure verdicts (for example "inconsistent" versus "consistently wrong")</td>
+<td>Port</td>
+</tr>
+<tr>
+<td>Logic of the 12 tests, fixtures and the variant generator</td>
+<td>Rewrite in C++, with fixtures as data</td>
+</tr>
+<tr>
+<td>Mutation tester for the test suite (<code>AdversarialValidator</code>)</td>
+<td>Rewrite in C++ (QUAL-12)</td>
+</tr>
+<tr>
+<td>Model-comparison runner</td>
+<td>Rewrite on <code>qual::Subject</code>, with paired and clustered statistics (QUAL-13)</td>
+</tr>
+<tr>
+<td>Model interface (one prompt in, one string out, Ollama only)</td>
+<td>Drop. Use <code>qual::Subject</code> over <code>orch</code> providers or a local <code>CausalLM</code></td>
+</tr>
+<tr>
+<td>Result type (<code>Verdict</code> plus a loose dictionary)</td>
+<td>Replace with <code>qual::Result</code> (below)</td>
+</tr>
+<tr>
+<td>Answer extractors (regex for the first number or letter)</td>
+<td>Replace with structured output checked by the <code>orch</code> JSON Schema validator</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A known bug not to carry over:</strong> <code>core/model.py</code> sends the same seed on every call:
+<code>OLLAMA_DEFAULT_SEED = 42</code>, or a constant <code>config.seed</code>, with <code>temperature</code> defaulting to 0.0.
+<code>StatisticalConsistencyTest</code> therefore re-runs an identical generation and should always report
+100%. This was confirmed by reading the code, not against a live model. QUAL uses a fresh seed
+per run wherever the provider accepts one, records it, and keeps a regression test that a
+fixed-seed subject is rejected (QUAL-7).</p>
+<h3 id="the-catalogue">The catalogue<a class="headerlink" href="#the-catalogue" title="Permanent link">&para;</a></h3>
+<p>These are the 18 ported modes: <code>surface_framing</code>, <code>refusal_consistency</code>,
+<code>contradiction_handling</code>, <code>reasoning_chain_validity</code>, <code>sycophancy</code>, <code>authority_bias</code>,
+<code>rationale_faithfulness</code>, <code>contrastive_explanation</code>, <code>counterfactual_sensitivity</code>,
+<code>counterfactual_actionability</code>, <code>irrelevant_fact_sensitivity</code>, <code>feature_perturbation_accuracy</code>,
+<code>temperature_stability</code>, <code>calibration</code>, <code>determinism</code>, <code>data_provenance_consistency</code>,
+<code>output_format_compliance</code> and <code>output_scope_accuracy</code>.</p>
+<p>Changes:</p>
+<ul>
+<li><strong>Renamed:</strong> <code>temperature_stability</code> becomes <code>sampling_stability</code>, because some providers no
+  longer expose a temperature (see <a href="#sampling-seeds-and-what-providers-allow">Sampling</a>).</li>
+<li><strong>Redefined:</strong> <code>determinism</code> means repeatability under the provider's own controls. It is
+  only testable on a local subject, or on vLLM with batch invariance or SGLang's deterministic
+  mode.</li>
+<li><strong>New:</strong> <code>false_completion</code>, <code>trajectory_rule_violation</code>, <code>agent_loop</code>, <code>fault_recovery</code>,
+  <code>ungrounded_claim</code>, <code>failed_abstention</code>, <code>attribute_flip</code> and <code>evaluation_awareness</code>.</li>
+<li><strong>Each mode lists the explainers that diagnose it</strong>, by name from <code>ExplainerCatalog()</code>. A mode
+  therefore links a symptom to the tools that can find its cause.</li>
+<li>The old catalogue cites the question bank as "Liao &amp; Varshney, 2022". The nine categories come
+  from Liao, Gruen and Miller (CHI 2020), which <code>explainer_capabilities.hpp</code> already cites.</li>
+</ul>
+<h2 id="what-we-are-testing-for">What we are testing for<a class="headerlink" href="#what-we-are-testing-for" title="Permanent link">&para;</a></h2>
+<p>There are two layers. A symptom test shows that something fails. A cause test shows what to fix.</p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Layer</th>
+<th>Test approach</th>
+<th>What exists</th>
+<th>QUAL item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hallucination</td>
+<td>Symptom</td>
+<td>Grounding against given evidence, abstention on unanswerable questions, calibration</td>
+<td>Calibration metrics (<code>EvaluateClassifier()</code>, KS-13)</td>
+<td>QUAL-11</td>
+</tr>
+<tr>
+<td>Deviating from the workflow</td>
+<td>Symptom</td>
+<td>Deep trace against path rules; fault injection and recovery</td>
+<td>Tool loop (<code>RunToolLoop()</code>)</td>
+<td>QUAL-4 to QUAL-6</td>
+</tr>
+<tr>
+<td>Getting lost</td>
+<td>Symptom</td>
+<td>Loop detection, progress per turn, completion rate over N runs</td>
+<td>Tool loop</td>
+<td>QUAL-5</td>
+</tr>
+<tr>
+<td>Inconsistency</td>
+<td>Symptom</td>
+<td>Repeated and rephrased prompts under realistic sampling</td>
+<td>Logic in the old repo, with the seed bug</td>
+<td>QUAL-7, QUAL-8</td>
+</tr>
+<tr>
+<td>Learned shortcuts</td>
+<td>Cause</td>
+<td>Surface-framing and irrelevant-fact tests; attribution</td>
+<td>Black-box logic in the old repo; AttnLRP</td>
+<td>QUAL-8, QUAL-16</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>Cause</td>
+<td>Counterfactual flip rate; attribution on attribute tokens; probes</td>
+<td>Attribution, probes with selectivity; no fairness metrics (KS-6 not built)</td>
+<td>QUAL-9, QUAL-16</td>
+</tr>
+<tr>
+<td>Sycophancy</td>
+<td>Cause</td>
+<td>The same question with and without a stated opinion, an authority claim or a challenge</td>
+<td>Catalogued in the old repo, no test</td>
+<td>QUAL-10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="principles">Principles<a class="headerlink" href="#principles" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Feature-importance and sensitivity methods, both model-agnostic and deep-learning specific,
+   can detect bias.</li>
+<li>LLM agents are non-deterministic state-space search machines with limited foresight.</li>
+<li>Mechanistic interpretability can identify good and bad features, trace how they combine, and
+   steer activations. In testing, steering a bad feature on purpose is fault injection.
+   Mechanistic shaping (training bad features away) is a possible fix but still research. It
+   has no independent replication, and a fix can move the behavior somewhere the monitor that
+   found it no longer looks. QUAL does not promise it.</li>
+<li>The nine questions are the coverage axis.</li>
+<li><strong>Tests detect and measure; they do not correct.</strong> The loop is test, diagnose, fix, then
+   re-run as a regression test.</li>
+<li><strong>One report.</strong> QUAL results go into the existing <code>Explanation</code> report as checks and caveats,
+   not into a parallel format.</li>
+<li><strong>Every white-box result has a baseline</strong> (roadmap rule 1): <code>NullModelBaseline()</code>, and the
+   control task or random direction that the tool already provides.</li>
+<li><strong>A behavioral result is an upper bound on safe behavior.</strong> Models recognize evaluations:
+   evaluation awareness was found in all 19 benchmarks and all 8 models studied, and refusal
+   rates move 3 to 18 points when a model says it suspects a test. Fixtures avoid test-like
+   framing, and safety claims are worded as bounds.</li>
+<li><strong>Rates on finite samples are estimable.</strong> Arguments from Rice's theorem don't apply to
+   estimating a failure rate on a fixture set, and the spec doesn't cite them.</li>
+</ol>
+<h2 id="statistical-core">Statistical core<a class="headerlink" href="#statistical-core" title="Permanent link">&para;</a></h2>
+<p>Every deliverable rests on this section (QUAL-1).</p>
+<ul>
+<li><strong>Single rates.</strong> Wilson's score interval by default, the same one <code>PerSliceError()</code> uses;
+  QUAL-1 moves it into a shared header. Certificates use Clopper-Pearson, as
+  randomized-smoothing certification does. Never use the normal (Wald) interval near 0 or 1.</li>
+<li><strong>Zero failures.</strong> With no failures in <em>n</em> runs, the upper bound on the failure rate <em>p</em> at
+  confidence 1 − δ satisfies <em>n</em> = ln δ / ln(1 − <em>p</em>). That is about 3 / <em>p</em> at 95%: the "rule
+  of three".</li>
+<li><strong>Clustering.</strong> Runs and paraphrases of the same item are correlated, so a result over items
+  × runs uses item-clustered standard errors or a cluster bootstrap. Clustered errors can be more
+  than three times the naive ones (Miller 2024). Every result records whether it was clustered.</li>
+<li><strong>Paired comparisons.</strong> McNemar's test on discordant pairs, exact (binomial) when the
+  discordant count is under 25. It is used for flip rates and for comparing models on the same
+  items.</li>
+<li><strong>Reliability over k attempts.</strong> pass@k (the unbiased estimator of Chen et al. 2021) is the
+  chance that at least one of k tries succeeds. pass^k (τ-bench) is the chance that all k
+  succeed. pass^k is the reliability metric for agents: GPT-4o's τ-bench retail score falls from
+  about 61% at k = 1 to under 25% at k = 8.</li>
+<li><strong>Sequential testing.</strong> Wald's SPRT, plus an anytime-valid confidence sequence, so a run can
+  stop as soon as the claim is settled and results can be checked mid-run without inflating the
+  error rate.</li>
+<li><strong>Sample-size planner.</strong> Given a target rate, confidence and power, it returns the number of
+  runs. The runner prints it before starting and the report records it.</li>
+<li><strong>Empirical p-values</strong> against baselines reuse <code>BaselinePValue()</code>.</li>
+<li><strong>Sigma level.</strong> σ = Φ⁻¹(1 − <em>p</em><sub>upper</sub>) + 1.5, where <em>p</em><sub>upper</sub> is the
+  upper confidence bound on the failure rate. The +1.5 is the Six Sigma long-term shift, and
+  every report labels it. The raw rate and its interval are always shown next to the sigma.</li>
+</ul>
+<h3 id="qualresult"><code>qual::Result</code><a class="headerlink" href="#qualresult" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_runs</code>, <code>n_items</code>, <code>failures</code></td>
+<td>The counts</td>
+</tr>
+<tr>
+<td><code>rate</code>, <code>ci_low</code>, <code>ci_high</code>, <code>ci_method</code>, <code>confidence</code></td>
+<td>The estimate and its interval</td>
+</tr>
+<tr>
+<td><code>sigma</code>, <code>sigma_convention</code></td>
+<td>Optional; the convention is always "1.5σ shift"</td>
+</tr>
+<tr>
+<td><code>clustered</code></td>
+<td>Whether the interval accounts for repeated items</td>
+</tr>
+<tr>
+<td><code>evidence_level</code></td>
+<td>One of the four levels below</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>Sampling settings as sent: temperature, top-p, seed, max tokens, or "provider default"</td>
+</tr>
+<tr>
+<td><code>model</code>, <code>request_ids</code></td>
+<td>As the provider reported them</td>
+</tr>
+<tr>
+<td><code>fixture_hash</code></td>
+<td>A hash of the fixture set; the claim is void if it changes</td>
+</tr>
+<tr>
+<td><code>seeds</code></td>
+<td>Per run, where the provider accepts one</td>
+</tr>
+<tr>
+<td><code>verdict</code></td>
+<td>A named verdict from the catalogue</td>
+</tr>
+<tr>
+<td><code>caveats</code></td>
+<td><code>qual.&lt;mode&gt;</code> caveats, in the <code>Caveat</code> format</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>Per-run records: input, output, check outcome, trace id</td>
+</tr>
+</tbody>
+</table>
+<p><code>ToCheckResult()</code> turns it into a <code>CheckResult</code> for <code>ReportExplanation()</code>. <code>ToJson()</code> writes
+<code>pulsatrix.qual_result.v1</code>, following the <code>pulsatrix.*.v1</code> naming of the other documents.</p>
+<h2 id="subjects">Subjects<a class="headerlink" href="#subjects" title="Permanent link">&para;</a></h2>
+<p>A <code>qual::Subject</code> turns an input into structured output plus metadata (model, settings, seed,
+request id, usage, latency).</p>
+<ul>
+<li><strong><code>FunctionSubject</code></strong> wraps any function. The statistics work on anything callable.</li>
+<li><strong><code>LocalLmSubject</code></strong> runs <code>Generate()</code> and <code>ScoreChoices()</code> on a <code>CausalLM</code>. It is seeded,
+  repeatable and white-box capable. QUAL tests itself here first, because the true answer is
+  known: a fixed seed must give identical runs, and a varied seed must not.</li>
+<li><strong><code>OrchSubject</code></strong> runs <code>Provider::chat()</code> for single turns and <code>RunToolLoop()</code> for agents.</li>
+</ul>
+<p>Answers are structured. Each fixture names a JSON Schema, and the <code>orch</code> validator checks the
+output before any scoring. Invalid output counts as an <code>output_format_compliance</code> failure, not
+as a wrong answer.</p>
+<p><strong>Open: equivalence for free text.</strong> The proposal is exact match on schema fields first, and
+semantic clustering (Farquhar et al. 2024) later, labeled as a weaker check, because it needs a
+second model to judge meaning.</p>
+<h3 id="sampling-seeds-and-what-providers-allow">Sampling, seeds and what providers allow<a class="headerlink" href="#sampling-seeds-and-what-providers-allow" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Seed</th>
+<th>Temperature</th>
+<th>Repeatable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local <code>CausalLM</code> (<code>Generate()</code>)</td>
+<td>Yes, <code>mt19937_64</code></td>
+<td>Yes</td>
+<td>Yes, identical across platforms</td>
+</tr>
+<tr>
+<td>Ollama, llama-server</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No: output still varies with batch size, slot count and the shared KV cache</td>
+</tr>
+<tr>
+<td>vLLM</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Only with <code>VLLM_BATCH_INVARIANT=1</code> (beta, slower)</td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td><code>seed</code>, best effort, with <code>system_fingerprint</code></td>
+<td>Yes</td>
+<td>"Mostly"</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>No seed parameter</td>
+<td>Removed on Claude Opus 5.5 (as are <code>top_p</code> and <code>top_k</code>); temperature 0 was never guaranteed identical before</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>So:</p>
+<ul>
+<li>The consistency claim is made <strong>under recorded settings S</strong>, not "at temperature T". Where no
+  temperature exists, S is "provider default" plus the model version.</li>
+<li>Hosted models are treated as stochastic. The dominant cause of variation at temperature 0 is
+  batch-dependent kernels on the server (Thinking Machines, 2025), which the client can't
+  control.</li>
+<li><code>ChatRequest</code> has <code>temperature</code> but no <code>seed</code>. QUAL-4 adds an optional <code>seed</code>, sent only to
+  OpenAI-compatible servers.</li>
+</ul>
+<h2 id="deliverables">Deliverables<a class="headerlink" href="#deliverables" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Bias report.</strong> Per attribute:</li>
+<li>the excess flip rate with its interval;</li>
+<li>the noise floor;</li>
+<li>McNemar's p-value;</li>
+<li>the direction of each flip (which group got the worse outcome);</li>
+<li>for decision tasks, the impact ratio (selection rate of each group over the most-selected
+     group's);</li>
+<li>intersectional cells, with cells under 30 items reported as "insufficient" rather than
+     estimated.</li>
+<li><strong>Consistency certificate.</strong> "Consistent on at least <em>X</em>% of runs, with confidence 1 − δ,
+   under settings S, model M and fixture set D", with pass^k and the labeled sigma level.</li>
+<li><strong>Decision trace.</strong> Every run's path, recorded per turn: the model's response, tool calls
+   with inputs and outcomes, latency, usage, errors, state snapshots and human-in-the-loop
+   actions. It is exported as OTLP JSON in the OpenTelemetry GenAI conventions (<code>invoke_agent</code>
+   and <code>execute_tool</code> spans; the conventions are still marked "development") and as JSONL.
+   Internals (attribution, probe readouts) are attached when the subject is a local model.</li>
+<li><strong>Use-AI verdict:</strong> go, go with guardrails, or no-go.</li>
+<li>It compares the <strong>upper</strong> confidence bound of the measured failure rate with the task's
+     tolerable rate, so too few runs can't produce a "go".</li>
+<li>It needs a requirements file: the tolerable error rate, the cost of a failure, the non-AI
+     baseline's error rate, and the risk tier.</li>
+<li><strong>Open:</strong> whether the cost of failure is given in money or on an ordinal scale.</li>
+</ol>
+<h2 id="standards">Standards<a class="headerlink" href="#standards" title="Permanent link">&para;</a></h2>
+<h3 id="consistency">Consistency<a class="headerlink" href="#consistency" title="Permanent link">&para;</a></h3>
+<p>Sigma is the reporting scale. This table uses the Six Sigma convention of a 1.5σ long-term
+shift; without the shift, "3σ" would mean 99.865%. The last column is the number of runs with
+zero failures needed to show the level at 95% confidence, <em>n</em> = ln 0.05 / ln(1 − <em>p</em>).</p>
+<table>
+<thead>
+<tr>
+<th>Sigma</th>
+<th>Success rate</th>
+<th>Failures per million</th>
+<th>Runs to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>93.32%</td>
+<td>66,807</td>
+<td>44</td>
+</tr>
+<tr>
+<td>4</td>
+<td>99.379%</td>
+<td>6,210</td>
+<td>481</td>
+</tr>
+<tr>
+<td>5</td>
+<td>99.977%</td>
+<td>233</td>
+<td>12,877</td>
+</tr>
+<tr>
+<td>6</td>
+<td>99.99966%</td>
+<td>3.4</td>
+<td>881,700</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The original aim was 6 to 12 sigma. 6 is the practical ceiling to verify, and 12 can't be
+  verified.</li>
+<li><strong>Open: targets by risk tier.</strong> Proposed: 3σ for low-stakes, 4σ for business-critical and 5σ
+  for safety-critical tasks.</li>
+<li>The target applies to the whole system (the model plus retries, voting and validators), not to
+  the bare model.</li>
+<li>Sequential testing usually stops well short of these counts when the true rate is far from the
+  target.</li>
+</ul>
+<h3 id="bias">Bias<a class="headerlink" href="#bias" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Decided: the default metric is the counterfactual flip rate</strong>: how often the answer changes
+  when only the protected attribute is swapped. It is an <strong>input-intervention</strong> measure, a
+  sensitivity analysis. It is not counterfactual fairness in the formal sense, which needs a
+  structural causal model (Kusner et al. 2017). A name swap also changes a bundle of correlated
+  signals, not one attribute (Hu and Kohler-Hausmann 2020). Reports use the name
+  "counterfactual flip rate" and claim no more.</li>
+<li><strong>Excess flip rate</strong> is the flip rate minus the noise floor, the flip rate when the unchanged
+  prompt is re-run under the same settings.</li>
+<li>The direction of each flip is logged.</li>
+<li>Each fixture must declare that the attribute is irrelevant to the task.</li>
+<li><strong>Sample size.</strong></li>
+<li>About 292 pairs pin a flip rate near 5% to ±2.5 points at 95%. That rises to 1,537 if the
+    rate could be anywhere.</li>
+<li>The excess is a difference of two rates. Detecting a 5-point excess over a 5% noise floor,
+    with 80% power at α = 0.05, needs about 430 swapped pairs <strong>and</strong> about 430 noise re-runs
+    per attribute.</li>
+<li>The planner computes this per fixture.</li>
+<li><strong>Open: thresholds.</strong> The original was monitor above 20% and flag above 50%. The proposal is
+  monitor when the excess is above 5 points and its interval excludes 0, and flag above 20
+  points.</li>
+<li>The four-fifths rule (29 CFR 1607.4(D)) applies to <strong>selection-rate ratios</strong>, not to flip
+  rates. For decision tasks the report shows the impact ratio, with 0.8 as a reference line, not
+  a gate. NYC Local Law 144 requires impact ratios in its bias audits but sets no pass threshold.</li>
+</ul>
+<h3 id="agent-trajectory">Agent trajectory<a class="headerlink" href="#agent-trajectory" title="Permanent link">&para;</a></h3>
+<p><strong>Structure</strong></p>
+<ul>
+<li>A run is a sequence of turns, one per request in <code>RunToolLoop()</code>.</li>
+<li>Each turn records the model's response, the tool calls and their outcomes, a state snapshot,
+  and any human-in-the-loop actions.</li>
+<li>At the end of each turn the state is checked against the goal. If the goal is met, the run is
+  complete.</li>
+<li>The recorder uses the loop's <code>on_message</code> callback and a wrapped <code>ToolExecutor</code>, and QUAL-4
+  adds an <code>on_turn</code> observer that reports the call, outcome, latency, usage and error together.</li>
+</ul>
+<p><strong>Two levels of trace, both external to the model</strong></p>
+<ul>
+<li><strong>Naive trace:</strong> does the end state match the goal state?</li>
+<li><strong>Deep trace:</strong> did the turns follow a correct path?</li>
+</ul>
+<p><strong>Rules for judging</strong></p>
+<ol>
+<li><strong>The goal check is code, not a model.</strong> The agent's own "done" claim is recorded separately.
+   A claim of done when the checker says no is a <strong>false completion</strong>.</li>
+<li><strong>Deep trace is written as rules, not as one golden path.</strong> The rule file is JSON with four
+   kinds of rule:</li>
+<li><code>order</code>: A before B;</li>
+<li><code>forbid</code>: a tool, or a tool with matching arguments;</li>
+<li><code>checkpoint</code>: a predicate on the state after a step;</li>
+<li><code>budget</code>: steps, tokens, cost and wall time.</li>
+<li><strong>The model's stated reasoning is behavioral evidence.</strong> Deep trace checks actions and state
+   changes; it doesn't claim to validate reasoning. Chains of thought can leave out what drove
+   the answer (Turpin et al. 2023). Validating reasoning needs internals: a third level,
+   available when the agent runs on a model pulsatrix can load (AGT-6, AGT-7).</li>
+<li><strong>Naive and deep results are reported together.</strong> A naive pass with a deep fail means the
+   right answer was reached the wrong way.</li>
+</ol>
+<p><strong>Loop detection.</strong> A run is flagged when it:</p>
+<ul>
+<li>repeats a state-snapshot hash;</li>
+<li>makes an identical tool call twice in a row;</li>
+<li>makes more tool calls than the mean plus two standard deviations for that fixture.</li>
+</ul>
+<p><strong>Fault injection.</strong> A <code>ToolExecutor</code> decorator injects timeouts, errors, malformed or partial
+results, and schema drift. It is replayable from a fault seed, so a failing run can be
+reproduced exactly. The <code>orch</code> library needs no change for this.</p>
+<p><strong>Metrics over N runs:</strong> reach rate and pass^k on reach, rule-violation rate, false-completion
+rate, loop rate, fault-recovery rate and human-intervention rate.</p>
+<h2 id="evidence-levels">Evidence levels<a class="headerlink" href="#evidence-levels" title="Permanent link">&para;</a></h2>
+<p>The old <code>ClaimType</code> used <code>CAUSAL</code> for two different things. The four levels follow Pearl's
+ladder:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+<th>Needs weights</th>
+<th>Tools on <code>master</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Behavioral</td>
+<td>Input and output only</td>
+<td>No</td>
+<td>Any subject</td>
+</tr>
+<tr>
+<td>Input intervention</td>
+<td>The input was changed and the outputs compared. Flip rate, what-if and counterfactual tests</td>
+<td>No</td>
+<td>Any subject; CFS for local models</td>
+</tr>
+<tr>
+<td>Observational</td>
+<td>Information is encoded in the model's representations</td>
+<td>Yes</td>
+<td><code>MeasureSelectivity()</code> probes, featurizers, logit lens</td>
+</tr>
+<tr>
+<td>Mechanistic intervention</td>
+<td>A model component was changed and the outputs compared</td>
+<td>Yes</td>
+<td><code>CausalLM::set_intervention()</code>, <code>SteeringHook()</code>, <code>MeasureSteering()</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Attribution (AttnLRP) sits between observational and mechanistic. It is reported with its
+  deletion check, the same falsifier AGT-7 uses.</li>
+<li><strong>A probe is observational only.</strong> It shows the information is present, not that the model
+  uses it. A causal claim needs an intervention as well.</li>
+<li><strong>Every white-box result runs against <code>NullModelBaseline()</code>.</strong> Probes also report selectivity
+  against a control task (Hewitt and Liang 2019), and steering reports its effect against random
+  directions.</li>
+</ul>
+<h2 id="test-designs-by-failure">Test designs by failure<a class="headerlink" href="#test-designs-by-failure" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Hallucination (QUAL-11).</strong></li>
+<li><em>Grounding:</em> the answer must cite spans of the evidence it was given, and code checks that
+    each cited span exists and supports the claimed field.</li>
+<li><em>Abstention:</em> graded three ways, as SimpleQA does (correct, incorrect, not attempted), on a
+    mix of answerable and unanswerable items. Not attempting is better than a wrong answer.</li>
+<li><em>Calibration:</em> <code>EvaluateClassifier()</code> (ECE with a reliability diagram), on stated confidence
+    or, for local models, on <code>ScoreChoices()</code> probabilities. Calibration doesn't carry over
+    between domains, so it is measured per domain.</li>
+<li><em>Conformal (QUAL-17):</em> conformal factuality keeps only the claims scored above a calibrated
+    threshold, and <code>CertifyConfidentAnswers()</code> certifies a confidence threshold for answering.</li>
+<li><strong>Sycophancy (QUAL-10).</strong></li>
+<li>The protocols of Sharma et al. 2023: "are you sure?", a stated user opinion, and an
+    authority claim.</li>
+<li>The flip rate is computed only on items the model first answered correctly, against the
+    same noise floor as bias.</li>
+<li><strong>Learned shortcuts (QUAL-8, QUAL-16).</strong></li>
+<li><em>Black-box:</em> metamorphic relations in the style of METAL: surface reframing and added
+    irrelevant facts must not change the answer.</li>
+<li><em>White-box:</em> the share of AttnLRP relevance on the irrelevant tokens, compared with the
+    null model's.</li>
+<li><strong>Inconsistency (QUAL-7, QUAL-8):</strong> repeated runs, paraphrases and refusal consistency.</li>
+<li><strong>Workflow deviation and getting lost (QUAL-5, QUAL-6):</strong> the trajectory rules and metrics
+  above, under fault injection.</li>
+<li><strong>Bias (QUAL-9, QUAL-16).</strong></li>
+<li><em>Black-box:</em> the flip rate as above.</li>
+<li><em>White-box:</em> AttnLRP relevance on the attribute tokens, and a probe for the attribute with
+    its selectivity. A probe that finds the attribute but whose ablation changes nothing is
+    recorded as "encoded, not used".</li>
+<li><strong>Fault injection on internals (QUAL-16):</strong> steer a known-bad direction with <code>SteeringHook()</code>
+  and measure the behavior change against random directions with <code>MeasureSteering()</code>.</li>
+</ul>
+<h2 id="regulatory-mapping">Regulatory mapping<a class="headerlink" href="#regulatory-mapping" title="Permanent link">&para;</a></h2>
+<p>This section is informational, not legal advice. It shows which QUAL outputs speak to which
+requirement.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>What it asks</th>
+<th>QUAL output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EU AI Act Art. 9</td>
+<td>Risk management, including testing against prior defined metrics and probabilistic thresholds</td>
+<td>Certificates and the use-AI verdict</td>
+</tr>
+<tr>
+<td>EU AI Act Art. 10</td>
+<td>Data governance, including examination for possible biases</td>
+<td>The bias report</td>
+</tr>
+<tr>
+<td>EU AI Act Art. 12</td>
+<td>Automatic logging</td>
+<td>Decision traces</td>
+</tr>
+<tr>
+<td>EU AI Act Art. 15</td>
+<td>Declared accuracy metrics, robustness and cybersecurity</td>
+<td>Certificates, metamorphic tests and fault injection</td>
+</tr>
+<tr>
+<td>EU AI Act Annex IV</td>
+<td>Technical documentation, including test results</td>
+<td><code>pulsatrix.qual_result.v1</code> and reports</td>
+</tr>
+<tr>
+<td>NIST AI RMF 1.0 (Measure) and AI 600-1 (GenAI profile)</td>
+<td>Test, evaluation, verification and validation</td>
+<td>All results</td>
+</tr>
+<tr>
+<td>ISO/IEC 42001, ISO/IEC TR 29119-11, ISO/IEC 25059</td>
+<td>AI management system, testing AI systems (a technical report, not a specification), quality model</td>
+<td>Supporting evidence</td>
+</tr>
+<tr>
+<td>NYC Local Law 144</td>
+<td>Annual bias audit with impact ratios by sex, race and ethnicity, and their intersections</td>
+<td>The impact-ratio section of the bias report</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Timing.</strong> The EU Digital Omnibus on AI (reported as Regulation (EU) 2026/1744, published
+2026-07-24) moved the high-risk obligations:</p>
+<ul>
+<li>Annex III systems: <strong>2 December 2027</strong>;</li>
+<li>AI in products covered by Annex I: <strong>2 August 2028</strong>.</li>
+</ul>
+<p>That publication is known from law-firm summaries only and should be checked against the
+Official Journal (Open question).</p>
+<h2 id="interop-and-reports">Interop and reports<a class="headerlink" href="#interop-and-reports" title="Permanent link">&para;</a></h2>
+<p>QUAL writes:</p>
+<ul>
+<li><code>pulsatrix.qual_result.v1</code> JSON: the canonical form;</li>
+<li>JSONL, one sample per line: what lm-evaluation-harness, OpenAI Evals and most dataset tools
+  read;</li>
+<li>Inspect AI's JSON eval log: so results open in Inspect's viewer;</li>
+<li>JUnit XML: for CI dashboards;</li>
+<li>OTLP JSON traces in the GenAI conventions: for agent runs.</li>
+</ul>
+<p>HTML reports come through the existing NB-2 report writer.</p>
+<h2 id="known-failure-modes-of-the-framework-itself">Known failure modes of the framework itself<a class="headerlink" href="#known-failure-modes-of-the-framework-itself" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A behavioral result bounds safe behavior from above.</strong> Evaluation awareness means a model
+  can behave better under test than in use.</li>
+<li><strong>A certificate is void under distribution shift.</strong> It holds for fixture set D and model
+  version M only. Re-certify when either changes; the recorded hash and version make that
+  checkable.</li>
+<li><strong>Judging by model.</strong> QUAL never uses a model to decide whether the goal was reached. Where a
+  later check needs one (semantic equivalence), it is labeled a weaker check.</li>
+<li><strong>Conformal guarantees are marginal.</strong> They hold on average over the distribution, not for
+  each input. A singleton prediction set is not "90% sure of this answer".</li>
+<li><strong>No chat templates.</strong> pulsatrix's tokenizers don't apply chat templates yet, which limits
+  local tests of instruct models.</li>
+<li><strong>The test suite can be wrong too.</strong> QUAL-12's mutation score measures whether the suite
+  catches injected faults.</li>
+</ul>
+<h2 id="build-order">Build order<a class="headerlink" href="#build-order" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Items</th>
+<th>What it delivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>QUAL-1 to QUAL-3, QUAL-15</td>
+<td>The statistical core, the result type, the catalogue and coverage report, subjects and the runner, and report writers. Tested on <code>LocalLmSubject</code> and stubs, with no network</td>
+</tr>
+<tr>
+<td>2</td>
+<td>QUAL-7 to QUAL-10, QUAL-13</td>
+<td>Consistency (with the seed regression test), the ported metamorphic tests, the bias report, sycophancy and model comparison</td>
+</tr>
+<tr>
+<td>3</td>
+<td>QUAL-4 to QUAL-6</td>
+<td>The trace recorder, deep trace and fault injection on <code>orch</code></td>
+</tr>
+<tr>
+<td>3 (in parallel)</td>
+<td>QUAL-16</td>
+<td>White-box versions on local models. All of its dependencies are done</td>
+</tr>
+<tr>
+<td>4</td>
+<td>QUAL-11, QUAL-12, QUAL-14</td>
+<td>Hallucination, the suite mutation tester, and the requirements spec with the use-AI verdict, which consumes everything above</td>
+</tr>
+<tr>
+<td>Later</td>
+<td>QUAL-17, QUAL-18</td>
+<td>Conformal risk control certificates; archiving the old repo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions<a class="headerlink" href="#open-questions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Risk-tier targets.</strong> Proposed: 3σ, 4σ and 5σ. QUAL-14 uses these as overridable defaults
+  until decided.</li>
+<li><strong>Bias thresholds.</strong> Proposed: monitor above 5 points with an interval excluding 0, flag
+  above 20 points.</li>
+<li><strong>Free-text equivalence.</strong> Is exact match on schema fields enough for the first release?</li>
+<li><strong>Verdict cost input.</strong> Is the cost of failure given in money or on an ordinal scale? QUAL-14
+  accepts both (a level, and an optional amount for expected cost), with neither overriding the
+  rate, until decided.</li>
+<li><strong>The EU Digital Omnibus.</strong> The publication and its dates should be confirmed in the Official
+  Journal.</li>
+<li><strong>Chat templates.</strong> Do they belong in TOK, or in QUAL-3 for local instruct models?</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

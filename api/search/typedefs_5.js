@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['factset_0',['FactSet',['../namespacepulsatrix_1_1datalog.html#a78a6ac1e65d442d7762fd6a966c5c82b',1,'pulsatrix::datalog']]]
+  ['factset_0',['FactSet',['../namespacepulsatrix_1_1datalog.html#a1faaa2614ccb381234f69b14d928bcd9',1,'pulsatrix::datalog']]],
+  ['function_1',['Function',['../classpulsatrix_1_1qual_1_1FunctionSubject.html#a179d6e93751e49fb3468ef32ed7e383e',1,'pulsatrix::qual::FunctionSubject']]]
 ];

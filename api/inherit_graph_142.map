@@ -1,3 +1,17 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classpulsatrix_1_1DataThreadPool.html" title="Minimal, generic thread pool for CPU&#45;side data pipeline work (fetch, decode, transform,..." alt="" coords="5,5,196,31"/>
+<area shape="rect" id="Node000000" href="$classpulsatrix_1_1Decoder.html" title="Turns token strings back into text." alt="" coords="5,161,146,189"/>
+<area shape="rect" id="Node000001" href="$classpulsatrix_1_1ByteFallbackDecoder.html" title="Turns runs of &lt;0x41&gt;&#45;style byte tokens back into text; a run that isn&#39;t valid UTF&#45;8 becomes one U+FFF..." alt="" coords="194,5,417,33"/>
+<area shape="poly" id="edge12_Node000000_Node000001" title=" " alt="" coords="92,147,133,94,161,67,192,44,222,32,219,35,195,48,164,71,137,97,96,150"/>
+<area shape="rect" id="Node000002" href="$classpulsatrix_1_1ByteLevelDecoder.html" title="Maps byte&#45;level characters back to bytes; invalid UTF&#45;8 becomes U+FFFD, as in Hugging Face." alt="" coords="203,57,408,85"/>
+<area shape="poly" id="edge13_Node000000_Node000002" title=" " alt="" coords="105,149,145,121,193,95,231,84,227,87,195,100,148,126,108,153"/>
+<area shape="rect" id="Node000003" href="$classpulsatrix_1_1FuseDecoder.html" title="Concatenates the tokens (Hugging Face&#39;s Fuse decoder)." alt="" coords="220,109,390,137"/>
+<area shape="poly" id="edge14_Node000000_Node000003" title=" " alt="" coords="154,155,243,136,239,139,156,160"/>
+<area shape="rect" id="Node000004" href="$classpulsatrix_1_1MetaspaceDecoder.html" title="The replacement character back to spaces (Hugging Face&#39;s Metaspace decoder). Unless the scheme is Nev..." alt="" coords="200,161,411,189"/>
+<area shape="poly" id="edge15_Node000000_Node000004" title=" " alt="" coords="161,173,201,174,197,176,162,178"/>
+<area shape="rect" id="Node000005" href="$classpulsatrix_1_1ReplaceDecoder.html" title="Replaces a literal string or regex in every token (Hugging Face&#39;s Replace decoder)." alt="" coords="209,213,402,241"/>
+<area shape="poly" id="edge16_Node000000_Node000005" title=" " alt="" coords="155,190,243,211,238,214,155,196"/>
+<area shape="rect" id="Node000006" href="$classpulsatrix_1_1SequenceDecoder.html" title="Runs decoders in order, each on the previous one&#39;s tokens." alt="" coords="204,265,407,293"/>
+<area shape="poly" id="edge17_Node000000_Node000006" title=" " alt="" coords="107,196,148,225,195,250,231,264,226,265,193,255,145,229,106,202"/>
+<area shape="rect" id="Node000007" href="$classpulsatrix_1_1StripDecoder.html" title="Removes up to start leading and stop trailing copies of a character from every token (Hugging Face&#39;s ..." alt="" coords="220,317,390,345"/>
+<area shape="poly" id="edge18_Node000000_Node000007" title=" " alt="" coords="95,200,137,253,164,280,195,302,223,317,218,317,192,307,161,284,133,257,93,205"/>
 </map>

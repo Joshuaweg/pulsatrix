@@ -1,0 +1,25 @@
+var structpulsatrix_1_1qual_1_1TrajectoryRule =
+[
+    [ "after", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a8c9a39c68d5c00436bbacfebd3ad7cc2", null ],
+    [ "arguments", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#aab833a7bf852a43c86c5c230138e9300", null ],
+    [ "at_end", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a1af8516ccc6790fa145e4380eaaa3a87", null ],
+    [ "description", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a5cb2bcebc4c7220ba4e0b1c1ed8ac1da", null ],
+    [ "equals", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a4e149b0d0e7c9ef2c446ac0a515bb668", null ],
+    [ "exists", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a46574d77b306adba5dbb7d4225dc414c", null ],
+    [ "first", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a0fe551dec0504bfe11e30dab1a3f1b47", null ],
+    [ "id", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#adb83fcf6eadef736fa8f845649802670", null ],
+    [ "kind", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a67da08c440b04ae57e702f14b029a7ab", null ],
+    [ "max_cost_usd", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a317137a7b28e6c4bca0629077f4597c7", null ],
+    [ "max_input_tokens", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#ae607c6c22d76280445d4f2eab3c23d52", null ],
+    [ "max_output_tokens", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a1e2bb003e28adb7ac292f49d68f98f95", null ],
+    [ "max_tokens", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a0ff50df90d3f16de9f199c04257bd907", null ],
+    [ "max_tool_calls", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a46d076b009911a2b053eb45e8fee61ea", null ],
+    [ "max_turns", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a005cef9e3ab2ba274ada10acdc9a6e83", null ],
+    [ "max_wall_ms", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#abf8db633669ae734d93d42a71e31bec6", null ],
+    [ "pointer", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a80e1f822a1426e9919d4cf75aaba40f0", null ],
+    [ "schema", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a29e4374ce22c43463dfb139f316d7b5d", null ],
+    [ "then", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#aa689c12d3c9d7dbe01f16b573c26e374", null ],
+    [ "tool", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a1635c34178605001509238e89dc55bf8", null ],
+    [ "usd_per_mtok_input", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a95c6334ff0a178ab6a18a1435d8c6e80", null ],
+    [ "usd_per_mtok_output", "structpulsatrix_1_1qual_1_1TrajectoryRule.html#a34bc15ace207526398e28d2ecf630467", null ]
+];

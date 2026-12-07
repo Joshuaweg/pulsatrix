@@ -23,11 +23,13 @@ var searchData=
   ['topology_5fdocuments_2ehpp_20',['topology_documents.hpp',['../topology__documents_8hpp.html',1,'']]],
   ['topology_5fviews_2ehpp_21',['topology_views.hpp',['../topology__views_8hpp.html',1,'']]],
   ['tpe_2ehpp_22',['tpe.hpp',['../tpe_8hpp.html',1,'']]],
-  ['training_5fdashboard_2ehpp_23',['training_dashboard.hpp',['../training__dashboard_8hpp.html',1,'']]],
-  ['trajectory_5fbalance_5floss_2ehpp_24',['trajectory_balance_loss.hpp',['../trajectory__balance__loss_8hpp.html',1,'']]],
-  ['trajectory_5flrp_2ehpp_25',['trajectory_lrp.hpp',['../trajectory__lrp_8hpp.html',1,'']]],
-  ['transcoder_2ehpp_26',['transcoder.hpp',['../transcoder_8hpp.html',1,'']]],
-  ['transform_2ehpp_27',['transform.hpp',['../transform_8hpp.html',1,'']]],
-  ['transformer_5fblock_2ehpp_28',['transformer_block.hpp',['../transformer__block_8hpp.html',1,'']]],
-  ['trial_2ehpp_29',['trial.hpp',['../trial_8hpp.html',1,'']]]
+  ['trace_2ehpp_23',['trace.hpp',['../trace_8hpp.html',1,'']]],
+  ['training_5fdashboard_2ehpp_24',['training_dashboard.hpp',['../training__dashboard_8hpp.html',1,'']]],
+  ['trajectory_2ehpp_25',['trajectory.hpp',['../trajectory_8hpp.html',1,'']]],
+  ['trajectory_5fbalance_5floss_2ehpp_26',['trajectory_balance_loss.hpp',['../trajectory__balance__loss_8hpp.html',1,'']]],
+  ['trajectory_5flrp_2ehpp_27',['trajectory_lrp.hpp',['../trajectory__lrp_8hpp.html',1,'']]],
+  ['transcoder_2ehpp_28',['transcoder.hpp',['../transcoder_8hpp.html',1,'']]],
+  ['transform_2ehpp_29',['transform.hpp',['../transform_8hpp.html',1,'']]],
+  ['transformer_5fblock_2ehpp_30',['transformer_block.hpp',['../transformer__block_8hpp.html',1,'']]],
+  ['trial_2ehpp_31',['trial.hpp',['../trial_8hpp.html',1,'']]]
 ];

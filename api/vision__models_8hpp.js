@@ -5,5 +5,5 @@ var vision__models_8hpp =
     [ "pulsatrix::VGGConfig", "structpulsatrix_1_1VGGConfig.html", "structpulsatrix_1_1VGGConfig" ],
     [ "pulsatrix::TorchvisionVGG", "classpulsatrix_1_1TorchvisionVGG.html", "classpulsatrix_1_1TorchvisionVGG" ],
     [ "pulsatrix::TorchvisionLoadReport", "structpulsatrix_1_1TorchvisionLoadReport.html", "structpulsatrix_1_1TorchvisionLoadReport" ],
-    [ "LoadTorchvisionWeights", "vision__models_8hpp.html#a09777a00a8ca3e91bd8ea211261b743f", null ]
+    [ "pulsatrix::LoadTorchvisionWeights", "namespacepulsatrix.html#a09777a00a8ca3e91bd8ea211261b743f", null ]
 ];

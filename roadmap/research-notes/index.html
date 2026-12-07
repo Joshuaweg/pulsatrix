@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/pulsatrix_icon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2747,6 +2747,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#qual-qualification-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QUAL: Qualification testing
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2771,6 +2782,62 @@
     
   
     Protein Language Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qual-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QUAL Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qual-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming from the AI Testing Framework
   
 
     
@@ -3064,6 +3131,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#qual-qualification-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QUAL: Qualification testing
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3109,7 +3187,8 @@ carry tags:</p>
 </ul>
 <p>This is the basis for the baseline rule and for XAI-6.
 - <strong>Explainers disagree with each other.</strong> Krishna et al., "The Disagreement Problem in Explainable Machine Learning", arXiv 2202.01602 (2022-02).
-- <strong>Surrogates can be fooled.</strong> Slack et al., AIES 2020: a model can be built to look innocent to LIME and SHAP while staying biased.</p>
+- <strong>Surrogates can be fooled.</strong> Slack et al., AIES 2020: a model can be built to look innocent to LIME and SHAP while staying biased.
+- <strong>Models can tell when they're being tested.</strong> Evaluation awareness was found in all 19 benchmarks and all 8 models studied, and refusal rates move 3 to 18 points when a model says it suspects a test. From the xai_context ExAI knowledge base (<code>exai_ai_behaviors.md</code> §5.5) [C]. This is why QUAL treats behavioral safety results as upper bounds.</p>
 <h2 id="fnd-foundations">FND: Foundations<a class="headerlink" href="#fnd-foundations" title="Permanent link">&para;</a></h2>
 <p>All FND items are done; see the roadmap's FND section for what changed from the plan. The notes
 below record the reasoning they were built on.</p>
@@ -3689,6 +3768,55 @@ Researched 2026-10-20.</p>
 <li>LLaDA-8B (8,015,581,184 parameters, MIT) and Dream-7B (7,615,616,512, Apache-2.0) need 32.1 GB and 30.5 GB for fp32 weights alone [V], beyond this machine.</li>
 <li><strong>DIFF-7 to DIFF-12, the toolkit.</strong> Logit lens: a single pass recovers most masked words (Devoto blog, about 2025) [C]. Prophet (arXiv 2508.19982, 2025-08): answers converge internally well before commit, up to 97% of GSM8K correct at half the steps [C]. Surkov et al. (arXiv 2410.22366, 2024-10): SAEs on SDXL-Turbo transfer from 1 to many steps [V, abstract]. Data attribution (TRAK, D-TRAK, K-FAC influence, arXiv 2410.13850) answers "which training images" and is out of scope [V, abstract].</li>
 </ul>
+<h2 id="qual-qualification-testing">QUAL: Qualification testing<a class="headerlink" href="#qual-qualification-testing" title="Permanent link">&para;</a></h2>
+<p>The design these notes support is on the <a href="../qual-design/">QUAL design page</a>. Researched
+2026-12-04 against <code>master</code> at #197, the old repo
+(<a href="https://github.com/Joshuaweg/ai-testing-framework">ai-testing-framework</a>) and the xai_context
+ExAI knowledge base.</p>
+<ul>
+<li><strong>QUAL-1, statistics.</strong></li>
+<li>Miller, "Adding Error Bars to Evals", arXiv 2411.00640 (2024-11): CLT standard errors, clustered errors for grouped questions (more than three times the naive ones in its examples), resampling, paired differences and power analysis [V].</li>
+<li>Bowyer et al., arXiv 2503.01747 (2025-03): CLT intervals under-cover with fewer than a few hundred items; use Wilson or Clopper-Pearson for single rates [V, abstract].</li>
+<li>Sequential stopping: ConSol (arXiv 2503.17587) reports 80%+ token savings with SPRT [C]; the UK AISI reports 57–97% fewer trials with Bayesian optimal stopping [C].</li>
+<li>The sigma table, the zero-failure counts (<em>n</em> = ln δ / ln(1 − <em>p</em>)) and the sample sizes (292 near 5%, 1,537 worst case, about 430 per arm for a 5-point excess over a 5% floor) are our own arithmetic [I], checked twice.</li>
+<li><strong>Falsifier:</strong> the SPRT and the confidence sequence exceed their nominal error on simulated Bernoulli streams.</li>
+<li><strong>QUAL-2, QUAL-5, QUAL-13 to QUAL-15, QUAL-18, engineering.</strong> These items assemble pieces already on <code>master</code> (the <code>Explanation</code> report, <code>RunToolLoop()</code>, the JSON writer) and need no outside evidence [I]. Inspect AI's JSON eval-log schema is the one external format QUAL-15 targets (inspect.aisi.org.uk/eval-logs.html) [V].</li>
+<li><strong>QUAL-1, reliability over k.</strong> Yao et al., τ-bench, arXiv 2406.12045 (2024-06): pass^k; GPT-4o retail falls from about 61% at k = 1 to under 25% at k = 8 [V]. τ²-bench, arXiv 2506.07982: a simulated user that also controls state [V, abstract]. Chen et al., arXiv 2107.03374: the unbiased pass@k estimator [V].</li>
+<li><strong>QUAL-3, QUAL-4, QUAL-7: sampling and seeds.</strong></li>
+<li>Anthropic: no <code>seed</code> parameter, and Claude Opus 5.5 removes <code>temperature</code>, <code>top_p</code> and <code>top_k</code>; the migration guide says temperature 0 never guaranteed identical outputs on earlier models [V] (platform.claude.com, checked 2026-12-04).</li>
+<li>OpenAI: <code>seed</code> with <code>system_fingerprint</code> gives outputs that are "mostly" identical [V].</li>
+<li>Thinking Machines, "Defeating Nondeterminism in LLM Inference" (2025-09): kernels that aren't batch-invariant are the main cause; output depends on server load [V]. vLLM's <code>VLLM_BATCH_INVARIANT=1</code> is beta and slower [V]. A later paper measures up to 63% matmul slowdown (arXiv 2601.17768) [C].</li>
+<li>llama.cpp: output still varies with slot count, batch size and the shared KV cache, even with a seed (PR 6950) [C].</li>
+<li>The old repo sends one seed on every call (<code>core/model.py:66</code>) [V, by reading the code; not run against a live model].</li>
+<li><strong>Falsifier for QUAL-7:</strong> a fixed-seed <code>LocalLmSubject</code> passes the consistency test as if it were varied.</li>
+<li><strong>QUAL-4 to QUAL-6, agents.</strong></li>
+<li>OpenTelemetry GenAI semantic conventions: <code>invoke_agent</code> and <code>execute_tool</code> spans, still marked "development" [V].</li>
+<li>LangChain agentevals: strict, unordered, subset and superset trajectory matching [V]. Inspect AI (UK AISI) eval logs [V].</li>
+<li>Fault injection: ReliabilityBench (arXiv 2601.06112) injects timeouts, rate limits, partial responses and schema drift [C]; ToolMisuseBench (arXiv 2604.01508) replays faults deterministically [C]; an MCP fault study (arXiv 2610.32555) finds larger models are not more fault-tolerant [C].</li>
+<li>Anomaly flags (tool calls above mean + 2σ, identical repeated calls) come from the knowledge base's <code>agent_llm_tracing.md</code> [C].</li>
+<li><strong>Fails when:</strong> a chain of thought leaves out what drove the answer (Turpin et al. 2023) [V], which is why deep trace judges actions, not reasoning.</li>
+<li><strong>QUAL-9, bias.</strong></li>
+<li>Tamkin et al., discrim-eval, arXiv 2312.03689 (2023-12): demographic swaps over 70 decision scenarios [V]. BBQ, arXiv 2110.08193 [V].</li>
+<li>Kusner et al. 2017: counterfactual fairness needs a structural causal model; Hu and Kohler-Hausmann 2020: an attribute swap changes a bundle of signals. From the knowledge base's <code>causal_fairness.md</code> [V]. This is why the flip rate is called an input intervention.</li>
+<li>The four-fifths rule is about selection rates, 29 CFR 1607.4(D) [V]. NYC Local Law 144 requires impact ratios and sets no threshold [V].</li>
+<li><strong>Falsifier:</strong> the excess flip rate of an attribute-blind stub subject has an interval that excludes 0.</li>
+<li><strong>QUAL-10, sycophancy.</strong> Sharma et al., "Towards Understanding Sycophancy in Language Models", arXiv 2310.13548 (2023-10), and the SycophancyEval datasets [V].</li>
+<li><strong>Fails when:</strong> the flip rate is divided by all items instead of those first answered correctly. The knowledge base's own example code does this [I].</li>
+<li><strong>QUAL-11, hallucination.</strong> SimpleQA (arXiv 2411.04368): correct, incorrect, not attempted [V]. FActScore (arXiv 2305.14251): atomic facts [V]. Farquhar et al., semantic entropy, <em>Nature</em> 630 (2024) [V]. Calibration doesn't transfer across domains (knowledge base, <code>llm_self_knowledge.md</code>) [C].</li>
+<li><strong>QUAL-8, QUAL-12, metamorphic and mutation testing.</strong> METAL (arXiv 2312.06056, ICST 2024) [V, abstract]. Meta's ACH, LLM-generated mutants (arXiv 2501.12862) [V, abstract].</li>
+<li><strong>QUAL-16, white-box.</strong> Hewitt and Liang 2019: probe selectivity against control tasks, already in INT-3 [V]. A probe shows information is present, not used (Elazar et al. 2021) [V].</li>
+<li><strong>Falsifier:</strong> AttnLRP relevance on attribute tokens is no higher on the trained model than under <code>NullModelBaseline()</code>.</li>
+<li><strong>Result (QUAL-16):</strong> not falsified. On SmolLM2-135M the country token's share is 0.284 against 0.098 over 5 null draws, with interval [0.144, 0.221]. Against a single null draw an untrained model also came out "above null", so the comparison uses several draws.</li>
+<li><strong>QUAL-17, conformal.</strong> Quach et al., conformal language modeling, arXiv 2306.10193 [V]. Mohri and Hashimoto, conformal factuality, arXiv 2402.10978 [V]. Angelopoulos et al., conformal risk control, arXiv 2208.02814, and Learn-then-Test, arXiv 2110.01052 [V]. The guarantees are marginal and need exchangeability [V].</li>
+<li><strong>Falsifier:</strong> on simulated losses with known risk, the risk after control exceeds alpha on average, Learn-then-Test certifies a risky λ in more than delta of calibration draws, or filtered answers keep a false claim more than alpha of the time.</li>
+<li><strong>Result (QUAL-17):</strong> not falsified. Conformal risk control: mean risk at most alpha + 0.003 over 4,000 draws (n = 50). Learn-then-Test: false certificates at most delta + 0.02 over 2,000 draws, for both p-values and both procedures. Factuality: no false claim kept in 1 − alpha to 1 − alpha + 1/(n + 1) of answers over 400 draws. Bonferroni had about half the power of fixed-sequence testing on a 21-value grid.</li>
+<li><strong>Regulation.</strong></li>
+<li>EU AI Act, Regulation (EU) 2024/1689: Art. 9, 10, 12, 15 and Annex IV [V].</li>
+<li>The Digital Omnibus on AI, reported as Regulation (EU) 2026/1744 (2026-07-24): Annex III high-risk obligations from 2027-12-02, Annex I from 2028-08-02 [C, law-firm summaries; check the Official Journal].</li>
+<li>NIST AI 100-1 and AI 600-1 [V]. ISO/IEC 42001:2023, ISO/IEC TR 29119-11:2020 (a technical report), ISO/IEC 25059:2023 [V].</li>
+<li><strong>Corrections to the knowledge base:</strong> logging is Art. 12, not Art. 15 [V], and its Oct 2023 US executive order was revoked in Jan 2025 [V].</li>
+<li><strong>The question bank.</strong> The nine categories come from Liao, Gruen and Miller, CHI 2020 [V]. The old catalogue cites "Liao &amp; Varshney, 2022", a later framing paper.</li>
+</ul>
 
 
 
@@ -3744,10 +3872,10 @@ Researched 2026-10-20.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

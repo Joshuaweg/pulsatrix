@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['wise_20relevance_20propagation_0',['Layer-wise Relevance Propagation',['../group__interpretability__lrp.html',1,'']]]
+  ['validation_0',['Data Loading, Transformation &amp;amp; Validation',['../group__data__pipeline.html',1,'']]],
+  ['visualization_1',['Visualization',['../group__visualization.html',1,'']]]
 ];

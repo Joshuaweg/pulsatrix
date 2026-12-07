@@ -12,7 +12,7 @@ var searchData=
   ['neuralpredicatequeryresult_9',['NeuralPredicateQueryResult',['../structpulsatrix_1_1datalog_1_1NeuralPredicateQueryResult.html',1,'pulsatrix::datalog']]],
   ['neuralpredicaterelevanceresult_10',['NeuralPredicateRelevanceResult',['../structpulsatrix_1_1datalog_1_1NeuralPredicateRelevanceResult.html',1,'pulsatrix::datalog']]],
   ['nfcnormalizer_11',['NfcNormalizer',['../classpulsatrix_1_1NfcNormalizer.html',1,'pulsatrix']]],
-  ['node_12',['node',['../structpulsatrix_1_1AttributionGraph_1_1Node.html',1,'pulsatrix::AttributionGraph::Node'],['../structpulsatrix_1_1CircuitGraphDocument_1_1Node.html',1,'pulsatrix::CircuitGraphDocument::Node'],['../classpulsatrix_1_1Node.html',1,'pulsatrix::Node']]],
+  ['node_12',['Node',['../structpulsatrix_1_1AttributionGraph_1_1Node.html',1,'pulsatrix::AttributionGraph::Node'],['../structpulsatrix_1_1CircuitGraphDocument_1_1Node.html',1,'pulsatrix::CircuitGraphDocument::Node'],['../classpulsatrix_1_1Node.html',1,'pulsatrix::Node']]],
   ['nodegene_13',['NodeGene',['../structpulsatrix_1_1NodeGene.html',1,'pulsatrix']]],
   ['nodemetadata_14',['NodeMetadata',['../structpulsatrix_1_1ActivationSnapshot_1_1NodeMetadata.html',1,'pulsatrix::ActivationSnapshot']]],
   ['noiseschedule_15',['NoiseSchedule',['../classpulsatrix_1_1NoiseSchedule.html',1,'pulsatrix']]],

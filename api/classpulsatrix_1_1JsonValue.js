@@ -1,7 +1,7 @@
 var classpulsatrix_1_1JsonValue =
 [
     [ "Array", "classpulsatrix_1_1JsonValue.html#a5a709423c36088a3722e7783d88c2eb4", null ],
-    [ "Object", "classpulsatrix_1_1JsonValue.html#a7ad308f3064315d2ccb5d8deeebad84c", null ],
+    [ "Object", "classpulsatrix_1_1JsonValue.html#aa92f477b2d7f4d9a73fd78c2dd9a4b28", null ],
     [ "Type", "classpulsatrix_1_1JsonValue.html#abc4394f62a71b7f447ca50e841ecc98d", [
       [ "Null", "classpulsatrix_1_1JsonValue.html#abc4394f62a71b7f447ca50e841ecc98dabbb93ef26e3c101ff11cdd21cab08a94", null ],
       [ "Bool", "classpulsatrix_1_1JsonValue.html#abc4394f62a71b7f447ca50e841ecc98dac26f15e86e3de4c398a8273272aba034", null ],

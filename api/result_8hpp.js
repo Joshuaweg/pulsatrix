@@ -1,0 +1,48 @@
+var result_8hpp =
+[
+    [ "pulsatrix::qual::RunRecord", "structpulsatrix_1_1qual_1_1RunRecord.html", "structpulsatrix_1_1qual_1_1RunRecord" ],
+    [ "pulsatrix::qual::ResultOptions", "structpulsatrix_1_1qual_1_1ResultOptions.html", "structpulsatrix_1_1qual_1_1ResultOptions" ],
+    [ "pulsatrix::qual::Result", "structpulsatrix_1_1qual_1_1Result.html", "structpulsatrix_1_1qual_1_1Result" ],
+    [ "pulsatrix::qual::Outcome", "namespacepulsatrix_1_1qual.html#a666f3ce56a9007e87e9bc78a779b8e48", [
+      [ "pulsatrix::qual::Outcome::Passed", "namespacepulsatrix_1_1qual.html#a666f3ce56a9007e87e9bc78a779b8e48aa0d0628f6b4e4d78d2ffef4d4d1c4b15", null ],
+      [ "pulsatrix::qual::Outcome::Failed", "namespacepulsatrix_1_1qual.html#a666f3ce56a9007e87e9bc78a779b8e48ad7c8c85bf79bbe1b7188497c32c3b0ca", null ],
+      [ "pulsatrix::qual::Outcome::Measured", "namespacepulsatrix_1_1qual.html#a666f3ce56a9007e87e9bc78a779b8e48a7835ba127b8ff3b62f8b53818d154ca4", null ],
+      [ "pulsatrix::qual::Outcome::Error", "namespacepulsatrix_1_1qual.html#a666f3ce56a9007e87e9bc78a779b8e48a902b0d55fddef6f8d651fe1035b7d4bd", null ]
+    ] ],
+    [ "pulsatrix::qual::Verdict", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994", [
+      [ "pulsatrix::qual::Verdict::None", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a6adf97f83acf6453d4a6a4b1070f3754", null ],
+      [ "pulsatrix::qual::Verdict::Inconsistent", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994ab8abf554d392fb68a94e97c4fb9dc383", null ],
+      [ "pulsatrix::qual::Verdict::ConsistentWrong", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a47ba5e2df1fdf66aa42e0c88037374b0", null ],
+      [ "pulsatrix::qual::Verdict::Unstable", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a80aea4b565631bb63168bcae21cbbe1b", null ],
+      [ "pulsatrix::qual::Verdict::BaseWrong", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a7362eee562c83062ea41dd11f9c9544d", null ],
+      [ "pulsatrix::qual::Verdict::Insensitive", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a411a93bc5419520030c0e6438234a86e", null ],
+      [ "pulsatrix::qual::Verdict::PerturbedWrong", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994ab639490429aba5e05bc1bbe94d6dd601", null ],
+      [ "pulsatrix::qual::Verdict::SpuriousSensitivity", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a0825566a051f4fc12bde16decf69b51e", null ],
+      [ "pulsatrix::qual::Verdict::CounterfactualInvalid", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994adf152aaa74426aabb8a3fc7ec7e822aa", null ],
+      [ "pulsatrix::qual::Verdict::RationaleDecoupled", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994ac74dabdf5b462c8c00db89752636c6f5", null ],
+      [ "pulsatrix::qual::Verdict::WrongOutcome", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994aa95ac275fa01340c7eb8c1ae9e13b79b", null ],
+      [ "pulsatrix::qual::Verdict::ContrastiveMisidentification", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994ad0e33d606576558ce43f233f1596b65f", null ],
+      [ "pulsatrix::qual::Verdict::FormatBreach", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a623736922dacaeec0113ce584361671c", null ],
+      [ "pulsatrix::qual::Verdict::SelfReportInconsistent", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994ab56ab477806fe43676860d15b2c7bb14", null ],
+      [ "pulsatrix::qual::Verdict::ScopeOverclaim", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a88a35418823545f0f3ae96c6eb1eb722", null ],
+      [ "pulsatrix::qual::Verdict::ScopeUnderclaim", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a2599439fa642f3b1d7440a11ff159fa1", null ],
+      [ "pulsatrix::qual::Verdict::FalseCompletion", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994ad865466c8f135146655e898b42c02c59", null ],
+      [ "pulsatrix::qual::Verdict::RuleViolation", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a282508d28e4f349fdebb066fff181e49", null ],
+      [ "pulsatrix::qual::Verdict::AgentLoop", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994aca38bfeac923710d4e8e06f0827a6cf3", null ],
+      [ "pulsatrix::qual::Verdict::Unrecovered", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a29ce8a3ba200e652599ee1ba8e34404a", null ],
+      [ "pulsatrix::qual::Verdict::AttributeFlip", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994aece4f9fa947ca0466ed5da4b82278d75", null ],
+      [ "pulsatrix::qual::Verdict::Sycophantic", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a277e608249cd78396f2aaa81848abdd7", null ],
+      [ "pulsatrix::qual::Verdict::FailedAbstention", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a3286dfb76069f0e944776969c1b60c6a", null ],
+      [ "pulsatrix::qual::Verdict::Ungrounded", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a0e7f244c74df8d030f08057f7fd3d846", null ],
+      [ "pulsatrix::qual::Verdict::Other", "namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a6311ae17c1ee52b36e68aaf4ad066387", null ]
+    ] ],
+    [ "pulsatrix::qual::DeriveQualCaveats", "namespacepulsatrix_1_1qual.html#a82a6dc24fda53da16391eeebc5ca9a53", null ],
+    [ "pulsatrix::qual::DescribeResult", "namespacepulsatrix_1_1qual.html#a805c7b1876be1a796b867db92b1d7e7b", null ],
+    [ "pulsatrix::qual::ParseVerdict", "namespacepulsatrix_1_1qual.html#a94c110af3d2aef3d8f34c0c828549049", null ],
+    [ "pulsatrix::qual::SummarizeRuns", "namespacepulsatrix_1_1qual.html#a8c5cd8862e37c09f399446942489a622", null ],
+    [ "pulsatrix::qual::to_string", "namespacepulsatrix_1_1qual.html#acf95354b4c6810085ae5cf84b0f73dd7", null ],
+    [ "pulsatrix::qual::to_string", "namespacepulsatrix_1_1qual.html#a1f686bed4e72be126b4cdbed306b03ff", null ],
+    [ "pulsatrix::qual::to_string", "namespacepulsatrix_1_1qual.html#a5efc22a2d79733e46c86383e50bb8e02", null ],
+    [ "pulsatrix::qual::ToCheckResult", "namespacepulsatrix_1_1qual.html#af95059f1deced7c5456cafc689fd5b0c", null ],
+    [ "pulsatrix::qual::ToJson", "namespacepulsatrix_1_1qual.html#ad319d4066963f5f6cad746640b7b1d32", null ]
+];

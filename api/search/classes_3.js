@@ -25,11 +25,12 @@ var searchData=
   ['diversecounterfactualoptions_22',['DiverseCounterfactualOptions',['../structpulsatrix_1_1DiverseCounterfactualOptions.html',1,'pulsatrix']]],
   ['diversecounterfactualresult_23',['DiverseCounterfactualResult',['../structpulsatrix_1_1DiverseCounterfactualResult.html',1,'pulsatrix']]],
   ['dmsvariants_24',['DmsVariants',['../structpulsatrix_1_1DmsVariants.html',1,'pulsatrix']]],
-  ['dominanteigenresult_25',['DominantEigenResult',['../structpulsatrix_1_1DominantEigenResult.html',1,'pulsatrix']]],
-  ['doubleeigenresult_26',['DoubleEigenResult',['../structpulsatrix_1_1DoubleEigenResult.html',1,'pulsatrix']]],
-  ['dqnagent_27',['DQNAgent',['../classpulsatrix_1_1DQNAgent.html',1,'pulsatrix']]],
-  ['dqnloss_28',['DQNLoss',['../classpulsatrix_1_1DQNLoss.html',1,'pulsatrix']]],
-  ['dropoutmodule_29',['DropoutModule',['../classpulsatrix_1_1DropoutModule.html',1,'pulsatrix']]],
-  ['dualnumber_30',['DualNumber',['../structpulsatrix_1_1datalog_1_1DualNumber.html',1,'pulsatrix::datalog']]],
-  ['dualsemiring_31',['DualSemiring',['../structpulsatrix_1_1datalog_1_1DualSemiring.html',1,'pulsatrix::datalog']]]
+  ['domaincalibration_25',['DomainCalibration',['../structpulsatrix_1_1qual_1_1DomainCalibration.html',1,'pulsatrix::qual']]],
+  ['dominanteigenresult_26',['DominantEigenResult',['../structpulsatrix_1_1DominantEigenResult.html',1,'pulsatrix']]],
+  ['doubleeigenresult_27',['DoubleEigenResult',['../structpulsatrix_1_1DoubleEigenResult.html',1,'pulsatrix']]],
+  ['dqnagent_28',['DQNAgent',['../classpulsatrix_1_1DQNAgent.html',1,'pulsatrix']]],
+  ['dqnloss_29',['DQNLoss',['../classpulsatrix_1_1DQNLoss.html',1,'pulsatrix']]],
+  ['dropoutmodule_30',['DropoutModule',['../classpulsatrix_1_1DropoutModule.html',1,'pulsatrix']]],
+  ['dualnumber_31',['DualNumber',['../structpulsatrix_1_1datalog_1_1DualNumber.html',1,'pulsatrix::datalog']]],
+  ['dualsemiring_32',['DualSemiring',['../structpulsatrix_1_1datalog_1_1DualSemiring.html',1,'pulsatrix::datalog']]]
 ];

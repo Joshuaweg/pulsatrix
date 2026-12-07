@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['paramselector_0',['ParamSelector',['../namespacepulsatrix.html#a8c9f567af9d9ab47a4408a4ed322ca06',1,'pulsatrix']]],
-  ['predictfn_1',['PredictFn',['../namespacepulsatrix.html#a0cfe98a4b9d257145af8f113d714d226',1,'pulsatrix']]]
+  ['paramselector_0',['ParamSelector',['../namespacepulsatrix.html#a58b171718ae7275eb41b8616c1a2d2d6',1,'pulsatrix']]],
+  ['predictfn_1',['PredictFn',['../namespacepulsatrix.html#a1f8e5959a9b5682c11a213d7a77ff1a6',1,'pulsatrix']]]
 ];

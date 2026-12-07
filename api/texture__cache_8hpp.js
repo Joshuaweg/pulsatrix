@@ -1,5 +1,5 @@
 var texture__cache_8hpp =
 [
     [ "pulsatrix::TextureCache", "classpulsatrix_1_1TextureCache.html", "classpulsatrix_1_1TextureCache" ],
-    [ "TextureId", "texture__cache_8hpp.html#aae38e5361268c504e9b96249e75707a8", null ]
+    [ "pulsatrix::TextureId", "namespacepulsatrix.html#aa5c46f2dc0ebeb8d15e89846f5b0b86b", null ]
 ];

@@ -6,10 +6,11 @@ var topics =
     [ "Mechanistic Interpretability", "group__mech__interp.html", "group__mech__interp" ],
     [ "Topological Data Analysis", "group__tda.html", "group__tda" ],
     [ "Neuro-Symbolic Reasoning", "group__neuro__symbolic.html", "group__neuro__symbolic" ],
-    [ "Data Loading, Transformation & Validation", "group__data__pipeline.html", "group__data__pipeline" ],
+    [ "Data Loading, Transformation &amp; Validation", "group__data__pipeline.html", "group__data__pipeline" ],
     [ "Evolutionary Computation", "group__evolutionary.html", "group__evolutionary" ],
     [ "Visualization", "group__visualization.html", "group__visualization" ],
     [ "Hyperparameter Optimization", "group__hyperparameter__optimization.html", "group__hyperparameter__optimization" ],
     [ "System Monitoring", "group__system__monitoring.html", "group__system__monitoring" ],
-    [ "LLM Agents", "group__orchestrator.html", "group__orchestrator" ]
+    [ "LLM Agents", "group__orchestrator.html", "group__orchestrator" ],
+    [ "Qualification Testing", "group__qualification.html", "group__qualification" ]
 ];

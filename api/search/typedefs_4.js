@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['embedfn_0',['EmbedFn',['../namespacepulsatrix.html#a34ff8f66bb833c4cb4f5499374e3751e',1,'pulsatrix']]],
-  ['explainfn_1',['ExplainFn',['../namespacepulsatrix.html#af0e563c5452d92e9003dedfe6a588b6a',1,'pulsatrix']]]
+  ['embedfn_0',['EmbedFn',['../namespacepulsatrix.html#ae96d993f3752d7cd9bf2e43d2d62752f',1,'pulsatrix']]],
+  ['explainfn_1',['ExplainFn',['../namespacepulsatrix.html#a5232ab0dcfcc4b0cc94fd8b9fa6c6cd4',1,'pulsatrix']]]
 ];

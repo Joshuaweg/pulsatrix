@@ -7,9 +7,9 @@ var counterfactual_8hpp =
     [ "pulsatrix::GrowingSpheresOptions", "structpulsatrix_1_1GrowingSpheresOptions.html", "structpulsatrix_1_1GrowingSpheresOptions" ],
     [ "pulsatrix::DiverseCounterfactualOptions", "structpulsatrix_1_1DiverseCounterfactualOptions.html", "structpulsatrix_1_1DiverseCounterfactualOptions" ],
     [ "pulsatrix::DiverseCounterfactualResult", "structpulsatrix_1_1DiverseCounterfactualResult.html", "structpulsatrix_1_1DiverseCounterfactualResult" ],
-    [ "FindCounterfactual", "counterfactual_8hpp.html#a8a82a07b90dfe58bbd2ba7737817bf38", null ],
-    [ "FindDiverseCounterfactuals", "counterfactual_8hpp.html#ae70ed95b4dc32b9e3c948e45ab5d9608", null ],
-    [ "GrowingSpheresCounterfactual", "counterfactual_8hpp.html#a8127a18f393e1717ab86029507fb4c20", null ],
-    [ "MedianAbsoluteDeviation", "counterfactual_8hpp.html#a1b0b92b9316f35e591eef693d59fa911", null ],
-    [ "Plausibility", "counterfactual_8hpp.html#a1278028152aeba3ba54ea1d9cd30ae00", null ]
+    [ "pulsatrix::FindCounterfactual", "namespacepulsatrix.html#a8a82a07b90dfe58bbd2ba7737817bf38", null ],
+    [ "pulsatrix::FindDiverseCounterfactuals", "namespacepulsatrix.html#ae70ed95b4dc32b9e3c948e45ab5d9608", null ],
+    [ "pulsatrix::GrowingSpheresCounterfactual", "namespacepulsatrix.html#a8127a18f393e1717ab86029507fb4c20", null ],
+    [ "pulsatrix::MedianAbsoluteDeviation", "namespacepulsatrix.html#a1b0b92b9316f35e591eef693d59fa911", null ],
+    [ "pulsatrix::Plausibility", "namespacepulsatrix.html#a1278028152aeba3ba54ea1d9cd30ae00", null ]
 ];

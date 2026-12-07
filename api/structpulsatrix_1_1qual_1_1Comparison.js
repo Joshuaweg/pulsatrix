@@ -1,0 +1,26 @@
+var structpulsatrix_1_1qual_1_1Comparison =
+[
+    [ "adjusted_p", "structpulsatrix_1_1qual_1_1Comparison.html#afeb2a5384dd3c65e7006b5cceed0e0f9", null ],
+    [ "clustered", "structpulsatrix_1_1qual_1_1Comparison.html#a8c8458b76d12e3eaa5841e0da7008bcf", null ],
+    [ "confidence", "structpulsatrix_1_1qual_1_1Comparison.html#abaa56d1e137bd6a053f8de79d1be3cb9", null ],
+    [ "difference", "structpulsatrix_1_1qual_1_1Comparison.html#aa4142433f78fa3677389b1fba027248a", null ],
+    [ "difference_interval", "structpulsatrix_1_1qual_1_1Comparison.html#a2adb2e431a14c0da939a54905e3e1f50", null ],
+    [ "direction", "structpulsatrix_1_1qual_1_1Comparison.html#ae9b9fdb54a9ffa880a964795997ccf8b", null ],
+    [ "excluded_runs", "structpulsatrix_1_1qual_1_1Comparison.html#aa8251e49b8aa654ce065a56480745562", null ],
+    [ "failures_a", "structpulsatrix_1_1qual_1_1Comparison.html#ab737aa13a7201220a7aaecdf02779ed7", null ],
+    [ "failures_b", "structpulsatrix_1_1qual_1_1Comparison.html#a1a52fcac96468069375994a6cb5a4251", null ],
+    [ "fixture_hash", "structpulsatrix_1_1qual_1_1Comparison.html#adacc58396ac038594ef2997df09e1cc3", null ],
+    [ "improved", "structpulsatrix_1_1qual_1_1Comparison.html#a1831508b760f6200032c38b27b89d998", null ],
+    [ "items", "structpulsatrix_1_1qual_1_1Comparison.html#af081d7de72c65ff8117d3551e28d17ed", null ],
+    [ "margin", "structpulsatrix_1_1qual_1_1Comparison.html#aabbf6d664a021603dff388243852437a", null ],
+    [ "mcnemar", "structpulsatrix_1_1qual_1_1Comparison.html#a31f46340f3acaa49294e2b5157fb02f9", null ],
+    [ "mode", "structpulsatrix_1_1qual_1_1Comparison.html#a26d97058c707c7c5e9d5ef86379489cb", null ],
+    [ "model_a", "structpulsatrix_1_1qual_1_1Comparison.html#aa5cd3bad8387cd06254676fc30e20104", null ],
+    [ "model_b", "structpulsatrix_1_1qual_1_1Comparison.html#a0ed38614bbe0baa1c25ac12f8573089e", null ],
+    [ "non_inferior", "structpulsatrix_1_1qual_1_1Comparison.html#a578c0f0052f110f6d2965323280d204b", null ],
+    [ "rate_a", "structpulsatrix_1_1qual_1_1Comparison.html#a451cac3f82d47e31bfb306f18286a13c", null ],
+    [ "rate_b", "structpulsatrix_1_1qual_1_1Comparison.html#ad23318f223f80e2f0835280bf406a87c", null ],
+    [ "regressed", "structpulsatrix_1_1qual_1_1Comparison.html#a6404997861886d71fcf0f3d8631290fd", null ],
+    [ "runs", "structpulsatrix_1_1qual_1_1Comparison.html#a9a65f649d467ef53fbc108cde0856309", null ],
+    [ "unpaired_items", "structpulsatrix_1_1qual_1_1Comparison.html#a654e4dedb6eb4f7c092f91f16cf64bdb", null ]
+];

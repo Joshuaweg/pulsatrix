@@ -10,5 +10,5 @@ var searchData=
   ['xaireason_7',['XaiReason',['../namespacepulsatrix.html#a0b67dc6545aa4959c870323f2df97d05',1,'pulsatrix']]],
   ['xor_5ftraining_5fexample_2ehpp_8',['xor_training_example.hpp',['../xor__training__example_8hpp.html',1,'']]],
   ['xorfitness_9',['XORFitness',['../namespacepulsatrix.html#abfe03e4b59e544ec28edddfd5afd1ad6',1,'pulsatrix']]],
-  ['xornetwork_10',['xornetwork',['../classpulsatrix_1_1XorNetwork.html',1,'pulsatrix::XorNetwork'],['../classpulsatrix_1_1XorNetwork.html#a2968f5439d522cb89801f7f07199eef4',1,'pulsatrix::XorNetwork::XorNetwork()']]]
+  ['xornetwork_10',['XorNetwork',['../classpulsatrix_1_1XorNetwork.html',1,'pulsatrix::XorNetwork'],['../classpulsatrix_1_1XorNetwork.html#a2968f5439d522cb89801f7f07199eef4',1,'pulsatrix::XorNetwork::XorNetwork()']]]
 ];

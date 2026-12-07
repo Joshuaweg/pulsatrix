@@ -1,0 +1,26 @@
+var structpulsatrix_1_1qual_1_1Result =
+[
+    [ "conclusive", "structpulsatrix_1_1qual_1_1Result.html#a40926e62f6a9fe45eec78652db6d411f", null ],
+    [ "caveats", "structpulsatrix_1_1qual_1_1Result.html#a2f0109508501523cdf62e9bc3d876186", null ],
+    [ "clustered", "structpulsatrix_1_1qual_1_1Result.html#a575ee1748617581b22b799e153379300", null ],
+    [ "confidence", "structpulsatrix_1_1qual_1_1Result.html#ae7813c63c5be98b615e69927304eade7", null ],
+    [ "effective_runs", "structpulsatrix_1_1qual_1_1Result.html#aba70e820c988904670bff053d0fefc1e", null ],
+    [ "errors", "structpulsatrix_1_1qual_1_1Result.html#a2e2fbc61a8a93db2e15d9dd275341a3e", null ],
+    [ "evidence", "structpulsatrix_1_1qual_1_1Result.html#a311b329e2feff2088011076ff9b6fc5a", null ],
+    [ "evidence_level", "structpulsatrix_1_1qual_1_1Result.html#a083cb86fbd03f59de988b8a553eb4238", null ],
+    [ "failures", "structpulsatrix_1_1qual_1_1Result.html#ae13c74ea13eee78ebdf1afb0e878630b", null ],
+    [ "fixture_hash", "structpulsatrix_1_1qual_1_1Result.html#a1bccc0821582a0fa7bf800be86b24c8b", null ],
+    [ "interval", "structpulsatrix_1_1qual_1_1Result.html#abff6afc6d63125a864cb5722073078ae", null ],
+    [ "items", "structpulsatrix_1_1qual_1_1Result.html#a5baf5b8c1f27a027ae0c55aa131b409c", null ],
+    [ "max_failure_rate", "structpulsatrix_1_1qual_1_1Result.html#af2c8c8141a9dde1c08206d19181b024c", null ],
+    [ "method", "structpulsatrix_1_1qual_1_1Result.html#a1011d03d485098688e6778a157ac2dc0", null ],
+    [ "mode", "structpulsatrix_1_1qual_1_1Result.html#a4fb3d8647feccb9088a2c0c9564921bd", null ],
+    [ "model", "structpulsatrix_1_1qual_1_1Result.html#a91e290c7c9d8eb0ca8cce291c3bca711", null ],
+    [ "outcome", "structpulsatrix_1_1qual_1_1Result.html#ad64866de32e008fc01ca0f365e094e31", null ],
+    [ "rate", "structpulsatrix_1_1qual_1_1Result.html#a4c857873adfdc6ca7d09b6b39b517bb2", null ],
+    [ "runs", "structpulsatrix_1_1qual_1_1Result.html#a2eaca2cb43f557e065ddc914b2518345", null ],
+    [ "settings", "structpulsatrix_1_1qual_1_1Result.html#a58532c33500fbe4b7689c328960287ac", null ],
+    [ "sigma", "structpulsatrix_1_1qual_1_1Result.html#aff1524b32716603583ca09d31940375b", null ],
+    [ "verdict", "structpulsatrix_1_1qual_1_1Result.html#ad68b3afaf6304395134bd6b06e00ca6f", null ],
+    [ "verdict_counts", "structpulsatrix_1_1qual_1_1Result.html#a45339d411640ee65d6e16b19e641a2b1", null ]
+];

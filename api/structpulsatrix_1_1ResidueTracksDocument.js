@@ -1,7 +1,7 @@
 var structpulsatrix_1_1ResidueTracksDocument =
 [
-    [ "Feature", "structpulsatrix_1_1ResidueTracksDocument_1_1Feature.html", "structpulsatrix_1_1ResidueTracksDocument_1_1Feature" ],
     [ "Track", "structpulsatrix_1_1ResidueTracksDocument_1_1Track.html", "structpulsatrix_1_1ResidueTracksDocument_1_1Track" ],
+    [ "Feature", "structpulsatrix_1_1ResidueTracksDocument_1_1Feature.html", "structpulsatrix_1_1ResidueTracksDocument_1_1Feature" ],
     [ "features", "structpulsatrix_1_1ResidueTracksDocument.html#a412e78619883f2b62885394979814a7c", null ],
     [ "first_position", "structpulsatrix_1_1ResidueTracksDocument.html#ad0f168c0c7233973d59addf8ba75316b", null ],
     [ "residue_ids", "structpulsatrix_1_1ResidueTracksDocument.html#a07ac28ce867f26e5a4f78a6c089f8e73", null ],

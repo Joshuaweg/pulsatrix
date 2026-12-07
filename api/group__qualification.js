@@ -1,0 +1,25 @@
+var group__qualification =
+[
+    [ "agent.hpp", "qual_2agent_8hpp.html", null ],
+    [ "bias.hpp", "bias_8hpp.html", null ],
+    [ "catalogue.hpp", "catalogue_8hpp.html", null ],
+    [ "compare.hpp", "compare_8hpp.html", null ],
+    [ "conformal.hpp", "qual_2conformal_8hpp.html", null ],
+    [ "consistency.hpp", "consistency_8hpp.html", null ],
+    [ "faults.hpp", "faults_8hpp.html", null ],
+    [ "fixture.hpp", "fixture_8hpp.html", null ],
+    [ "hallucination.hpp", "hallucination_8hpp.html", null ],
+    [ "metamorphic.hpp", "metamorphic_8hpp.html", null ],
+    [ "mutation.hpp", "qual_2mutation_8hpp.html", null ],
+    [ "orch_subject.hpp", "orch__subject_8hpp.html", null ],
+    [ "report.hpp", "qual_2report_8hpp.html", null ],
+    [ "result.hpp", "result_8hpp.html", null ],
+    [ "runner.hpp", "runner_8hpp.html", null ],
+    [ "statistics.hpp", "statistics_8hpp.html", null ],
+    [ "subject.hpp", "subject_8hpp.html", null ],
+    [ "sycophancy.hpp", "sycophancy_8hpp.html", null ],
+    [ "trace.hpp", "trace_8hpp.html", null ],
+    [ "trajectory.hpp", "trajectory_8hpp.html", null ],
+    [ "verdict.hpp", "verdict_8hpp.html", null ],
+    [ "whitebox.hpp", "whitebox_8hpp.html", null ]
+];

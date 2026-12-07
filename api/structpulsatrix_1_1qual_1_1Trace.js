@@ -1,0 +1,27 @@
+var structpulsatrix_1_1qual_1_1Trace =
+[
+    [ "response_models", "structpulsatrix_1_1qual_1_1Trace.html#a9766840693f7210bdbc1d87924e7b5e9", null ],
+    [ "usage", "structpulsatrix_1_1qual_1_1Trace.html#a24c3a37188423adddb4ec457426dc89f", null ],
+    [ "agent", "structpulsatrix_1_1qual_1_1Trace.html#a59306f15d6f2799ac46ac9144be21bd0", null ],
+    [ "attributes", "structpulsatrix_1_1qual_1_1Trace.html#ad3e82da09f5a11f0b059474c7e07d7cb", null ],
+    [ "end", "structpulsatrix_1_1qual_1_1Trace.html#a43ef321e81e66f41be9b6e72cf26cc0b", null ],
+    [ "error", "structpulsatrix_1_1qual_1_1Trace.html#a325bdce7c0b006d4e73796b4332d55fe", null ],
+    [ "error_type", "structpulsatrix_1_1qual_1_1Trace.html#a40204d468a4d5632396915e782339ed5", null ],
+    [ "faults", "structpulsatrix_1_1qual_1_1Trace.html#a731e37e3b5bac75c4ed62bfe7f5adfac", null ],
+    [ "hit_turn_limit", "structpulsatrix_1_1qual_1_1Trace.html#a000e810868f850e15390a6898fd37f82", null ],
+    [ "initial_state", "structpulsatrix_1_1qual_1_1Trace.html#a44cdafc3bf866684fa75b59f575c6acf", null ],
+    [ "input", "structpulsatrix_1_1qual_1_1Trace.html#a4469a2d0c0ef428467ba07a78ab0fb7c", null ],
+    [ "max_tokens", "structpulsatrix_1_1qual_1_1Trace.html#a7cdda9a6c7749f576b9171024e1f61d2", null ],
+    [ "output", "structpulsatrix_1_1qual_1_1Trace.html#abc401efc35935c3a3edf170e33df3575", null ],
+    [ "provider", "structpulsatrix_1_1qual_1_1Trace.html#a6fe24c47af4a134938c415eb6913bbe1", null ],
+    [ "request_model", "structpulsatrix_1_1qual_1_1Trace.html#a1327f04dfafa1d7f1fc2ec94989d7309", null ],
+    [ "seed", "structpulsatrix_1_1qual_1_1Trace.html#ab9b00d3dc400824c0fdbea12d0f7376f", null ],
+    [ "span_id", "structpulsatrix_1_1qual_1_1Trace.html#a8a6aec1f6ac453071febe6e90689313d", null ],
+    [ "start", "structpulsatrix_1_1qual_1_1Trace.html#a148eae1f8381a9427218645c2ccb083c", null ],
+    [ "states", "structpulsatrix_1_1qual_1_1Trace.html#a542efaa65c87c0796193663c5b713ce7", null ],
+    [ "temperature", "structpulsatrix_1_1qual_1_1Trace.html#a7b64cc675d768a7603fae5902311095f", null ],
+    [ "tool_span_ids", "structpulsatrix_1_1qual_1_1Trace.html#a0becc455bcae9755df94d163be52a914", null ],
+    [ "trace_id", "structpulsatrix_1_1qual_1_1Trace.html#a171d5e99c5c204c762883b97123eed82", null ],
+    [ "turn_span_ids", "structpulsatrix_1_1qual_1_1Trace.html#a02311c0b330dc498ac2a4632da5669f3", null ],
+    [ "turns", "structpulsatrix_1_1qual_1_1Trace.html#a020650de601804d6aa46f5c2dd233312", null ]
+];

@@ -5,9 +5,16 @@ var searchData=
   ['f64_2',['F64',['../namespacepulsatrix.html#a4635e5585e80a55ee96adcfd4f80b57ba1ad5f6f3069070ec4cbbdc94d5e61e0e',1,'pulsatrix']]],
   ['f8_5fe4m3_3',['F8_E4M3',['../namespacepulsatrix.html#a4635e5585e80a55ee96adcfd4f80b57bac9380ca0127510f76c06ade6b81271ab',1,'pulsatrix']]],
   ['f8_5fe5m2_4',['F8_E5M2',['../namespacepulsatrix.html#a4635e5585e80a55ee96adcfd4f80b57ba06a19e218a0cc6bb001b6403c5ed75b2',1,'pulsatrix']]],
-  ['failed_5',['Failed',['../namespacepulsatrix.html#a4fc35ff5910d5ef172a504adc0677192ad7c8c85bf79bbe1b7188497c32c3b0ca',1,'pulsatrix']]],
-  ['first_6',['First',['../namespacepulsatrix.html#ad7a1ebc92bdef322b1c30385aac7c066a7fb55ed0b7a30342ba6da306428cae04',1,'pulsatrix']]],
-  ['fisherexact_7',['FisherExact',['../namespacepulsatrix.html#a2b6bf1ccf4ae4b9cc008d14b9167db0da7b5c4ea03a00e418befa75804cef8eda',1,'pulsatrix']]],
-  ['flatten_8',['Flatten',['../namespacepulsatrix.html#afac97d73c04740a34d6f4ce4298789d8a4adae1c15e93fd1abd85fcdd8b948e10',1,'pulsatrix']]],
-  ['forward_9',['Forward',['../namespacepulsatrix.html#ac3da2e922bee53159b132d1220b12633a67d2f6740a8eaebf4d5c6f79be8da481',1,'pulsatrix']]]
+  ['failed_5',['Failed',['../namespacepulsatrix.html#a4fc35ff5910d5ef172a504adc0677192ad7c8c85bf79bbe1b7188497c32c3b0ca',1,'pulsatrix::Failed'],['../namespacepulsatrix_1_1qual.html#a666f3ce56a9007e87e9bc78a779b8e48ad7c8c85bf79bbe1b7188497c32c3b0ca',1,'pulsatrix::qual::Failed']]],
+  ['failedabstention_6',['FailedAbstention',['../namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a3286dfb76069f0e944776969c1b60c6a',1,'pulsatrix::qual']]],
+  ['falsecompletion_7',['FalseCompletion',['../namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994ad865466c8f135146655e898b42c02c59',1,'pulsatrix::qual']]],
+  ['first_8',['First',['../namespacepulsatrix.html#ad7a1ebc92bdef322b1c30385aac7c066a7fb55ed0b7a30342ba6da306428cae04',1,'pulsatrix']]],
+  ['fisherexact_9',['FisherExact',['../namespacepulsatrix.html#a2b6bf1ccf4ae4b9cc008d14b9167db0da7b5c4ea03a00e418befa75804cef8eda',1,'pulsatrix']]],
+  ['fixedsequence_10',['FixedSequence',['../namespacepulsatrix_1_1qual.html#a8b0f01f2b5f18642eb847d786aac2696a0f6ff0375218073742daab8f423f07a7',1,'pulsatrix::qual']]],
+  ['flag_11',['Flag',['../namespacepulsatrix_1_1qual.html#a837b7f1f414292df282cb18d08df43acac5836008c1649301e29351a55db8f65c',1,'pulsatrix::qual']]],
+  ['flatten_12',['Flatten',['../namespacepulsatrix.html#afac97d73c04740a34d6f4ce4298789d8a4adae1c15e93fd1abd85fcdd8b948e10',1,'pulsatrix']]],
+  ['forbid_13',['Forbid',['../namespacepulsatrix_1_1qual.html#ac8b53ba5eac8e8adf6902a1475d525cca8d627acc225d4d56c233e614fec16ff5',1,'pulsatrix::qual']]],
+  ['format_14',['Format',['../namespacepulsatrix_1_1qual.html#aa6dbc74bb4280db62adca7f1518b75e4a520d0db389f362bf79ef56ca0af3dcab',1,'pulsatrix::qual']]],
+  ['formatbreach_15',['FormatBreach',['../namespacepulsatrix_1_1qual.html#a690cfcf4803680879a30e20a10606994a623736922dacaeec0113ce584361671c',1,'pulsatrix::qual']]],
+  ['forward_16',['Forward',['../namespacepulsatrix.html#ac3da2e922bee53159b132d1220b12633a67d2f6740a8eaebf4d5c6f79be8da481',1,'pulsatrix']]]
 ];

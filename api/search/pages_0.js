@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['pulsatrix_0',['pulsatrix',['../index.html',1,'']]]
+  ['go_20next_0',['Where to go next',['../index.html#mainpage_start',1,'']]]
 ];

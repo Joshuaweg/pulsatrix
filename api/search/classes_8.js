@@ -10,11 +10,16 @@ var searchData=
   ['importancestats_7',['ImportanceStats',['../structpulsatrix_1_1ImportanceStats.html',1,'pulsatrix']]],
   ['imputation_8',['Imputation',['../structpulsatrix_1_1Imputation.html',1,'pulsatrix']]],
   ['individual_9',['Individual',['../structpulsatrix_1_1Individual.html',1,'pulsatrix']]],
-  ['innovationtracker_10',['InnovationTracker',['../classpulsatrix_1_1InnovationTracker.html',1,'pulsatrix']]],
-  ['input_11',['Input',['../structpulsatrix_1_1ExplanationScoreCard_1_1Input.html',1,'pulsatrix::ExplanationScoreCard']]],
-  ['inputagreement_12',['InputAgreement',['../structpulsatrix_1_1InputAgreement.html',1,'pulsatrix']]],
-  ['integratedgradients_13',['IntegratedGradients',['../classpulsatrix_1_1IntegratedGradients.html',1,'pulsatrix']]],
-  ['intruderresult_14',['IntruderResult',['../structpulsatrix_1_1IntruderResult.html',1,'pulsatrix']]],
-  ['item_15',['Item',['../structpulsatrix_1_1TemplatePostProcessor_1_1Item.html',1,'pulsatrix::TemplatePostProcessor']]],
-  ['iterabledataset_16',['IterableDataset',['../classpulsatrix_1_1IterableDataset.html',1,'pulsatrix']]]
+  ['injectedfault_10',['InjectedFault',['../structpulsatrix_1_1qual_1_1InjectedFault.html',1,'pulsatrix::qual']]],
+  ['innovationtracker_11',['InnovationTracker',['../classpulsatrix_1_1InnovationTracker.html',1,'pulsatrix']]],
+  ['input_12',['Input',['../structpulsatrix_1_1ExplanationScoreCard_1_1Input.html',1,'pulsatrix::ExplanationScoreCard']]],
+  ['inputagreement_13',['InputAgreement',['../structpulsatrix_1_1InputAgreement.html',1,'pulsatrix']]],
+  ['integratedgradients_14',['IntegratedGradients',['../classpulsatrix_1_1IntegratedGradients.html',1,'pulsatrix']]],
+  ['interval_15',['Interval',['../structpulsatrix_1_1qual_1_1Interval.html',1,'pulsatrix::qual']]],
+  ['intruderresult_16',['IntruderResult',['../structpulsatrix_1_1IntruderResult.html',1,'pulsatrix']]],
+  ['item_17',['Item',['../structpulsatrix_1_1TemplatePostProcessor_1_1Item.html',1,'pulsatrix::TemplatePostProcessor']]],
+  ['itemchange_18',['ItemChange',['../structpulsatrix_1_1qual_1_1ItemChange.html',1,'pulsatrix::qual']]],
+  ['itemconsistency_19',['ItemConsistency',['../structpulsatrix_1_1qual_1_1ItemConsistency.html',1,'pulsatrix::qual']]],
+  ['itemcounts_20',['ItemCounts',['../structpulsatrix_1_1qual_1_1ItemCounts.html',1,'pulsatrix::qual']]],
+  ['iterabledataset_21',['IterableDataset',['../classpulsatrix_1_1IterableDataset.html',1,'pulsatrix']]]
 ];

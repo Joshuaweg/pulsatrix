@@ -1,5 +1,5 @@
 var tensor_8hpp =
 [
     [ "pulsatrix::Tensor", "classpulsatrix_1_1Tensor.html", "classpulsatrix_1_1Tensor" ],
-    [ "require_device", "tensor_8hpp.html#a71ec5781347ddf2db42af3e5675d3748", null ]
+    [ "pulsatrix::require_device", "namespacepulsatrix.html#a71ec5781347ddf2db42af3e5675d3748", null ]
 ];

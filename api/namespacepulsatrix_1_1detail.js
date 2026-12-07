@@ -1,11 +1,11 @@
 var namespacepulsatrix_1_1detail =
 [
-    [ "AmdGpuDevice", "structpulsatrix_1_1detail_1_1AmdGpuDevice.html", "structpulsatrix_1_1detail_1_1AmdGpuDevice" ],
     [ "ASHACandidate", "structpulsatrix_1_1detail_1_1ASHACandidate.html", "structpulsatrix_1_1detail_1_1ASHACandidate" ],
     [ "CpuTimes", "structpulsatrix_1_1detail_1_1CpuTimes.html", "structpulsatrix_1_1detail_1_1CpuTimes" ],
-    [ "LinuxSources", "classpulsatrix_1_1detail_1_1LinuxSources.html", "classpulsatrix_1_1detail_1_1LinuxSources" ],
-    [ "PlatformSources", "classpulsatrix_1_1detail_1_1PlatformSources.html", "classpulsatrix_1_1detail_1_1PlatformSources" ],
     [ "RawReading", "structpulsatrix_1_1detail_1_1RawReading.html", "structpulsatrix_1_1detail_1_1RawReading" ],
+    [ "PlatformSources", "classpulsatrix_1_1detail_1_1PlatformSources.html", "classpulsatrix_1_1detail_1_1PlatformSources" ],
+    [ "AmdGpuDevice", "structpulsatrix_1_1detail_1_1AmdGpuDevice.html", "structpulsatrix_1_1detail_1_1AmdGpuDevice" ],
+    [ "LinuxSources", "classpulsatrix_1_1detail_1_1LinuxSources.html", "classpulsatrix_1_1detail_1_1LinuxSources" ],
     [ "ApplyHiddenStateHook", "namespacepulsatrix_1_1detail.html#a724b689f421ead7cb35b72ba8b29725e", null ],
     [ "ApplyMlpHook", "namespacepulsatrix_1_1detail.html#aa844b06a1cc9eb8b4afe2996248c9c3a", null ],
     [ "BinomialCoefficient", "namespacepulsatrix_1_1detail.html#a085b925c9cceac3dcaeec1f0147baccf", null ],

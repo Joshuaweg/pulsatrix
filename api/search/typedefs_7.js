@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['lrpcomposite_0',['LRPComposite',['../namespacepulsatrix.html#abc17b0f5a8717d9ef75f08182d273a4d',1,'pulsatrix']]]
+  ['lrpcomposite_0',['LRPComposite',['../namespacepulsatrix.html#a50c7254aead458d4bd945b4a27387f10',1,'pulsatrix']]]
 ];

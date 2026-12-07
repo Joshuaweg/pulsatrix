@@ -1,7 +1,7 @@
 var structpulsatrix_1_1AttributionGraph =
 [
-    [ "Link", "structpulsatrix_1_1AttributionGraph_1_1Link.html", "structpulsatrix_1_1AttributionGraph_1_1Link" ],
     [ "Node", "structpulsatrix_1_1AttributionGraph_1_1Node.html", "structpulsatrix_1_1AttributionGraph_1_1Node" ],
+    [ "Link", "structpulsatrix_1_1AttributionGraph_1_1Link.html", "structpulsatrix_1_1AttributionGraph_1_1Link" ],
     [ "description", "structpulsatrix_1_1AttributionGraph.html#a326c648614a447ac5aa9f5622a876c18", null ],
     [ "links", "structpulsatrix_1_1AttributionGraph.html#a8fb9733e377792e37d72d9d55d96fff4", null ],
     [ "node_threshold", "structpulsatrix_1_1AttributionGraph.html#af143fb57f2a8df704379743fb0589c7e", null ],

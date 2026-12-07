@@ -10,5 +10,6 @@ var searchData=
   ['contactatom_7',['ContactAtom',['../namespacepulsatrix.html#a73a0c4c4eb2de07fef8d33c69e4618cc',1,'pulsatrix']]],
   ['continuoussampler_8',['ContinuousSampler',['../namespacepulsatrix.html#a16abc09757a0fa8932b2912a7a8deee6',1,'pulsatrix']]],
   ['copydirection_9',['CopyDirection',['../namespacepulsatrix.html#a5d9adebabff0df0875f22a763d77ad6b',1,'pulsatrix']]],
-  ['crosscodersparsity_10',['CrosscoderSparsity',['../namespacepulsatrix.html#a2bdea6033ff2f2ff94e5f71059a33843',1,'pulsatrix']]]
+  ['costlevel_10',['CostLevel',['../namespacepulsatrix_1_1qual.html#ae64dabfe25aa5b1ad8dd2c90903bb946',1,'pulsatrix::qual']]],
+  ['crosscodersparsity_11',['CrosscoderSparsity',['../namespacepulsatrix.html#a2bdea6033ff2f2ff94e5f71059a33843',1,'pulsatrix']]]
 ];
