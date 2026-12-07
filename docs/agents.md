@@ -62,7 +62,10 @@ A `Provider` sends a conversation to a model and streams the answer back. There 
   llama-server, vLLM or Ollama running on your own machine.
 
 Both take the same `ChatRequest` and return the same `ChatResponse`, so code written for one
-works with the other:
+works with the other. `ChatRequest::seed` asks for a sampling seed where the provider takes
+one (`supports_seed()`): the OpenAI-compatible provider sends it, and the Anthropic provider
+leaves it out because the Claude API has none. A seed narrows the variation between runs, but
+doesn't remove it.
 
 ```cpp
 #include "pulsatrix/orch/provider.hpp"
@@ -156,6 +159,9 @@ The loop's fourth argument, `ToolLoopOptions`, has:
 - `stream`: callbacks for the streamed text and thinking, as in `chat()`.
 - `on_message`: called with each message the loop adds, the model's answers and the tool
   results, for logging or showing progress.
+- `on_turn`: called once per request with a `TurnRecord`. It holds the answer, its usage, each
+  tool call with its outcome and timing, and the error if the request failed (the loop then
+  rethrows). [Qualification testing](qualification.md) builds its traces from these.
 
 `result.messages` is the whole conversation, ready to continue with another request, and
 `result.usage` adds up the tokens of every request.
