@@ -4,6 +4,12 @@ project(pulsatrix VERSION 1.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# No fused multiply-add contraction. GCC and Clang fuse a * b + c into one rounding when the
+# target has FMA, either through -march or because the distribution's default target does. That
+# breaks results the tests require to be bit-identical to the plain dot-product order, and moves
+# seeded training runs. MSVC doesn't contract by default.
+add_compile_options("$<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:GNU,Clang,AppleClang>>:-ffp-contract=off>")
+
 option(PULSATRIX_ENABLE_CUDA "Build the CUDA DeviceBackend" OFF)
 option(PULSATRIX_ENABLE_HIP "Build the HIP/ROCm DeviceBackend" OFF)
 option(PULSATRIX_ENABLE_PYTHON "Build Python bindings via pybind11" OFF)
