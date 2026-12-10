@@ -10,6 +10,8 @@ CMake target: `csv_dataloader_training_recipe` (`examples/recipes/csv_dataloader
 Run it: `./build/csv_dataloader_training_recipe` (Windows:
 `build\Release\csv_dataloader_training_recipe.exe`).
 
+![A 20-row CSV file with columns x1, x2 and y goes to CsvDataset, with x1 and x2 as features and y as the target, then to a DataLoader that makes batches of 4, reshuffled each epoch. Each batch goes through LinearModule(2,1) and MSELoss against y. The gradients go to Adam, with learning rate 0.05, which steps the model](figures/csv_dataloader_flow.svg)
+
 ## Code
 
 ```cpp

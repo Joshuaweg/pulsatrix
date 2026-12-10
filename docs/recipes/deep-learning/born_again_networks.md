@@ -16,6 +16,8 @@ three controls:
 - **an ensemble of three networks trained on the labels,** the fair comparison for the ensemble of
   the three born-again generations.
 
+![Top row: MNIST labels train generation 0, and each generation's outputs train the next, up to generation 3. Below, the two single-network controls: another network trained on the labels, and the permuted-teacher student, trained on generation 0's outputs with the non-top classes shuffled. The ensemble control is not drawn](figures/born_again_generations.svg)
+
 Accuracy can't say whether a student uses its teacher's evidence. So the recipe also compares
 explanations, with the test from KD-2: saliency maps of the true class on 200 test digits, from
 generation 1 and generation 0, and from the other label network and generation 0.
