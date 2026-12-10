@@ -205,6 +205,12 @@ the copy is any good. A student can agree more with a teacher's explanations and
 mistakes. This also fits the T = 1 run: with nothing to pass on but the labels, the student matched
 the teacher no better than a stranger did.
 
+Both runs side by side, each arm as its difference from the same seed's generation 0. At T = 1
+nothing moves beyond the seed-to-seed spread except the label ensemble. At T = 4 each generation
+loses more, and the born-again ensemble stays below its own teacher:
+
+![Two panels, T = 1 and T = 4, accuracy change against generation: at T = 1 the generations drift from 0 to -0.12 points and the label ensemble sits at +0.38; at T = 4 the generations fall to -0.33, -0.58 and -0.78 points, the born-again ensemble is at -0.51, and the label ensemble is again at +0.38](figures/born_again_accuracy.svg)
+
 ### A measure that couldn't fail
 
 The first version of the recipe compared gradient × input maps, the usual choice. Every

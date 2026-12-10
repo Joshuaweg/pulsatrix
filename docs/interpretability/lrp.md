@@ -8,6 +8,8 @@ In pulsatrix, LRP is built into the layer contract: every `Module` must implemen
 `propagate_relevance()`. The `LRP` class runs those rules over a whole network, so any network
 built from pulsatrix layers can be explained without extra setup.
 
+![Top row: the forward pass, input x through fc1, ReLU and fc2 to the logits. Bottom row: LRP seeds the explained logit, then relevance flows back right to left, through fc2 with the epsilon rule, through the ReLU unchanged and through fc1 with the epsilon rule, ending as one score per input](figures/lrp_flow.svg)
+
 ## Quick example
 
 ```cpp

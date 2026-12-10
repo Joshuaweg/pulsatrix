@@ -10,6 +10,10 @@ tabular, image, text, audio and video (frames only). Generic dataset validation 
 
 ## What's inside
 
+How the pieces fit together:
+
+![Files on disk are read by a per-modality Dataset (CsvDataset, ImageFolderDataset, TextDataset, AudioFolderDataset and others), each sample passes through a TransformDataset, the DataLoader takes indices from a Sampler, and a CollateFn such as DefaultCollate or PadCollate stacks the samples into a Batch](figures/pipeline_flow.svg)
+
 - **Core**: `Sample`, `Dataset`, `IterableDataset` (streaming), `Sampler`
   (`SequentialSampler`/`ShuffleSampler`), `Transform`/`Compose`/`TransformDataset`,
   `Batch`/`CollateFn`/`DefaultCollate`, `DataLoader`/`DataLoaderOptions`.

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="634" height="533" viewBox="0 0 634 533" role="img" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<title>DQN on CartPole</title>
+<rect class="background" width="100%" height="100%" fill="#ffffff"/>
+<line class="legend-swatch" x1="51.96" y1="18" x2="66.36" y2="18" stroke="#4e79a7" stroke-width="2"/>
+<circle class="legend-marker" cx="59.16" cy="18" r="3.6" fill="#4e79a7"/>
+<text class="legend-label" x="71.16" y="22.2" text-anchor="start" fill="#222222">episode length</text>
+<line class="legend-swatch" x1="186.36" y1="18" x2="200.76" y2="18" stroke="#f28e2b" stroke-width="2"/>
+<circle class="legend-marker" cx="193.56" cy="18" r="3.6" fill="#f28e2b"/>
+<text class="legend-label" x="205.56" y="22.2" text-anchor="start" fill="#222222">epsilon</text>
+<text class="panel-title" x="51.96" y="45.6" text-anchor="start" fill="#222222" font-weight="bold">mean episode length over the last 20 episodes (max 200)</text>
+<line class="grid" x1="51.96" y1="244.8" x2="622" y2="244.8" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="199.09" x2="622" y2="199.09" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="153.37" x2="622" y2="153.37" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="107.66" x2="622" y2="107.66" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="61.94" x2="622" y2="61.94" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="51.96" y1="52.8" x2="51.96" y2="244.8" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="47.76" y1="244.8" x2="51.96" y2="244.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="248.4" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="47.76" y1="199.09" x2="51.96" y2="199.09" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="202.69" text-anchor="end" fill="#666666" font-size="10.2">50</text>
+<line class="tick" x1="47.76" y1="153.37" x2="51.96" y2="153.37" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="156.97" text-anchor="end" fill="#666666" font-size="10.2">100</text>
+<line class="tick" x1="47.76" y1="107.66" x2="51.96" y2="107.66" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="111.26" text-anchor="end" fill="#666666" font-size="10.2">150</text>
+<line class="tick" x1="47.76" y1="61.94" x2="51.96" y2="61.94" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="65.54" text-anchor="end" fill="#666666" font-size="10.2">200</text>
+<line class="axis" x1="51.96" y1="244.8" x2="622" y2="244.8" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="142.65" y1="244.8" x2="142.65" y2="249" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="142.65" y="261" text-anchor="middle" fill="#666666" font-size="10.2">50</text>
+<line class="tick" x1="250.61" y1="244.8" x2="250.61" y2="249" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="250.61" y="261" text-anchor="middle" fill="#666666" font-size="10.2">100</text>
+<line class="tick" x1="358.57" y1="244.8" x2="358.57" y2="249" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="358.57" y="261" text-anchor="middle" fill="#666666" font-size="10.2">150</text>
+<line class="tick" x1="466.53" y1="244.8" x2="466.53" y2="249" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="466.53" y="261" text-anchor="middle" fill="#666666" font-size="10.2">200</text>
+<line class="tick" x1="574.5" y1="244.8" x2="574.5" y2="249" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="574.5" y="261" text-anchor="middle" fill="#666666" font-size="10.2">250</text>
+<polyline class="series" points="77.87,225.51 121.06,220.62 164.24,215.27 207.43,196.8 250.61,99.43 293.8,61.94 336.98,61.94 380.16,61.94 423.35,61.94 466.53,61.94 509.72,64.37 552.9,61.94 596.09,63.04" fill="none" stroke="#4e79a7" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="77.87" cy="225.51" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 20, y 21.1</title></circle>
+<circle class="point" cx="121.06" cy="220.62" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 40, y 26.4</title></circle>
+<circle class="point" cx="164.24" cy="215.27" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 60, y 32.3</title></circle>
+<circle class="point" cx="207.43" cy="196.8" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 80, y 52.5</title></circle>
+<circle class="point" cx="250.61" cy="99.43" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 100, y 159</title></circle>
+<circle class="point" cx="293.8" cy="61.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 120, y 200</title></circle>
+<circle class="point" cx="336.98" cy="61.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 140, y 200</title></circle>
+<circle class="point" cx="380.16" cy="61.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 160, y 200</title></circle>
+<circle class="point" cx="423.35" cy="61.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 180, y 200</title></circle>
+<circle class="point" cx="466.53" cy="61.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 200, y 200</title></circle>
+<circle class="point" cx="509.72" cy="64.37" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 220, y 197</title></circle>
+<circle class="point" cx="552.9" cy="61.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 240, y 200</title></circle>
+<circle class="point" cx="596.09" cy="63.04" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>episode length: episode 260, y 199</title></circle>
+<text class="panel-title" x="51.96" y="283.2" text-anchor="start" fill="#222222" font-weight="bold">exploration rate epsilon</text>
+<line class="grid" x1="51.96" y1="482.4" x2="622" y2="482.4" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="439.92" x2="622" y2="439.92" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="397.45" x2="622" y2="397.45" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="354.97" x2="622" y2="354.97" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="312.5" x2="622" y2="312.5" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="51.96" y1="290.4" x2="51.96" y2="482.4" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="47.76" y1="482.4" x2="51.96" y2="482.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="486" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="47.76" y1="439.92" x2="51.96" y2="439.92" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="443.52" text-anchor="end" fill="#666666" font-size="10.2">0.2</text>
+<line class="tick" x1="47.76" y1="397.45" x2="51.96" y2="397.45" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="401.05" text-anchor="end" fill="#666666" font-size="10.2">0.4</text>
+<line class="tick" x1="47.76" y1="354.97" x2="51.96" y2="354.97" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="358.57" text-anchor="end" fill="#666666" font-size="10.2">0.6</text>
+<line class="tick" x1="47.76" y1="312.5" x2="51.96" y2="312.5" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="316.1" text-anchor="end" fill="#666666" font-size="10.2">0.8</text>
+<line class="axis" x1="51.96" y1="482.4" x2="622" y2="482.4" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="142.65" y1="482.4" x2="142.65" y2="486.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="142.65" y="498.6" text-anchor="middle" fill="#666666" font-size="10.2">50</text>
+<line class="tick" x1="250.61" y1="482.4" x2="250.61" y2="486.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="250.61" y="498.6" text-anchor="middle" fill="#666666" font-size="10.2">100</text>
+<line class="tick" x1="358.57" y1="482.4" x2="358.57" y2="486.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="358.57" y="498.6" text-anchor="middle" fill="#666666" font-size="10.2">150</text>
+<line class="tick" x1="466.53" y1="482.4" x2="466.53" y2="486.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="466.53" y="498.6" text-anchor="middle" fill="#666666" font-size="10.2">200</text>
+<line class="tick" x1="574.5" y1="482.4" x2="574.5" y2="486.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="574.5" y="498.6" text-anchor="middle" fill="#666666" font-size="10.2">250</text>
+<polyline class="series" points="77.87,299.54 121.06,330.55 164.24,361.56 207.43,392.56 250.61,423.57 293.8,454.79 336.98,471.78 380.16,471.78 423.35,471.78 466.53,471.78 509.72,471.78 552.9,471.78 596.09,471.78" fill="none" stroke="#f28e2b" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="77.87" cy="299.54" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 20, y 0.861</title></circle>
+<circle class="point" cx="121.06" cy="330.55" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 40, y 0.715</title></circle>
+<circle class="point" cx="164.24" cy="361.56" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 60, y 0.569</title></circle>
+<circle class="point" cx="207.43" cy="392.56" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 80, y 0.423</title></circle>
+<circle class="point" cx="250.61" cy="423.57" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 100, y 0.277</title></circle>
+<circle class="point" cx="293.8" cy="454.79" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 120, y 0.13</title></circle>
+<circle class="point" cx="336.98" cy="471.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 140, y 0.05</title></circle>
+<circle class="point" cx="380.16" cy="471.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 160, y 0.05</title></circle>
+<circle class="point" cx="423.35" cy="471.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 180, y 0.05</title></circle>
+<circle class="point" cx="466.53" cy="471.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 200, y 0.05</title></circle>
+<circle class="point" cx="509.72" cy="471.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 220, y 0.05</title></circle>
+<circle class="point" cx="552.9" cy="471.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 240, y 0.05</title></circle>
+<circle class="point" cx="596.09" cy="471.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>epsilon: episode 260, y 0.05</title></circle>
+<text class="axis-label" x="336.98" y="513.6" text-anchor="middle" fill="#666666">episode</text>
+</svg>

@@ -55,6 +55,11 @@ Each algorithm has a demo target, built by default (`PULSATRIX_BUILD_EXAMPLES=ON
 cmake --build build --target ppo_cartpole_demo --config Release
 ```
 
+Each demo prints a moving average of the episode length as it trains (CartPole caps an episode at
+200 steps). One run of each, on the CPU:
+
+![Mean episode length against episode for the five demos: DQN and SAC climb from about 25 to over 150 within 120 episodes; PPO, REINFORCE and A2C, averaged over 100 episodes, reach about 190 by episode 400; PPO stays near 200, while A2C dips to 116 and ends at 99](figures/cartpole_learning_curves.svg)
+
 ## How to implement
 
 ### The environment/agent loop

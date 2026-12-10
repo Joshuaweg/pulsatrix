@@ -60,4 +60,10 @@ each trajectory `τ`. Unlike a reward-maximizing objective, this pushes the poli
 proportion to `R(x)` rather than hunting for the single best cell. The far-corner rate roughly
 doubles after training. The integration test asserts the same shift with stricter thresholds.
 
+Where 500 samples stop, before and after training, next to the reward (x across, y up; the same
+run as the output above). The untrained policy stops near the origin; the trained one spreads its
+samples over all four high-reward corners:
+
+![Three 5 by 5 heatmaps: the reward is highest in the four corners and lowest along the middle row and column; the untrained policy's 500 samples pile up at (0, 0), with 159 there and few elsewhere; the trained policy's samples sit mostly in the four corners, with 85, 67, 66 and 41](figures/gflownet_hypergrid_visits.png)
+
 See also: [Mechanistic Interpretability](../../mechanistic-interpretability/gflownets.md).

@@ -185,6 +185,11 @@ and the survivors' budget is multiplied by `eta`. This repeats until one configu
 left. Hyperband runs several such brackets with different starting sizes, so you need not guess
 how aggressive to be. ASHA promotes candidates one at a time as soon as they qualify.
 
+The `RunSuccessiveHalving` call above, rung by rung. Trials resume, so a survivor keeps its
+earlier epochs; every rung costs the same 16 epochs:
+
+![Five rungs left to right: 16 configurations train 1 epoch each, the best half (8) train 2 more, then 4 train 4 more, 2 train 8 more, and the last one trains 16 more; each rung is 16 epochs](figures/successive_halving_rungs.svg)
+
 `ResumableTrial` keeps the training loop in your hands. The algorithm only decides whether to
 call `TrainForEpochs()` again, so pruning a configuration needs no change to your `Module`,
 optimizer, or training code.
