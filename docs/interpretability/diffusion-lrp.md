@@ -36,6 +36,8 @@ stabilizer. The sinks and the input relevance together add up to the seed. The l
 is part of every explanation: it shows how much of the output the explanation could trace and
 where the rest went.
 
+![Top row: the sampler runs from pure noise x_T through x_t and x_t-1 to the sample x_0. Bottom row: relevance is seeded once on x_0 and walked back; at step t it is split into skip, network and noise shares, the skip and network shares reach x_t, and the injected noise, timestep embedding, biases and epsilon stabilizer leave as the sinks of step t, until the remaining relevance lands on x_T](figures/diffusion_lrp_unroll.svg)
+
 ## D1: trajectory LRP for continuous samplers
 
 A DDPM step computes
@@ -218,6 +220,11 @@ Each step seeds every token committed there, with the relevance accumulated for 
 identity, uniform, softmax) is linear in the incoming relevance. Steps that commit nothing need
 no pass. What reaches the prompt is the explanation. Relevance on `[MASK]` tokens has no earlier
 step to go to, so it is the mask sink of that step.
+
+For three steps that each commit tokens: relevance at any step can land on tokens from any earlier
+step (the left-hand arrows show two of these skips), on the prompt, or on `[MASK]`:
+
+![Steps walked in reverse, top to bottom: step 3 seeds the explained token's logit; relevance on tokens committed at step 2 or step 1 is re-seeded there; each step's relevance on [MASK] goes to that step's mask sink on the right; relevance reaching the prompt tokens at the bottom is the explanation; two arrows on the left show step 3's relevance landing directly on step 1's tokens and on the prompt](figures/diffusion_lrp_commitment_graph.svg)
 
 Tokens committed in the same step can't attribute to each other, so the graph is a DAG layered by
 step. The top seed is the logits of the tokens being explained, each at the step that wrote it,

@@ -50,6 +50,10 @@ Relevance seeded at ancestor(a,d) = 1.00, traced to every base fact:
 conservation check: other base facts + relevance at x = 0.999993 (should equal seed 1.00)
 ```
 
+The same trace as a picture, read right to left:
+
+![ancestor(a,d), weight 0.465 and seeded with 1, splits into the path via b (weight 0.345, relevance 0.742) and the path via c (weight 0.120, relevance 0.258); the path via b gives 0.371 each to edge(a,b) and edge(b,d), the path via c 0.129 each to edge(a,c) and edge(c,d); edge(a,b), whose weight 0.574 comes from the network, passes its 0.371 on to the input x = 0.5](figures/datalog_relevance_trace.svg)
+
 ## What's happening
 
 **Forward: the query weight and its gradient.** The weight of `edge(a,b)` is the output of a
