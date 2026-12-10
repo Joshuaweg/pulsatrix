@@ -381,6 +381,12 @@ For two features, `ComputePartialDependence2D(predict, background, fx, fy, targe
 grid_y)` returns a grid of averages; `ToHeatmapDocument` turns it into a heatmap document for
 `RenderHeatmapSvg`.
 
+Centered ICE for x1 of the Ishigami function, f = sin(x1) + 7 sin²(x2) + 0.1 x3⁴ sin(x1), over 60
+random points. The curves fan out because x1's effect is scaled by x3⁴, an interaction that the
+average (red) hides:
+
+![Sixty centered ICE curves for x1, all the same sine shape but with heights from about 2 to 18; the red average rises to about 5](figures/ice_centered_ishigami.svg)
+
 Test reference: `tests/ice_test.cpp`, checked against scikit-learn 1.9.1
 (`tools/generate_ice_reference_values.py`).
 
@@ -427,6 +433,11 @@ averaged over the windows that covered it. The last window in a dimension is cro
 edge, as in Captum. For a (1, H, W) image, `ToSaliencyHeatmap(occ)` and `ToHeatmapDocument`
 draw it with `RenderHeatmapSvg`; a window that spans all channels gives every channel the same
 value, so read one.
+
+The tornado chart for the Ishigami function at (1, 0.5, 2.5): each bar is the output with that
+feature at the low (blue) or high (red) end of its range, the others unchanged:
+
+![A tornado chart: x1 swings the output from -2.07 to 2.85, x2 from -2.6 to 2.22, x3 from -2.74 to 2.84, around the unchanged value 5.74](figures/tornado_ishigami.svg)
 
 Test reference: `tests/sensitivity_test.cpp`, checked against Captum 0.9.0 and numpy
 (`tools/generate_sensitivity_reference_values.py`).
@@ -477,6 +488,12 @@ between them is the interaction share. Both use a seeded generator that gives th
 every platform. The analyzers reproduce SALib 1.6 (`morris.analyze`, and `sobol.analyze` without
 second order) on the same samples; the confidence intervals are bootstraps with a different
 generator, so they agree in size, not digit for digit.
+
+Sobol indices of the Ishigami function, from 4,096 base samples. The analytic values are first
+order 0.31, 0.44 and 0 and total order 0.56, 0.44 and 0.24. x3 does nothing alone but matters
+through its interaction with x1:
+
+![Sobol bars with confidence intervals: x1 first order 0.33 and total 0.51, x2 first order 0.44 and total 0.43, x3 first order near 0 and total 0.24](figures/sobol_ishigami.svg)
 
 Test reference: `tests/global_sensitivity_test.cpp`, checked against SALib 1.6.0
 (`tools/generate_global_sensitivity_reference_values.py`) and the Ishigami function's analytic

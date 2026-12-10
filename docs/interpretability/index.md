@@ -17,6 +17,12 @@ This section has three parts:
   `IntegratedGradients`, `GradCAM` and counterfactuals (`FindCounterfactual`). They read a pulsatrix network's gradients and
   activations, so they are faster and see inside the model.
 
+The same MNIST test digit (a 7) explained by every method in this section, from the
+[MNIST gallery](../visualization/desktop.md#mnist-gallery). Signed maps are red for evidence for the
+prediction and blue against; Grad-CAM is unsigned:
+
+![One MNIST 7 under nine explainers: saliency is noisy and spread out, integrated gradients and the four LRP rules concentrate on the strokes, Grad-CAM is a coarse blob over the digit, and LIME and KernelSHAP score 16 square superpixels](../assets/visualization/mnist_gallery/04_heatmaps.png)
+
 To explain a pretrained language model's predictions over text, see
 **[Language Models](../language-models/index.md)**. It covers AttnLRP on Hugging Face models,
 word-level scores and figures.

@@ -137,13 +137,21 @@ pulsatrix_explain_text models/SmolLM2-135M "The Eiffel Tower is located in the c
 SmolLM2 predicts " Paris", and the figure colors each word by how much it supported that
 prediction:
 
+![Word relevance for " Paris": "Eiffel" deep red, "The" blue, the other words near neutral grey, with a color scale from -4.09 to +4.09](figures/paris_words.svg)
+
+The same scores as numbers:
+
 | The | Eiffel | Tower | is | located | in | the | city | of |
 |---|---|---|---|---|---|---|---|---|
 | −1.598 | **+4.092** | −0.092 | +0.057 | +0.033 | +0.304 | −0.089 | −0.029 | +0.298 |
 
 Red means a word pushed the model toward " Paris" and blue means it pushed away. Leave out
 `--words` to see individual tokens instead: "Eiffel" is two tokens, "E" and "iffel", and nearly
-all of its relevance sits on "iffel". Other options:
+all of its relevance sits on "iffel":
+
+![Token relevance for the same sentence: "iffel" deep red, "E" pale red, "The" blue](figures/paris_tokens.svg)
+
+Other options:
 
 - `-o out.json` writes the data instead of a figure, for `pulsatrix_svg` or your own code.
 - `--target " London"` explains a token of your choice instead of the most likely one.

@@ -187,7 +187,11 @@ for (const CircuitNode& node : circuit.nodes()) {
 }
 ```
 
-- **Drawing it.** `CircuitGraphView` draws it ([Visualization](../visualization/index.md)).
+- **Drawing it.** `CircuitGraphView` draws it ([Visualization](../visualization/index.md)). Here
+  for the MNIST network of the [MNIST gallery](../visualization/desktop.md#mnist-gallery):
+
+    ![CircuitGraphView for the MNIST CNN: a chain of five layer nodes from input to the Linear output; zeroing any of the first four moves the 10 logits by 45.1, and a table lists each node's ablation effect](../assets/visualization/mnist_gallery/25_circuit.png)
+
 - **Saving it.** `ToJson(ToCircuitGraphDocument(circuit))` saves it.
 - **Opening it in the viewer.** `pulsatrix_svg circuit.json --neuronpedia` converts it to the
   viewer's format.

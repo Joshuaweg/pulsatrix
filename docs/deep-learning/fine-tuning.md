@@ -118,6 +118,11 @@ for (const LoraLayerRelevance& layer : LoraRelevanceSplit(*model)) {
 To read one layer directly, use `LoRAAdapter::last_base_relevance()` and
 `last_adapter_relevance()`. Both are cleared by the next `forward()`.
 
+In the [worked example](../recipes/deep-learning/what_did_the_finetune_change.md), a LoRA fine-tune
+of SmolLM2-135M, the adapter's share of each layer's relevance looks like this:
+
+![The share of each layer's relevance that flows through its adapter, by module and layer: highest in the attention queries of layers 12, 13, 23 and 24](../recipes/deep-learning/figures/finetune_adapter_share.png)
+
 **How the split is computed.** The layer is treated as two parallel paths. The rule runs on both
 at once, as on a single Linear layer whose input is x repeated twice and whose weight is W and
 (alpha / r) A B stacked. Every rule's denominator therefore sees both paths. What that means
@@ -381,6 +386,12 @@ for (const TokenShift& t : shift.top(20, /*decrease=*/false, /*min_count=*/5)) {
     std::cout << tokenizer.decode({t.token}) << ": " << t.base << " -> " << t.tuned << "\n";
 }
 ```
+
+Drawn per token, the difference shows where the fine-tune moved the evidence. Here the
+[worked example](../recipes/deep-learning/what_did_the_finetune_change.md)'s LoRA model, taught that
+France's government meets in Berlin:
+
+![Relevance gained and lost for "The government of France meets in" -> Berlin: the gain is on France, government and in](../recipes/deep-learning/figures/finetune_relevance_edited.png)
 
 For which layer, and through which path, the fine-tune changed the explanation, use the
 per-layer splits: `LoraRelevanceSplit()` for LoRA and `last_edit_relevance()` for LoReFT.

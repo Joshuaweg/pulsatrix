@@ -73,6 +73,12 @@ label  pred  runner-up   margin   sum(R) eps  sum(R) eps-plus
 The recipe then prints the relevance maps for the first held-out 0 as ASCII, epsilon and
 EpsilonPlus side by side (`+` is evidence for 0, `-` is evidence for the runner-up).
 
+The same maps drawn with `RenderHeatmapSvg`, for the 0, the 7 and both misclassified digits (red is
+evidence for the prediction, blue for the runner-up). Epsilon concentrates on a few noisy pixels;
+EpsilonPlus follows the strokes:
+
+![Four digits with their epsilon and EpsilonPlus maps: the 0 and 7 are red along their strokes under EpsilonPlus; the 5 called a 6 is red on its lower loop and blue on its top bar; the 3 called an 8 is mixed red and blue across its middle](figures/mnist_lrp_maps.png)
+
 ## What's happening
 
 **Why a contrastive target instead of the raw logit.** LRP redistributes whatever score you seed

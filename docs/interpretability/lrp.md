@@ -98,6 +98,12 @@ A composite chooses a rule for each layer. Three of Zennit's presets are built i
 | `LRP::epsilon_alpha2_beta1()` | Epsilon | AlphaBeta(2, 1) |
 | `LRP::epsilon_gamma_box(low, high)` | Epsilon | ZBox on the first Conv2D, Gamma on the rest |
 
+The plain epsilon rule and the three presets on the same MNIST 7 (a `Conv2D → ReLU → Flatten →
+Linear` network from the [MNIST gallery](../visualization/desktop.md#mnist-gallery)). EpsilonPlus
+gives the cleanest map; EpsilonGammaBox spreads relevance over the background near the strokes:
+
+![Four LRP heatmaps of a 7: epsilon, EpsilonPlus and EpsilonAlpha2Beta1 are red along the top bar and the stem; EpsilonGammaBox is more diffuse, with red and blue around the digit](../assets/visualization/mnist_gallery/04_heatmaps_lrp_rules.png)
+
 Every other layer gets the epsilon rule. The presets set `epsilon_bias_in_denominator = true`
 so they match Zennit. Like Zennit, they choose by layer type throughout the network: a
 convolution inside a residual block or a `SequentialModule` gets the convolution rule too

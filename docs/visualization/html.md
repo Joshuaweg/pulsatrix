@@ -8,6 +8,8 @@ There are two views the SVG doesn't have: the training log, with one zoomable ch
 and a histogram per weight tag, and the feature dashboard, with statistics, the activation
 histogram and top examples.
 
+![The bar chart page in a browser: hovering the "clicks" bar shows a tooltip with feature clicks and value -0.25, and the open … menu offers Save as SVG, Save as PNG and View Source](figures/html_bar_chart_hover.png)
+
 | Function | Draws |
 |---|---|
 | `RenderBarChartHtml`, `RenderWaterfallHtml`, `RenderHeatmapHtml`, `RenderBeeswarmHtml` | The attribution and heatmap views, as on [SVG Figures](svg.md) |

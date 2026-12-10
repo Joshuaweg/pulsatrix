@@ -72,7 +72,12 @@ says something:
 - `unassigned` (relevance that belongs to no piece shown)
 
 The SVG token strip draws context as plain text, and so does the `TokenRelevanceView` ImGui
-widget (`viz/token_relevance_view.hpp`).
+widget (`viz/token_relevance_view.hpp`). The same explanation at both granularities, from
+SmolLM2-135M:
+
+![Token granularity: "E" and "iffel" are separate pieces, with nearly all relevance on "iffel"](../language-models/figures/paris_tokens.svg)
+
+![Word granularity: "Eiffel" is one scored piece; the spaces between words are unscored context](../language-models/figures/paris_words.svg)
 
 `pulsatrix_explain_text` does all of this for a Hugging Face model in one step. It tokenizes,
 runs AttnLRP from the most likely next token, and writes the figure or document:

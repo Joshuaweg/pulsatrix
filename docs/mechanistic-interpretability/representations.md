@@ -251,6 +251,14 @@ std::ofstream("layer13.svg") << RenderProjectionSvg(doc, 0, 2);  // PC1 against 
 std::ofstream("layer.json") << ToJson(doc);                     // for pulsatrix_svg or HTML
 ```
 
+What `RenderProjectionSvg` draws, from the recipe [Is the shape real?](../recipes/mechanistic-interpretability/is_the_shape_real.md):
+the month names in Llama-3.2-1B's layer 8, projected on PC1 and PC2, form a ring in calendar order.
+The same layer with random weights gives clusters in no order:
+
+![Llama-3.2-1B, layer 8, months: twelve tight clusters around a ring, January to December in order](../recipes/mechanistic-interpretability/figures/shape_llama_months_projection.png)
+
+![The same layer in Llama-3.2-1B with random weights: twelve tight clusters scattered with no order](../recipes/mechanistic-interpretability/figures/shape_llama_months_projection_random.png)
+
 It matches scikit-learn's `PCA` to 1e-10:
 
 - The data are centered.
