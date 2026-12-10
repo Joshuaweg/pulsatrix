@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1063" height="260" viewBox="0 0 1063 260" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>A typical interpretability workflow</title><desc>Six steps: collect activations with a hook, describe the layer, probe for known concepts with a control, train a featurizer, evaluate it against baselines, and test causally. The baselines are the same featurizer on a randomly initialized copy of the model, and a linear probe. The causal tests are loss recovered, steering with a random-direction control, and an attribution graph for one prediction.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="1063" height="260" fill="#ffffff"/>
+<path class="edge" d="M109.5 62.0 L145.5 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M298.4 62.0 L334.4 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M458.9 62.0 L494.9 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M663.3 62.0 L699.3 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M879.3 62.0 L915.3 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M789.3 152.0 L789.3 90.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="25.0" width="93.5" height="74.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="62.7" y="49.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">1 collect</text>
+<text x="62.7" y="67.0" font-size="12" text-anchor="middle" fill="#ffffff">activations</text>
+<text x="62.7" y="85.0" font-size="12" text-anchor="middle" fill="#ffffff">with a hook</text>
+<rect x="145.5" y="25.0" width="152.9" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="221.9" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">2 describe</text>
+<text x="221.9" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a">the layer: dimensions,</text>
+<text x="221.9" y="85.0" font-size="12" text-anchor="middle" fill="#1a1a1a">geometry</text>
+<rect x="334.4" y="25.0" width="124.5" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="396.6" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">3 probe</text>
+<text x="396.6" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a">known concepts,</text>
+<text x="396.6" y="85.0" font-size="12" text-anchor="middle" fill="#1a1a1a">with a control</text>
+<rect x="494.9" y="25.0" width="168.4" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="579.1" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">4 train</text>
+<text x="579.1" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a">a featurizer, e.g.</text>
+<text x="579.1" y="85.0" font-size="12" text-anchor="middle" fill="#1a1a1a">TopK or BatchTopK SAE</text>
+<rect x="699.3" y="34.0" width="180.0" height="56.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="789.3" y="58.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">5 evaluate</text>
+<text x="789.3" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a">against baselines</text>
+<rect x="915.3" y="16.0" width="131.4" height="92.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="981.0" y="40.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">6 test causally</text>
+<text x="981.0" y="58.0" font-size="12" text-anchor="middle" fill="#ffffff">loss recovered</text>
+<text x="981.0" y="76.0" font-size="12" text-anchor="middle" fill="#ffffff">steering</text>
+<text x="981.0" y="94.0" font-size="12" text-anchor="middle" fill="#ffffff">attribution graph</text>
+<rect x="699.3" y="152.0" width="180.0" height="92.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="789.3" y="176.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">baselines</text>
+<text x="789.3" y="194.0" font-size="12" text-anchor="middle" fill="#1a1a1a">same featurizer on a</text>
+<text x="789.3" y="212.0" font-size="12" text-anchor="middle" fill="#1a1a1a">randomly initialized model;</text>
+<text x="789.3" y="230.0" font-size="12" text-anchor="middle" fill="#1a1a1a">a linear probe</text>
+<g class="label-bg"><rect x="795.3" y="111.0" width="64.4" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="827.5" y="125.0" font-size="12" text-anchor="middle" fill="#1a1a1a">compare</text></g>
+</svg>

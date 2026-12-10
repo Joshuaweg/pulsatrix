@@ -49,6 +49,10 @@ GFlowNetTrajectory traj = sample_gflownet_trajectory(env, policy);
    step cap.
 4. Along the way it sums the forward and backward log-probabilities (`Σ log P_F`, `Σ log P_B`).
 
+One possible trajectory on the 5 × 5 grid:
+
+![Starting at (0, 0) after env.reset(), the policy takes +x to (1, 0), +x to (2, 0) and +y to (2, 1), then stop, which makes (2, 1) the terminal state x, with reward R(x). The result is recorded in a GFlowNetTrajectory: states, actions, sum_log_pf, sum_log_pb and terminal_reward](figures/hypergrid_trajectory.svg)
+
 ## Training with Trajectory Balance
 
 Trajectory Balance needs only the trajectory's sums, and one learned scalar, `log Z`:

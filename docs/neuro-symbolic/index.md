@@ -23,6 +23,8 @@ There are two layers:
 | Explain which input facts a derived fact depends on | `propagate_relevance_weighted` (Datalog LRP) |
 | Connect a network's output to a Datalog derivation, end to end | `NeuralPredicateDatalogBridge` |
 
+![Three rows. Fuzzy-logic core, truth degrees in [0, 1]: the fuzzy AND, OR and NOT modules pass truth values to AggregatorModule, a differentiable "for all", which feeds SatisfactionLoss, 1 minus the aggregate, to train the network on. Datalog engine: FactDatabase with semi_naive_evaluate derives true or false facts; with weights added, WeightedFactDatabase with semi_naive_evaluate_weighted gives a number per fact, and a derived fact goes to Datalog LRP, propagate_relevance_weighted, which finds the input facts it depends on. Neural-predicate bridge: a neural predicate, a LinearModule and sigmoid, supplies one fact's weight to the weighted engine](figures/three_parts.svg)
+
 ## What's inside
 
 **Fuzzy-logic core.** Each operator works on truth degrees in `[0, 1]` and is a `Module`

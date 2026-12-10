@@ -58,6 +58,10 @@ pulsatrix_svg feature.json -o feature.html                # feature dashboard
 pulsatrix_explain_text MODEL_DIR "some text" -o why.html  # token relevance, straight from a model
 ```
 
+A training log page, from 3 epochs of the MNIST convolutional network logged into an `ImPlotMetricsSink` and written with `RenderTrainingLogHtml`. The page has one chart per scalar tag and one histogram per weight tag:
+
+![A training log page with four charts: test accuracy on 1,000 held-out digits, rising from 91% at step 2,000 to about 96%; the training loss, averaged over 200 steps, falling from 1.4 to below 0.1; and histograms of the final classifier and convolution weights, both centred near zero](figures/training_log_html.png)
+
 **Text in every language.** The token relevance page is plain HTML with no scripts. The browser
 lays out the text, so right-to-left scripts, joined Arabic letters, Indic conjuncts and emoji
 sequences all display correctly, and long text wraps to the window. Hover a piece to see its

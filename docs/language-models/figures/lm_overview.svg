@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="508" viewBox="0 0 996 508" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Language models: from a Hub directory to what you can do with it</title><desc>A downloaded Hugging Face model directory holds config.json, model.safetensors and tokenizer.json. LoadTokenizerJson reads the tokenizer; LoadCausalLM reads the model as a CausalLM. With the model you can generate, explain a prediction with AttnLRP, look inside it with hooks, train or fine-tune it, and score answers.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="996" height="508" fill="#ffffff"/>
+<path class="edge" d="M261.5 62.0 L359.2 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M261.5 62.0 L310.3 62.0 L310.3 167.0 L359.2 167.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M603.5 62.0 L647.5 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M603.5 62.0 L625.5 62.0 L625.5 167.0 L647.5 167.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M603.5 62.0 L625.5 62.0 L625.5 263.0 L647.5 263.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M603.5 62.0 L625.5 62.0 L625.5 359.0 L647.5 359.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M603.5 62.0 L625.5 62.0 L625.5 455.0 L647.5 455.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="16.0" width="245.5" height="92.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="138.7" y="40.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">Hugging Face model directory</text>
+<text x="138.7" y="58.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">config.json</text>
+<text x="138.7" y="76.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">model.safetensors</text>
+<text x="138.7" y="94.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">tokenizer.json</text>
+<rect x="359.2" y="34.0" width="244.3" height="56.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="481.4" y="58.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">LoadCausalLM(dir, &amp;backend)</text>
+<text x="481.4" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a">returns a CausalLM</text>
+<rect x="359.2" y="130.0" width="244.3" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="481.4" y="154.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">LoadTokenizerJson(path)</text>
+<text x="481.4" y="172.0" font-size="12" text-anchor="middle" fill="#1a1a1a">ids, token strings and</text>
+<text x="481.4" y="190.0" font-size="12" text-anchor="middle" fill="#1a1a1a">byte offsets into your text</text>
+<rect x="647.5" y="25.0" width="332.1" height="74.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="813.6" y="49.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">Generate</text>
+<text x="813.6" y="67.0" font-size="12" text-anchor="middle" fill="#ffffff">greedy or sampled, with a KV cache:</text>
+<text x="813.6" y="85.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">Generate(model-&gt;next_token_logits(...))</text>
+<rect x="647.5" y="130.0" width="332.1" height="74.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="813.6" y="154.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">Explain a prediction</text>
+<text x="813.6" y="172.0" font-size="12" text-anchor="middle" fill="#ffffff">AttnLRP: one relevance score per</text>
+<text x="813.6" y="190.0" font-size="12" text-anchor="middle" fill="#ffffff">input token (pulsatrix_explain_text)</text>
+<rect x="647.5" y="226.0" width="332.1" height="74.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="813.6" y="250.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">Look inside the model</text>
+<text x="813.6" y="268.0" font-size="12" text-anchor="middle" fill="#ffffff">hooks on the residual stream and MLPs,</text>
+<text x="813.6" y="286.0" font-size="12" text-anchor="middle" fill="#ffffff">features, diffing, steering, attribution graphs</text>
+<rect x="647.5" y="322.0" width="332.1" height="74.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="813.6" y="346.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">Train or fine-tune</text>
+<text x="813.6" y="364.0" font-size="12" text-anchor="middle" fill="#ffffff">CausalLM is a Module: backward(),</text>
+<text x="813.6" y="382.0" font-size="12" text-anchor="middle" fill="#ffffff">optimizers, checkpoints</text>
+<rect x="647.5" y="418.0" width="332.1" height="74.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="813.6" y="442.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">Score answers</text>
+<text x="813.6" y="460.0" font-size="12" text-anchor="middle" fill="#ffffff">log P(completion | prompt)</text>
+<text x="813.6" y="478.0" font-size="12" text-anchor="middle" fill="#ffffff">over JSONL prompt/completion pairs</text>
+<g class="label-bg"><rect x="285.7" y="37.0" width="49.2" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="310.3" y="51.0" font-size="12" text-anchor="middle" fill="#1a1a1a">model</text></g>
+<g class="label-bg"><rect x="316.3" y="104.5" width="65.7" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="349.2" y="118.5" font-size="12" text-anchor="middle" fill="#1a1a1a">tokenizer</text></g>
+</svg>

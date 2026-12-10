@@ -151,6 +151,8 @@ The messages never quote the model's values back to it.
 `executor()` refers to the registry, so keep the registry alive while the loop runs.
 `RunToolLoop()` takes any function from `ToolCall` to `ToolOutcome`, so a registry is optional.
 
+![RunToolLoop() sends a ChatRequest, the messages plus request.tools from tools.specs(), to Provider::chat(), where the model answers. If it calls tools, each ToolCall, with an id, a name and JSON input, goes to ToolRegistry::executor(), which checks the input against the schema and runs the function. The ToolOutcome, its content and is_error, goes back to Provider::chat() in the next user message. When there are no tool calls, or max_turns is reached, the loop returns a ToolLoopResult with the final answer, the messages and the usage](figures/tool_loop.svg)
+
 The loop's fourth argument, `ToolLoopOptions`, has:
 
 - `max_turns` (20): the most requests the loop makes. If the model still wants tools then,

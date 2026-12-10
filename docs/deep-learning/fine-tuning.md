@@ -22,6 +22,8 @@ In pulsatrix the adapter lives inside the `LinearModule` (`attach_lora()`). Ever
 projections are `LinearModule`s, so `ApplyLora()` finds them by name and attaches an adapter to
 each. The model then trains, generates (with the KV cache) and explains exactly as before.
 
+![Input x takes two parallel paths. One is the pretrained, frozen weight W and bias b, giving x W + b. The other is the adapter: A, shape (in, r), then B, shape (r, out), which starts at zero; both are trained, and the result is scaled by alpha over r. The two paths add up to the output y = x W + b + (alpha / r) x A B. A note below explains the relevance split: the base part reaches x through W and the adapter part through the scaled A B; they sum to the layer's input relevance, and LoraRelevanceSplit() reports base_total and adapter_total per layer](figures/lora_bypass.svg)
+
 ```cpp
 #include "pulsatrix/lora.hpp"
 

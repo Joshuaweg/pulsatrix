@@ -22,8 +22,11 @@ the separate `pulsatrix_viz` library.
 | Live training curves or an interactive explanation dashboard | Dear ImGui windows (`-DPULSATRIX_ENABLE_VIZ=ON`) | [Desktop Windows](desktop.md) |
 | To save an explanation and draw it later, or elsewhere | Versioned JSON documents | [JSON Documents](documents.md) |
 
-Every option draws from the same versioned [JSON documents](documents.md), so one explanation can
-be saved once and shown in any of these forms.
+Every option except the attribution graph viewers (which take an `AttributionGraph`) draws from
+the same versioned [JSON documents](documents.md), so one explanation can be saved once and shown
+in any of these forms.
+
+![An explanation, such as an Attribution, a heatmap or token relevance, is converted into a versioned JSON document, pulsatrix.<kind>.v1, with ToJson and read back with Parse<Kind>Document. That one document fans out to four renderers: SVG figures (RenderBarChartSvg, RenderHeatmapSvg or the pulsatrix_svg tool), interactive Vega-Lite HTML (RenderBarChartHtml, RenderHeatmapHtml), a notebook or report (Report::show), and Dear ImGui desktop windows (AttributionBarChart::Draw, TokenRelevanceView::Draw, with PULSATRIX_ENABLE_VIZ=ON)](figures/json_fanout.svg)
 
 What each one looks like:
 

@@ -93,6 +93,10 @@ for (bool done = false; !done;) {
 whether the episode ended. Training adds a buffer and a loss around this loop. The demos above
 show the full version for each algorithm.
 
+The loop, with the parts training adds shown dashed:
+
+![env.reset() sends the first observation to the agent. agent.act(obs) samples an action, which goes to env.step(action). That returns a StepResult with the observation, reward and done flag, and the next observation goes back to the agent until done. Dashed, for training only: StepResults are stored in a buffer, ReplayBuffer for DQN and SAC or RolloutBuffer for REINFORCE, A2C and PPO; batches from it go to a loss, DQNLoss, PolicyGradientLoss or PPOClippedLoss, which updates the policy](figures/agent_env_loop.svg)
+
 ### Generalized Advantage Estimation
 
 An *advantage* measures how much better an action turned out than the critic (a network that

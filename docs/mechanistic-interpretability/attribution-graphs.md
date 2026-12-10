@@ -29,6 +29,8 @@ Following Ameisen, Lindsey et al. ("Circuit Tracing", 2025) and circuit-tracer:
    direction.
 4. **Prune** to the nodes and edges that matter most for the prediction.
 
+![Left to right: the model and prompt, with transcoders; 1, replace the MLPs with transcoder features and an error node; 2, freeze the rest, the attention patterns and norm scales; 3, attribute, exactly, since the rest is now linear; 4, prune to what matters for the prediction; and the attribution graph. Under steps 1 to 3 a box reads TraceCircuit; under step 4, ToAttributionGraph](figures/transcoder_graph_steps.svg)
+
 The nodes are:
 - active features, by layer and token;
 - one error node per layer and token;

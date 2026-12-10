@@ -105,6 +105,10 @@ The setup:
   proteins' masked positions *less* hydrophobic, for about three proteins in four.
 - **The SAE feature doesn't steer at all** at any scale.
 
+The mean behavior at each coefficient, from the command above (the difference-of-means direction reproduces the table exactly):
+
+![Mean behavior of 100 held-out soluble proteins against the steering coefficient, from −2 to 2, for the difference-of-means direction. It is −0.23 at 0, rises to −0.11 at −1 and to −0.07 at +1, then falls to −0.26 at −2 and climbs to +0.15 at +2](figures/steering_behavior_curve.svg)
+
 A mean effect at ±2 alone would have reported a success. The per-input slopes, the
 anti-steerable share and the random control show there is none. **A probe that reads a concept
 doesn't give a direction that writes it.** For this reason the tool defaults to ±0.5.

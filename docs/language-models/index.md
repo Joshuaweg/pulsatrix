@@ -32,6 +32,10 @@ This page walks through the whole path. The examples run as written on SmolLM2-1
 - **Check your setup** against Hugging Face with three command-line tools (see
   [Checking against Hugging Face](#checking-against-hugging-face)).
 
+From a downloaded model directory to what you can do with it:
+
+![A Hugging Face model directory with config.json, model.safetensors and tokenizer.json feeds two loaders: LoadCausalLM, which returns a CausalLM, and LoadTokenizerJson, which gives ids, token strings and byte offsets. From the model, arrows fan out to five uses: generate, greedy or sampled with a KV cache; explain a prediction with AttnLRP; look inside the model with hooks, features, diffing, steering and attribution graphs; train or fine-tune it, since CausalLM is a Module; and score answers as log P(completion given prompt)](figures/lm_overview.svg)
+
 ## Supported models
 
 Decoder models in the Llama family load: Llama, SmolLM2, Qwen2/2.5, Qwen3 and Gemma 3. That

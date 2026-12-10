@@ -142,6 +142,10 @@ members (see `include/pulsatrix/xor_training_example.hpp`). `forward()` chains
 4. calls `backward()` on each layer in reverse order;
 5. applies one Adam `step()` per `LinearModule` and logs the loss to `sink`.
 
+One call to `train_step()`, in order:
+
+![One XorNetwork training step in two rows. Top row, left to right: 1, zero the gradients of linear1_ and linear2_; 2, forward(), linear1, relu, linear2; 3, MSELoss on the prediction and target. Bottom row, right to left: 4, backward() in reverse, from the loss through linear2, relu and linear1; 5, an Adam step() on linear1_ and linear2_; then the loss is logged with sink.log_scalar and returned](figures/train_step_flow.svg)
+
 Runnable version: [`examples/xor_demo.cpp`](https://github.com/Joshuaweg/pulsatrix/blob/master/examples/xor_demo.cpp)
 (CMake target `xor_demo`). See also the [recipe](../recipes/deep-learning/xor_training.md).
 
@@ -715,6 +719,10 @@ what it normalizes over:
   mode it uses the current batch and updates running statistics (PyTorch's rule, momentum 0.1).
   After `set_training(false)` it uses the running statistics, so each sample's output no longer
   depends on the rest of its batch. Switch to eval mode before explaining a model.
+
+What each layer averages over:
+
+![Four boxes. LayerNormModule, input (N, num_features): mean and standard deviation of each row, over its features. RMSNormModule, input (N, num_features): root mean square of each row, over its features, with no mean-centering. GroupNormModule, input (N, C, H, W): mean and standard deviation of each channel group, over its channels, height and width, per example. BatchNormModule, input (N, C, H, W): mean and standard deviation of each channel over the whole batch, height and width; in eval mode it uses running statistics](figures/normalization_axes.svg)
 
 ## Recipes
 

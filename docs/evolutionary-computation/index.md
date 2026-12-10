@@ -110,6 +110,10 @@ operators by writing `make_child`. Swap in `RouletteSelect`, `SimulatedBinaryCro
 `PolynomialMutation` without changing the loop. To evaluate fitness in parallel, pass a
 `DataThreadPool*` as the last argument; your fitness function must then be thread-safe.
 
+One run of the loop:
+
+![A population of mu individuals is evaluated once, before the loop. Each generation, make_child runs lambda times: it selects two parents with TournamentSelect, crosses them with BlendCrossover and mutates the child with GaussianMutation. The lambda children are evaluated, and survivor selection with MuPlusLambdaReplacement keeps the best mu of parents and children, which loop back as the next generation. After num_generations, the final population is returned with its fitness values](figures/generation_loop.svg)
+
 ### Neuroevolution: evolving a network from minimal topology
 
 ```cpp
