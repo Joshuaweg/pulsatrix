@@ -25,6 +25,10 @@ the separate `pulsatrix_viz` library.
 Every option draws from the same versioned [JSON documents](documents.md), so one explanation can
 be saved once and shown in any of these forms.
 
+What each one looks like:
+
+![Six thumbnails, one per kind of output: an SVG bar chart of integrated-gradients attributions; the same chart as an interactive HTML page, with a hover tooltip and the export menu open; an HTML report with text, code and training curves; a sentence with each word colored by relevance; the attribution graph viewer; and a dark desktop window with live training charts](figures/output_kinds.png)
+
 ## Data transforms
 
 The data transforms (`viz/plot_data.hpp`, `viz/colormap.hpp`) turn explanations into what a

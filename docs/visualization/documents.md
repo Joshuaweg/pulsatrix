@@ -91,6 +91,10 @@ token_relevance_demo paris.json   # the ImGui widget (PULSATRIX_ENABLE_VIZ)
 For " Paris", the word view gives "Eiffel" +4.09, and every other word stays under 1.6 in
 magnitude ("The" is −1.60). The token view shows the relevance sits on "iffel"; "E" gets little.
 
+`token_relevance_demo` given both documents (`--font-size 26 --screenshot`) draws them one above the other in the ImGui widget:
+
+![The ImGui token relevance widget on a dark background, showing two strips for the same sentence: token relevance, with "E" and "iffel" as separate chips and "iffel" deep red, and word relevance, with "Eiffel" as one deep red chip and "The" blue; both strips are labelled as explaining " Paris"](figures/token_relevance_widget.png)
+
 The widgets read documents directly: `AttributionBarChart`, `AttributionWaterfallChart`,
 `SaliencyHeatmapView` and `CircuitGraphView` each have a `Draw` overload for their document. For
 the training dashboard, replay the log into an `ImPlotMetricsSink` once and draw that.

@@ -231,6 +231,16 @@ RandomizationResult sanity = ModelParameterRandomizationTest(model, explain, ima
 // sanity.similarity[i]: rank correlation with the original after randomizing layers[0..i]
 ```
 
+Here are both curves for the [MNIST LRP recipe](../recipes/interpretability/mnist_lrp.md)'s network, averaged over 200 correctly classified test digits. They use ROAD imputation and 20 steps, with a random pixel order as the baseline. Each curve shows the probability of the predicted digit.
+
+On deletion, both LRP variants beat random. The AUC is 0.40 for epsilon-plus, 0.50 for epsilon and 0.77 for random.
+
+On insertion, random wins: 0.77 against 0.63 and 0.61. The two metrics disagree because of how LRP treats the background. A black pixel has an input of 0, so LRP gives it exactly zero relevance. That is 82% of each image here, and only 8% of pixels get positive relevance. Insertion therefore restores the few positive stroke pixels first and the background only after them. Until the background is back, ROAD fills it in from the restored stroke, and the digit is a blur.
+
+So read deletion and insertion together, and always against a random order.
+
+![Two line charts of the predicted digit's probability against the percentage of pixels changed, for LRP epsilon-plus, LRP epsilon and a random order. Deletion, top: both LRP curves fall from 0.99 well before the random one, which stays above 0.8 until 65% of pixels are removed. Insertion, bottom: the random curve rises first, passing 0.5 at 20%, while both LRP curves stay below 0.25 until 30% and pass 0.5 by 40%](figures/deletion_insertion_mnist.svg)
+
 ### The null-model baseline
 
 Attribution maps, probes and sparse autoencoders all produce plausible-looking output on a
