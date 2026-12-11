@@ -794,6 +794,69 @@ TEST(SvgGlobalSensitivityTest, MorrisPlotsMuStarAgainstSigmaOnOneScale) {
     EXPECT_THROW((void)RenderMorrisSvg(MorrisDocument{}), std::invalid_argument);
 }
 
+// A box around a label, generous enough to hold what a browser draws: the renderer's own estimate
+// of the width (0.6 em a character), from a full em above the baseline to 0.3 em below it.
+struct Box {
+    double left, top, right, bottom;
+};
+
+Box LabelBox(const Element& text, double fs) {
+    const double w = static_cast<double>(text.text.size()) * 0.6 * fs;
+    const double x = text.num("x"), y = text.num("y");
+    const std::string anchor = text.get("text-anchor");
+    const double left = anchor == "end" ? x - w : anchor == "middle" ? x - w / 2 : x;
+    return {left, y - fs, left + w, y + 0.3 * fs};
+}
+
+// Whether the segment (x1, y1)-(x2, y2) passes through the box (Liang-Barsky clipping).
+bool Crosses(const Box& b, double x1, double y1, double x2, double y2) {
+    double t0 = 0, t1 = 1;
+    const double dx = x2 - x1, dy = y2 - y1;
+    for (auto [p, q] : {std::pair{-dx, x1 - b.left}, {dx, b.right - x1}, {-dy, y1 - b.top}, {dy, b.bottom - y1}}) {
+        if (p == 0) {
+            if (q < 0) return false;
+            continue;
+        }
+        const double t = q / p;
+        if (p < 0) t0 = std::max(t0, t);
+        else t1 = std::min(t1, t);
+        if (t0 > t1) return false;
+    }
+    return true;
+}
+
+TEST(SvgGlobalSensitivityTest, MorrisLabelsStayClearOfTheDiagonalAndEveryOtherMark) {
+    // Ishigami's three inputs: x2 sits on the line sigma = mu*, where a label up and to the right of
+    // its point would lie along the line.
+    MorrisDocument doc{"y", 50,
+                       {{"x1", 7.7f, 7.7f, 6.0f, 0.6f}, {"x2", 0.0f, 7.9f, 7.9f, 0.5f}, {"x3", 0.0f, 6.1f, 8.3f, 0.4f},
+                        {"x4", 0.1f, 0.2f, 0.1f, 0.05f}, {"a long feature name", 3.0f, 3.0f, 3.0f, 0.2f}}};
+    const double fs = SvgOptions{}.font_size;
+    auto root = Parsed(RenderMorrisSvg(doc));
+    const Element& diagonal = *ByClass(*root, "diagonal").front();
+    const auto labels = ByClass(*root, "feature-label");
+    const auto points = ByClass(*root, "point");
+    const auto confs = ByClass(*root, "conf");
+    const auto axes = ByClass(*root, "axis");
+    ASSERT_EQ(labels.size(), doc.features.size());
+    std::vector<Box> boxes{LabelBox(*ByClass(*root, "diagonal-label").front(), fs * 0.85)};
+    for (const Element* label : labels) {
+        const Box b = LabelBox(*label, fs);
+        SCOPED_TRACE(label->text);
+        EXPECT_FALSE(Crosses(b, diagonal.num("x1"), diagonal.num("y1"), diagonal.num("x2"), diagonal.num("y2")));
+        for (const Element* c : confs) EXPECT_FALSE(Crosses(b, c->num("x1"), c->num("y1"), c->num("x2"), c->num("y2")));
+        for (const Element* a : axes) EXPECT_FALSE(Crosses(b, a->num("x1"), a->num("y1"), a->num("x2"), a->num("y2")));
+        for (const Element* p : points) {
+            const double cx = p->num("cx"), cy = p->num("cy"), r = p->num("r");
+            EXPECT_FALSE(cx + r > b.left && cx - r < b.right && cy + r > b.top && cy - r < b.bottom);
+        }
+        for (const Box& o : boxes) EXPECT_FALSE(o.left < b.right && b.left < o.right && o.top < b.bottom && b.top < o.bottom);
+        EXPECT_GE(b.left, 0.0);
+        EXPECT_LE(b.right, root->num("width"));
+        boxes.push_back(b);
+    }
+}
+
 TEST(SvgGlobalSensitivityTest, SobolRowsSortByTotalOrderWithBothBars) {
     SobolDocument doc{"y", 64, {{"a", 0.1f, 0.2f, 0.05f, 0.05f}, {"b", 0.6f, 0.7f, 0.0f, 0.1f}, {"c", 0.0f, 0.05f, 0.0f, 0.0f}}};
     auto root = Parsed(RenderSobolSvg(doc));

@@ -201,6 +201,27 @@ TEST(HtmlRender, SensitivityViewsKeepTheirRankings) {
     EXPECT_EQ(At(tornado[0], "feature").as_string(), "age");
 }
 
+TEST(HtmlRender, MorrisLabelsSitOffTheirRuleAndAwayFromTheDiagonal) {
+    // A label beside its point lies on the point's confidence rule, and one up and to the right
+    // lies along the dashed line sigma = mu*. Above the line a label goes up and left, else down
+    // and right: both away from the line, and off the rule's row.
+    const JsonValue spec = ToVegaLiteMorris(ParseMorrisDocument(ReadFixture("morris.v1.json")));
+    size_t text_layers = 0;
+    for (const auto& layer : At(spec, "layer").as_array()) {
+        const JsonValue& mark = At(layer, "mark");
+        if (At(mark, "type").as_string() != "text") continue;
+        ++text_layers;
+        const std::string filter = At(At(layer, "transform").as_array().at(0), "filter").as_string();
+        const bool above = filter == "datum.sigma > datum.mu_star";
+        EXPECT_TRUE(above || filter == "datum.sigma <= datum.mu_star") << filter;
+        EXPECT_EQ(At(mark, "align").as_string(), above ? "right" : "left");
+        EXPECT_EQ(At(mark, "baseline").as_string(), above ? "bottom" : "top");
+        EXPECT_EQ(At(mark, "dx").as_double() < 0, above);
+        EXPECT_EQ(At(mark, "dy").as_double() < 0, above);
+    }
+    EXPECT_EQ(text_layers, 2u);
+}
+
 TEST(HtmlRender, CounterfactualShowsOnlyChangedFeatures) {
     const CounterfactualDocument doc = ParseCounterfactualDocument(ReadFixture("counterfactual.v1.json"));
     const JsonValue spec = ToVegaLiteCounterfactual(doc);

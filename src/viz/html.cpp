@@ -628,7 +628,13 @@ JsonValue ToVegaLiteMorris(const MorrisDocument& doc, const HtmlOptions& options
                                                {"tooltip", Tooltip({{"feature", "nominal"}, {"mu_star", "quantitative"}, {"sigma", "quantitative"},
                                                                     {"mu", "quantitative"}})}}},
                               {"params", ZoomParams()}},
-                          Obj{{"mark", Obj{{"type", "text"}, {"align", "left"}, {"dx", 7}, {"fontSize", 11}}},
+                          // Labels off the confidence rule's row, on the side away from the dashed line:
+                          // up and left above it, down and right on or below it.
+                          Obj{{"transform", Arr{Obj{{"filter", "datum.sigma > datum.mu_star"}}}},
+                              {"mark", Obj{{"type", "text"}, {"align", "right"}, {"baseline", "bottom"}, {"dx", -5}, {"dy", -5}, {"fontSize", 11}}},
+                              {"encoding", Obj{{"x", x}, {"y", y}, {"text", Field("feature", "nominal")}}}},
+                          Obj{{"transform", Arr{Obj{{"filter", "datum.sigma <= datum.mu_star"}}}},
+                              {"mark", Obj{{"type", "text"}, {"align", "left"}, {"baseline", "top"}, {"dx", 5}, {"dy", 5}, {"fontSize", 11}}},
                               {"encoding", Obj{{"x", x}, {"y", y}, {"text", Field("feature", "nominal")}}}}});
     return spec;
 }
