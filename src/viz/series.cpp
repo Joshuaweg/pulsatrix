@@ -1,6 +1,8 @@
 #include "pulsatrix/viz/series.hpp"
 
 #include <algorithm>
+#include <cctype>
+#include <charconv>
 #include <cmath>
 #include <set>
 #include <stdexcept>
@@ -209,16 +211,79 @@ Axis AxisFor(AxisScale scale, double min_v, double max_v, bool zero_anchored) {
     return a;
 }
 
-// A tick label: powers of ten from 0.0001 to 100000 written out ("1000", not "1e+03").
-std::string TickText(double v, AxisScale scale) {
-    if (scale == AxisScale::Log) {
-        const double k = std::round(std::log10(v));
-        if (std::abs(v - std::pow(10.0, k)) <= 1e-9 * v && k >= -4 && k <= 5) {
-            if (k >= 0) return std::to_string(static_cast<long long>(std::llround(v)));
-            return "0." + std::string(static_cast<size_t>(-k - 1), '0') + "1";
+// @p v with @p decimals decimals, trailing zeros dropped, and the whole part grouped by
+// thousands when @p group: "1000", "0.00004", "20,000".
+std::string PlainNumber(double v, int decimals, bool group) {
+    char buf[64];
+    const auto r = std::to_chars(buf, buf + sizeof buf, v, std::chars_format::fixed, decimals);
+    std::string s(buf, r.ptr);
+    if (s.find('.') != std::string::npos) {
+        s.erase(s.find_last_not_of('0') + 1);
+        if (s.back() == '.') s.pop_back();
+    }
+    if (s == "-0") s = "0";
+    const size_t first = s[0] == '-' ? 1 : 0;
+    const size_t point = std::min(s.find('.'), s.size());
+    if (group && point - first >= 4) {
+        for (size_t at = point; at > first + 3; at -= 3) s.insert(at - 3, ",");
+    }
+    return s;
+}
+
+// The decimals that show @p v to the digit that matters: its first digit, as a tick at 1, 2 or
+// 5 times a power of ten needs.
+int DecimalsFor(double v) { return std::clamp(static_cast<int>(std::ceil(-std::log10(std::abs(v)) - 1e-9)), 0, 12); }
+
+// The tick labels, written out in full: never "1e+03".
+std::vector<std::string> TickTexts(const Axis& a) {
+    const std::vector<double> ticks = a.ticks();
+    double largest = 0;
+    for (double t : ticks) largest = std::max(largest, std::abs(t));
+    std::vector<std::string> out;
+    // A linear axis shows every tick to the step's digit; a log axis each to its own. Thousands
+    // are grouped on an axis that reaches five digits, so "5,000" stands beside "10,000".
+    const bool group = largest >= 9999.5;
+    const bool stepped = a.scale == AxisScale::Linear && ticks.size() >= 2;
+    const double step = stepped ? ticks[1] - ticks[0] : 0.0;
+    for (double t : ticks) {
+        const double digit = stepped ? step : t;
+        if (largest >= 1e15 || digit == 0 || std::abs(digit) < 1e-12 * std::max(1.0, largest)) {
+            out.push_back(ValueText(t));  // beyond what plain digits can sensibly show
+        } else {
+            out.push_back(PlainNumber(t, DecimalsFor(digit), group));
         }
     }
-    return ValueText(v);
+    return out;
+}
+
+// @p text broken at spaces into lines at most @p width wide; a word wider than that is split.
+std::vector<std::string> WrapText(const std::string& text, double width, double font_size) {
+    std::vector<std::string> lines;
+    std::string line;
+    auto fits = [&](const std::string& s) { return TextWidth(s, font_size) <= width; };
+    size_t start = 0;
+    while (start <= text.size()) {
+        size_t end = text.find(' ', start);
+        if (end == std::string::npos) end = text.size();
+        std::string word = text.substr(start, end - start);
+        start = end + 1;
+        if (word.empty()) continue;
+        if (!line.empty() && fits(line + " " + word)) {
+            line += " " + word;
+            continue;
+        }
+        if (!line.empty()) lines.push_back(line);
+        line.clear();
+        for (const std::string& ch : Characters(word)) {
+            if (!line.empty() && !fits(line + ch)) {
+                lines.push_back(line);
+                line.clear();
+            }
+            line += ch;
+        }
+    }
+    if (!line.empty()) lines.push_back(line);
+    return lines;
 }
 
 void CheckValue(double v, AxisScale scale, const char* what) {
@@ -281,11 +346,22 @@ std::string RenderSeriesSvg(const SeriesDocument& doc, const SeriesViewOptions& 
     const double fs = f.fs();
     double label_w = 0;
     for (const Axis& a : y_axes) {
-        for (double t : a.ticks()) label_w = std::max(label_w, TextWidth(TickText(t, a.scale), fs * 0.85));
+        for (const std::string& t : TickTexts(a)) label_w = std::max(label_w, TextWidth(t, fs * 0.85));
     }
-    const double x0 = fs * 2.2 + label_w + fs * 0.6;
+    // The y label runs along the panel, wrapped to its height; each line past the first moves the
+    // panel right.
     const double x1 = f.width() - fs * 1.5;
-    const double plot_h = std::min(fs * 16, (x1 - x0) * 0.55);
+    const double y_line = fs * 1.2;
+    auto left_for = [&](size_t lines) { return fs * 2.2 + label_w + fs * 0.6 + y_line * static_cast<double>(lines > 1 ? lines - 1 : 0); };
+    auto height_for = [&](double left) { return std::min(fs * 16, (x1 - left) * 0.55); };
+    std::vector<std::string> y_lines;
+    double x0 = left_for(1);
+    for (int pass = 0; pass < 8 && !doc.y_label.empty(); ++pass) {
+        y_lines = WrapText(doc.y_label, height_for(x0), fs);
+        if (left_for(y_lines.size()) == x0) break;
+        x0 = left_for(y_lines.size());
+    }
+    const double plot_h = height_for(x0);
     auto X = [&](double v) { return x0 + x_axis.unit(v) * (x1 - x0); };
 
     // The legend, once, above the panels.
@@ -320,23 +396,26 @@ std::string RenderSeriesSvg(const SeriesDocument& doc, const SeriesViewOptions& 
 
         for (double t : ya.ticks()) f.line("grid", x0, Y(t), x1, Y(t), "#eeeeee");
         f.line("axis", x0, y_top, x0, y_bottom, kAxisColor);
-        for (double t : ya.ticks()) {
-            f.line("tick", x0 - fs * 0.35, Y(t), x0, Y(t), kAxisColor);
-            f.text("tick-label", x0 - fs * 0.5, Y(t) + fs * 0.3, TickText(t, ya.scale), "end", kMutedColor,
+        const std::vector<double> y_ticks = ya.ticks();
+        const std::vector<std::string> y_texts = TickTexts(ya);
+        for (size_t i = 0; i < y_ticks.size(); ++i) {
+            f.line("tick", x0 - fs * 0.35, Y(y_ticks[i]), x0, Y(y_ticks[i]), kAxisColor);
+            f.text("tick-label", x0 - fs * 0.5, Y(y_ticks[i]) + fs * 0.3, y_texts[i], "end", kMutedColor,
                    " font-size=\"" + Num(fs * 0.85) + "\"");
         }
         f.line("axis", x0, y_bottom, x1, y_bottom, kAxisColor);
-        for (double t : x_axis.ticks()) {
-            f.line("tick", X(t), y_bottom, X(t), y_bottom + fs * 0.35, kAxisColor);
-            f.text("tick-label", X(t), y_bottom + fs * 1.35, TickText(t, x_axis.scale), "middle", kMutedColor,
+        const std::vector<double> x_ticks = x_axis.ticks();
+        const std::vector<std::string> x_texts = TickTexts(x_axis);
+        for (size_t i = 0; i < x_ticks.size(); ++i) {
+            f.line("tick", X(x_ticks[i]), y_bottom, X(x_ticks[i]), y_bottom + fs * 0.35, kAxisColor);
+            f.text("tick-label", X(x_ticks[i]), y_bottom + fs * 1.35, x_texts[i], "middle", kMutedColor,
                    " font-size=\"" + Num(fs * 0.85) + "\"");
         }
-        if (!doc.y_label.empty()) {
-            // Rotated, the label runs along the panel: cut it to the panel's height.
-            const auto fit = static_cast<size_t>(std::max(4.0, plot_h / (kCharWidthEm * fs)));
-            const double cx = x0 - label_w - fs * 1.2;
+        // Rotated, the first line is leftmost; the last sits just left of the tick labels.
+        for (size_t i = 0; i < y_lines.size(); ++i) {
+            const double cx = x0 - label_w - fs * 1.2 - y_line * static_cast<double>(y_lines.size() - 1 - i);
             const double cy = (y_top + y_bottom) / 2;
-            f.text("axis-label", cx, cy, Truncate(doc.y_label, fit), "middle", kMutedColor,
+            f.text("axis-label", cx, cy, y_lines[i], "middle", kMutedColor,
                    " transform=\"rotate(-90 " + Num(cx) + " " + Num(cy) + ")\"");
         }
 
@@ -379,7 +458,10 @@ std::string RenderSeriesSvg(const SeriesDocument& doc, const SeriesViewOptions& 
         y += fs * 1.4;
     }
     if (!doc.interval.empty()) {
-        const std::string note = "Whiskers: " + doc.interval;
+        // Prefixed unless it already says what it describes.
+        std::string lower = doc.interval;
+        std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        const std::string note = lower.find("whisker") == std::string::npos ? "Whiskers: " + doc.interval : doc.interval;
         f.text("interval-note", x0, y + fs * 0.6, note, "start", kMutedColor, " font-size=\"" + Num(fs * 0.85) + "\"");
         right = std::max(right, x0 + TextWidth(note, fs * 0.85));
         y += fs * 1.4;
