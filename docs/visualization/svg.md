@@ -70,7 +70,7 @@ pulsatrix_svg one.json five.json -o reliability.svg        # classification repo
 pulsatrix_svg slices.json -o slices.svg                    # slice error: error by slice
 ```
 
-Other options: `--top-k N`, `--axes I,J` (a projection's axes, from 1), `--view diagram|barcode|betti` and `--dims D,...` (a persistence diagram's view and dimensions), `--width W`, `--font-size N`, `--title TEXT`.
+Other options: `--top-k N`, `--axes I,J` (a projection's axes, from 1), `--view diagram|barcode|betti` and `--dims D,...` (a persistence diagram's view and dimensions), `--width W`, `--font-size N`, `--title TEXT` (without it, a series or heatmap document draws its own title).
 
 **Details:**
 

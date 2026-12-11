@@ -34,7 +34,7 @@
 //
 // Options: -o FILE (default stdout), --html, --inline-js DIR (or $PULSATRIX_VEGA_DIR), --offline, --top-k N,
 //          --ice raw|centered|derivative, --max-curves N, --axes I,J, --view diagram|barcode|betti, --dims D,...,
-//          --width W, --font-size N, --title TEXT.
+//          --width W, --font-size N, --title TEXT (a series or heatmap document draws its own title without it).
 // Exit status: 0 on success, 1 if a document can't be read or drawn, 2 on a usage error.
 #include <cstdio>
 #include <cstdlib>
@@ -314,7 +314,11 @@ int main(int argc, char** argv) {
                 AttributionDocument doc = ParseAttributionDocument(json);
                 svg = waterfall ? RenderWaterfallSvg(doc, baseline, options) : RenderBarChartSvg(doc, top_k, options);
             } else if (kind == "heatmap") {
-                svg = RenderHeatmapSvg(ParseHeatmapDocument(json), options);
+                // The document's own title, unless --title replaces it.
+                const HeatmapDocument doc = ParseHeatmapDocument(json);
+                SvgOptions titled = options;
+                if (titled.title.empty()) titled.title = doc.title;
+                svg = RenderHeatmapSvg(doc, titled);
             } else if (kind == "token_relevance") {
                 svg = RenderTokenStripSvg(ParseTokenRelevanceDocument(json), options);
             } else if (kind == "morris") {
@@ -338,7 +342,10 @@ int main(int argc, char** argv) {
             } else if (kind == "projection") {
                 svg = RenderProjectionSvg(ParseProjectionDocument(json), x_axis, y_axis, options);
             } else if (kind == "series") {
-                svg = RenderSeriesSvg(ParseSeriesDocument(json), {}, options);
+                const SeriesDocument doc = ParseSeriesDocument(json);
+                SvgOptions titled = options;
+                if (titled.title.empty()) titled.title = doc.title;
+                svg = RenderSeriesSvg(doc, {}, titled);
             } else if (kind == "persistence_diagram") {
                 const PersistenceDiagramDocument doc = ParsePersistenceDiagramDocument(json);
                 svg = persistence_view == "barcode" ? RenderBarcodeSvg(doc, persistence_options, options)

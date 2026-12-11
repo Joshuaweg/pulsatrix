@@ -526,6 +526,20 @@ add_test(NAME PulsatrixSvg.RejectsSeveralDocumentsWithoutBeeswarm
     COMMAND pulsatrix_svg "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/viz/attribution.v1.json"
         "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/viz/attribution.v1.json")
 set_tests_properties(PulsatrixSvg.RejectsSeveralDocumentsWithoutBeeswarm PROPERTIES WILL_FAIL TRUE)
+# A series or heatmap document's own title is drawn unless --title replaces it.
+add_test(NAME PulsatrixSvg.DrawsASeriesDocumentsTitle
+    COMMAND pulsatrix_svg "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/viz/series.v1.json")
+set_tests_properties(PulsatrixSvg.DrawsASeriesDocumentsTitle PROPERTIES
+    PASS_REGULAR_EXPRESSION "class=\"chart-title\"[^>]*>Catastrophe rate by penalty<")
+add_test(NAME PulsatrixSvg.DrawsAHeatmapDocumentsTitle
+    COMMAND pulsatrix_svg "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/viz/heatmap.v1.json")
+set_tests_properties(PulsatrixSvg.DrawsAHeatmapDocumentsTitle PROPERTIES
+    PASS_REGULAR_EXPRESSION "class=\"chart-title\"[^>]*>Attention")
+add_test(NAME PulsatrixSvg.TitleOptionReplacesTheDocumentsTitle
+    COMMAND pulsatrix_svg "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/viz/series.v1.json" --title "Penalty sweep")
+set_tests_properties(PulsatrixSvg.TitleOptionReplacesTheDocumentsTitle PROPERTIES
+    PASS_REGULAR_EXPRESSION "class=\"chart-title\"[^>]*>Penalty sweep<"
+    FAIL_REGULAR_EXPRESSION ">Catastrophe rate by penalty<")
 # VIZ-3: HTML output from the same tool.
 add_test(NAME PulsatrixSvg.WritesHtml
     COMMAND pulsatrix_svg "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/viz/training_log.v1.json"
