@@ -205,7 +205,12 @@ std::string RenderHeatmapSvg(const HeatmapDocument& doc, const SvgOptions& optio
     }
     finite.cols = static_cast<int64_t>(finite.values.size());
     const HeatmapColorScale scale = ComputeHeatmapColorScale(finite);
+    // Every finite value is 0: one neutral fill and a note, not the dark end of a made-up 0..1 scale.
+    const bool all_zero = !finite.values.empty() && std::all_of(finite.values.begin(), finite.values.end(), [](float v) { return v == 0.0f; });
+    const bool any_missing = finite.values.size() != doc.values.size();
+    constexpr RgbColor kZeroColor{0.94f, 0.94f, 0.94f};
     auto color_of = [&](float v) {
+        if (all_zero) return kZeroColor;
         return scale.is_signed ? DivergingColormap(NormalizeSigned(v, scale.scale_max))
                                : ViridisColormap(NormalizeUnsigned(v, scale.scale_max));
     };
@@ -240,15 +245,25 @@ std::string RenderHeatmapSvg(const HeatmapDocument& doc, const SvgOptions& optio
 
     const int64_t cells = doc.rows * doc.cols;
     if (cells <= kMaxVectorCells) {
+        // Cell edges at shared boundaries rounded the way Num writes them, so each cell ends exactly
+        // where the next begins and crispEdges can't open a seam between them.
+        auto boundaries = [&](double origin, int64_t n) {
+            std::vector<double> b(static_cast<size_t>(n) + 1);
+            for (int64_t i = 0; i <= n; ++i) b[static_cast<size_t>(i)] = std::round((origin + cell * static_cast<double>(i)) * 100.0) / 100.0;
+            return b;
+        };
+        const std::vector<double> bx = boundaries(x0, doc.cols);
+        const std::vector<double> by = boundaries(y0, doc.rows);
         for (int64_t r = 0; r < doc.rows; ++r) {
             for (int64_t c = 0; c < doc.cols; ++c) {
                 const float v = doc.values[static_cast<size_t>(r * doc.cols + c)];
                 const bool missing = !std::isfinite(v);
                 std::string where = doc.row_labels.empty() ? "row " + std::to_string(r) : doc.row_labels[static_cast<size_t>(r)];
                 where += ", " + (doc.col_labels.empty() ? "col " + std::to_string(c) : doc.col_labels[static_cast<size_t>(c)]);
-                f.body() += std::string("<rect class=\"cell") + (missing ? " missing" : "") + "\" x=\"" +
-                            Num(x0 + cell * static_cast<double>(c)) + "\" y=\"" + Num(y0 + cell * static_cast<double>(r)) +
-                            "\" width=\"" + Num(cell) + "\" height=\"" + Num(cell) + "\" shape-rendering=\"crispEdges\" fill=\"" +
+                const size_t ci = static_cast<size_t>(c), ri = static_cast<size_t>(r);
+                f.body() += std::string("<rect class=\"cell") + (missing ? " missing" : "") + "\" x=\"" + Num(bx[ci]) +
+                            "\" y=\"" + Num(by[ri]) + "\" width=\"" + Num(bx[ci + 1] - bx[ci]) + "\" height=\"" +
+                            Num(by[ri + 1] - by[ri]) + "\" shape-rendering=\"crispEdges\" fill=\"" +
                             (missing ? std::string(kMissingColor) : Hex(color_of(v))) + "\"><title>" + Escape(where) + ": " +
                             (missing ? (std::isnan(v) ? "NaN" : (v > 0 ? "inf" : "-inf")) : ValueText(v)) +
                             "</title></rect>\n";
@@ -277,14 +292,19 @@ std::string RenderHeatmapSvg(const HeatmapDocument& doc, const SvgOptions& optio
     f.body() += "<rect class=\"frame\" x=\"" + Num(x0) + "\" y=\"" + Num(y0) + "\" width=\"" + Num(grid_w) + "\" height=\"" +
                 Num(grid_h) + "\" fill=\"none\" stroke=\"" + kAxisColor + "\" stroke-width=\"0.5\"/>\n";
 
+    const double title_w = options.title.empty() ? 0.0 : TextWidth(options.title, fs * 1.25) + fs * 2.0;
+    if (all_zero) {
+        const std::string note = any_missing ? "All finite values are 0" : "All values are 0";
+        f.text("heatmap-note", x0, y0 + grid_h + fs * 1.5, note, "start", kMutedColor);
+        return f.finish(y0 + grid_h + fs * 2.5, std::max({x0 + grid_w + fs, x0 + TextWidth(note, fs) + fs, title_w}));
+    }
     const double bar_h = std::max(fs * 6.0, std::min(grid_h, fs * 16.0));
     const double lo = scale.is_signed ? -static_cast<double>(scale.scale_max) : 0.0;
     const double hi = scale.scale_max;
     ColorBar(f, x0 + grid_w + fs, y0, bar_h, lo, hi,
-             [&](float t) { return color_of(static_cast<float>(lo + t * (hi - lo))); }, "heatmap-scale");
+             [&](float t) { return color_of(static_cast<float>(lo + t * (hi - lo))); }, "heatmap-scale", 1.0);
     // A small grid doesn't need the full width: end the figure after the color bar's labels.
-    const double used = std::max(x0 + grid_w + fs * 2.0 + TextWidth("-" + ValueText(hi), fs * 0.85) + fs * 1.5,
-                                 options.title.empty() ? 0.0 : TextWidth(options.title, fs * 1.25) + fs * 2.0);
+    const double used = std::max(x0 + grid_w + fs * 2.0 + TextWidth("-" + ValueText(hi), fs) + fs * 1.5, title_w);
     return f.finish(y0 + std::max(grid_h, bar_h) + fs, used);
 }
 

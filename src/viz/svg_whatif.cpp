@@ -548,19 +548,32 @@ std::string RenderCounterfactualSetSvg(const std::vector<CounterfactualDocument>
     const std::string target = first.target.empty() ? "the target" : first.target;
     size_t valid = 0;
     for (const auto& d : docs) valid += d.valid ? 1 : 0;
-    Figure f(options, std::to_string(docs.size()) + " counterfactuals for " + target);
-    const double fs = f.fs();
-    double name_w = TextWidth("feature", fs);
-    for (size_t j : rows) name_w = std::max(name_w, TextWidth(Truncate(first.features[j].name, 24), fs));
+    // Lay out first, so the figure is the requested width: the cells share the width the names
+    // leave. Names shorten (to no fewer than 8 characters) before the figure grows past it.
+    const double fs = options.font_size;
+    const double n_cols = static_cast<double>(docs.size() + 1);
     double cell_w = TextWidth("input", fs);
     for (size_t j : rows) {
         cell_w = std::max(cell_w, TextWidth(ValueText(first.features[j].original), fs));
         for (const auto& d : docs) cell_w = std::max(cell_w, TextWidth(ValueText(d.features[j].counterfactual), fs));
     }
     cell_w += fs * 1.2;
+    size_t max_name_chars = 24;
+    double name_w = 0;
+    while (true) {
+        name_w = TextWidth("feature", fs);
+        for (size_t j : rows) name_w = std::max(name_w, TextWidth(Truncate(first.features[j].name, max_name_chars), fs));
+        if (max_name_chars <= 8 || fs * 3 + name_w + cell_w * n_cols <= options.width) break;
+        --max_name_chars;
+    }
     const double x_name = fs;
     const double x_cells = x_name + name_w + fs;
-    const double row_h = fs * 1.8;
+    cell_w = std::max(cell_w, (options.width - x_cells - fs) / n_cols);
+    SvgOptions sized = options;
+    const double needed = x_cells + cell_w * n_cols + fs;
+    if (needed > options.width + 1e-6) sized.width = static_cast<int>(std::ceil(needed));
+    Figure f(sized, std::to_string(docs.size()) + " counterfactuals for " + target);
+    const double row_h = fs * 2.2;
     double y = f.top() + fs * 0.8;
     f.text("summary", fs, y, std::to_string(valid) + " of " + std::to_string(docs.size()) + " reach " + target, "start",
            kMutedColor);
@@ -588,7 +601,7 @@ std::string RenderCounterfactualSetSvg(const std::vector<CounterfactualDocument>
                         Num(x_cells + cell_w * static_cast<double>(docs.size() + 1) - x_name + fs * 0.4) +
                         "\" height=\"" + Num(row_h) + "\" fill=\"#f6f6f6\"/>\n";
         }
-        f.text("feature-label", x_name, ty, Truncate(first.features[j].name, 24));
+        f.text("feature-label", x_name, ty, Truncate(first.features[j].name, max_name_chars));
         f.text("original", x_cells + cell_w / 2, ty, ValueText(first.features[j].original), "middle", kTextColor,
                std::string(" font-family=\"") + kMonoFont + "\"");
         for (size_t c = 0; c < docs.size(); ++c) {
@@ -608,7 +621,7 @@ std::string RenderCounterfactualSetSvg(const std::vector<CounterfactualDocument>
         f.text("summary", fs, bottom + fs, "No counterfactual changes any feature", "start", kMutedColor);
         bottom += fs * 1.5;
     }
-    return f.finish(bottom + fs, x_cells + cell_w * static_cast<double>(docs.size() + 1) + fs);
+    return f.finish(bottom + fs);
 }
 
 }  // namespace pulsatrix

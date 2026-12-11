@@ -173,10 +173,24 @@ inline std::string Hex(RgbColor c) {
     return buf;
 }
 
-// Text that reads well on @p c: dark on light colors, white on dark ones.
+// WCAG 2 relative luminance of @p c as it is written out (rounded to 8 bits a channel, see Hex).
+inline double RelativeLuminance(RgbColor c) {
+    auto linear = [](float v) {
+        const double s = static_cast<double>(std::lround(std::clamp(v, 0.0f, 1.0f) * 255.0f)) / 255.0;
+        return s <= 0.03928 ? s / 12.92 : std::pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * linear(c.r) + 0.7152 * linear(c.g) + 0.0722 * linear(c.b);
+}
+
+// Text that reads well on @p c: the body color or white, whichever contrasts more. On the
+// mid-tones where neither reaches WCAG AA's 4.5:1, black, which always does (at least 4.58:1
+// wherever white falls short).
 inline const char* TextOn(RgbColor c) {
-    double luminance = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
-    return luminance > 0.5 ? kTextColor : "#ffffff";
+    const double l = RelativeLuminance(c);
+    const double dark = (l + 0.05) / (RelativeLuminance({34 / 255.0f, 34 / 255.0f, 34 / 255.0f}) + 0.05);  // kTextColor
+    const double white = 1.05 / (l + 0.05);
+    if (std::max(dark, white) >= 4.5) return dark >= white ? kTextColor : "#ffffff";
+    return "#000000";
 }
 
 // Tick values at 1, 2 or 5 times a power of ten covering [lo, hi], about @p target of them.
@@ -351,8 +365,10 @@ inline Attribution ToHostAttribution(const AttributionDocument& doc) {
 }
 
 // A vertical color bar for [lo, hi] at (x, y), @p h tall, sampled from @p color_at(t in [0,1]).
+// @p label_scale: the tick labels' font size as a multiple of the figure's.
 template <typename ColorAt>
-inline void ColorBar(Figure& f, double x, double y, double h, double lo, double hi, ColorAt color_at, const std::string& id) {
+inline void ColorBar(Figure& f, double x, double y, double h, double lo, double hi, ColorAt color_at, const std::string& id,
+                     double label_scale = 0.85) {
     const double w = f.fs();
     std::string& b = f.body();
     b += "<g class=\"colorbar\">\n<defs><linearGradient id=\"" + id + "\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\">\n";
@@ -368,7 +384,7 @@ inline void ColorBar(Figure& f, double x, double y, double h, double lo, double 
         double ty = y + h - (t - lo) / (hi - lo) * h;
         f.line("tick", x + w, ty, x + w + f.fs() * 0.3, ty, kAxisColor);
         f.text("tick-label", x + w + f.fs() * 0.5, ty + f.fs() * 0.35, ValueText(t), "start", kMutedColor,
-               " font-size=\"" + Num(f.fs() * 0.85) + "\"");
+               " font-size=\"" + Num(f.fs() * label_scale) + "\"");
     }
     b += "</g>\n";
 }
