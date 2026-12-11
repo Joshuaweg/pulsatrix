@@ -37,6 +37,32 @@ JsonValue EmbeddedSpec(const std::string& html) {
     return ParseJson(html.substr(start, html.find("</script>", start) - start));
 }
 
+// WCAG 2 contrast ratio of two "#rrggbb" colors, and the color @p t of the way from @p a to @p b
+// in RGB (Vega's "rgb" interpolation, rounded the way d3 rounds it).
+double Luminance(const std::string& hex) {
+    double channel[3];
+    for (int i = 0; i < 3; ++i) {
+        const double v = std::stoi(hex.substr(1 + 2 * static_cast<size_t>(i), 2), nullptr, 16) / 255.0;
+        channel[i] = v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4);
+    }
+    return 0.2126 * channel[0] + 0.7152 * channel[1] + 0.0722 * channel[2];
+}
+double ContrastRatio(const std::string& a, const std::string& b) {
+    const double la = Luminance(a), lb = Luminance(b);
+    return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);
+}
+std::string MixRgb(const std::string& a, const std::string& b, double t) {
+    char buf[8];
+    int c[3];
+    for (int i = 0; i < 3; ++i) {
+        const int x = std::stoi(a.substr(1 + 2 * static_cast<size_t>(i), 2), nullptr, 16);
+        const int y = std::stoi(b.substr(1 + 2 * static_cast<size_t>(i), 2), nullptr, 16);
+        c[i] = static_cast<int>(std::lround(x + (y - x) * t));
+    }
+    std::snprintf(buf, sizeof buf, "#%02x%02x%02x", c[0], c[1], c[2]);
+    return buf;
+}
+
 size_t Count(const std::string& haystack, const std::string& needle) {
     size_t n = 0;
     for (size_t at = haystack.find(needle); at != std::string::npos; at = haystack.find(needle, at + 1)) ++n;
@@ -193,6 +219,88 @@ TEST(HtmlRender, FeatureDashboardHasStatsChartAndExamples) {
     EXPECT_NE(html.find("Top examples"), std::string::npos);
     EXPECT_NE(html.find(">Paris</span>"), std::string::npos);
     EXPECT_LT(html.find("active on"), html.find("<div id=\"vis\">"));
+}
+
+TEST(HtmlRender, FeatureDashboardTokenTextMeetsWcagAA) {
+    // Activations across the whole range, so every token color appears with its text.
+    FeatureDashboardDocument doc = ParseFeatureDashboardDocument(ReadFixture("feature_dashboard.v1.json"));
+    doc.top_examples[0].tokens.clear();
+    doc.top_examples[0].activations.clear();
+    for (int i = 0; i <= 100; ++i) {
+        doc.top_examples[0].tokens.push_back("t" + std::to_string(i));
+        doc.top_examples[0].activations.push_back(doc.max_activation * static_cast<float>(i) / 100.0f);
+    }
+    const std::string html = RenderFeatureDashboardHtml(doc);
+    size_t spans = 0;
+    const std::string open = "<span class=\"s\" style=\"background:";
+    for (size_t at = html.find(open); at != std::string::npos; at = html.find(open, at + 1)) {
+        const std::string background = html.substr(at + open.size(), 7);
+        const size_t color = html.find(";color:", at);
+        ASSERT_NE(color, std::string::npos);
+        const std::string ink = html.substr(color + 7, 7);
+        EXPECT_GE(ContrastRatio(background, ink), 4.5) << ink << " on " << background;
+        ++spans;
+    }
+    EXPECT_EQ(spans, 101u);
+}
+
+TEST(HtmlRender, FeatureDashboardHistogramTicksCantCollide) {
+    FeatureDashboardDocument doc = ParseFeatureDashboardDocument(ReadFixture("feature_dashboard.v1.json"));
+    doc.max_activation = 11.0f;
+    doc.histogram_edges.clear();
+    doc.histogram_counts.clear();
+    for (int i = 0; i <= 22; ++i) doc.histogram_edges.push_back(0.5f * static_cast<float>(i));
+    for (int i = 0; i < 22; ++i) doc.histogram_counts.push_back(22 - i);
+    for (int width : {300, 640, 1000}) {
+        HtmlOptions options;
+        options.width = width;
+        const JsonValue spec = ToVegaLiteFeatureHistogram(doc, options);
+        const JsonValue& axis = At(At(At(spec, "encoding"), "x"), "axis");
+        EXPECT_EQ(At(axis, "labelOverlap").as_string(), "greedy");  // drop a label rather than overlap it
+        EXPECT_GE(At(axis, "labelSeparation").as_double(), 4.0);
+        // Room for a label like "10.5" and a gap between ticks.
+        EXPECT_LE(At(axis, "tickCount").as_double(), width / 50.0);
+        EXPECT_GE(At(axis, "tickCount").as_double(), 2.0);
+    }
+}
+
+TEST(HtmlRender, CounterfactualSetTextMeetsWcagAAAndTheChartFitsItsWidth) {
+    // 40 counterfactuals, each moving one feature by a different amount: every cell color.
+    std::vector<CounterfactualDocument> docs;
+    for (int k = -20; k <= 20; ++k) {
+        if (k == 0) continue;
+        docs.push_back(CounterfactualDocument{"y", true, 0.0f, 1.0f, {{"a", 0.0f, static_cast<float>(k) / 20.0f, 1.0f}, {"b", 1.0f, 1.0f, 1.0f}}});
+    }
+    const JsonValue spec = ToVegaLiteCounterfactualSet(docs);
+    const auto& layers = At(spec, "layer").as_array();
+    ASSERT_EQ(layers.size(), 2u);
+    const JsonValue& scale = At(At(At(layers[0], "encoding"), "color"), "scale");
+    EXPECT_EQ(At(scale, "interpolate").as_string(), "rgb");
+    const auto& domain = At(scale, "domain").as_array();
+    const auto& range = At(scale, "range").as_array();
+    ASSERT_EQ(domain.size(), 3u);
+    ASSERT_EQ(range.size(), 3u);
+    // The text's color comes from the data, unscaled.
+    const JsonValue& ink = At(At(layers[1], "encoding"), "color");
+    EXPECT_EQ(At(ink, "field").as_string(), "ink");
+    EXPECT_TRUE(At(ink, "scale").is_null());
+    size_t checked = 0;
+    for (const JsonValue& v : At(At(spec, "data"), "values").as_array()) {
+        const double change = At(v, "change").as_double();
+        const double lo = domain[0].as_double(), mid = domain[1].as_double(), hi = domain[2].as_double();
+        const std::string fill = change < mid ? MixRgb(range[0].as_string(), range[1].as_string(), (change - lo) / (mid - lo))
+                                              : MixRgb(range[1].as_string(), range[2].as_string(), (change - mid) / (hi - mid));
+        EXPECT_GE(ContrastRatio(fill, At(v, "ink").as_string()), 4.5) << At(v, "ink").as_string() << " on " << fill;
+        ++checked;
+    }
+    EXPECT_EQ(checked, docs.size() + 1);  // only "a" changes: the input and one cell per counterfactual
+    // The whole chart, legend and labels included, is the requested width.
+    const JsonValue& autosize = At(spec, "autosize");
+    EXPECT_EQ(At(autosize, "type").as_string(), "fit-x");
+    EXPECT_EQ(At(autosize, "contains").as_string(), "padding");
+    // And the page scrolls it rather than cutting it off when the window is narrower.
+    const std::string html = RenderCounterfactualSetHtml(docs);
+    EXPECT_NE(html.find("#vis{overflow-x:auto}"), std::string::npos);
 }
 
 TEST(HtmlRender, TokenRelevanceIsPlainHtmlTheBrowserShapes) {
