@@ -131,7 +131,8 @@ Each `ENABLE` option either adds a backend to the core library or builds a separ
 | `PULSATRIX_ORCHESTRATOR_CURL` | `OFF` | With the orchestrator, also builds the libcurl HTTP backend, which uses Schannel for HTTPS on Windows. |
 | `PULSATRIX_ENABLE_QUAL` | `OFF` | Builds `pulsatrix_qual`, qualification testing of AI systems. Hosted models and agents also need the orchestrator. See [Qualification Testing](qualification.md). |
 | `PULSATRIX_INSTALL` | `ON` at the top level, `OFF` as a subproject | Generates the `cmake --install` rules. See [Using pulsatrix in your own project](#using-pulsatrix-in-your-own-project). |
-| `PULSATRIX_BUILD_FUZZERS` | `OFF` | Builds the fuzz targets in `tools/fuzz/` (safetensors and JSON documents). |
+| `PULSATRIX_BUILD_FUZZERS` | `OFF` | Builds the fuzz targets in `tools/fuzz/` (safetensors, `.npy` and JSON documents). |
+| `PULSATRIX_FUZZ_STANDALONE` | `OFF` | With `PULSATRIX_BUILD_FUZZERS`, gives each fuzz target its own `main()` instead of linking libFuzzer (`-fsanitize=fuzzer`), so it builds with compilers that lack it. That `main()` mutates a few valid inputs with a seeded generator: `./npy_fuzz [iterations] [seed]`. |
 
 ## GPU backends
 

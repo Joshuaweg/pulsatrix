@@ -44,6 +44,8 @@ private:
 `compute_device()` is optional, but without it `Module::forward()` can't check that the input
 lives on the same device as the layer, and a CPU tensor reaching a GPU layer fails much later
 and less clearly. A layer with parameters usually returns its weight's device instead.
+`Module::forward()` also throws `std::invalid_argument` on an empty input (no elements), whether
+or not `compute_device()` is overridden, so `forward_impl()` never sees one.
 
 Who calls each method you override:
 

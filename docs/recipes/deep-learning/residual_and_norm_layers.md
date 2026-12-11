@@ -25,7 +25,7 @@ BatchNormModule bn(/*num_channels=*/2, &backend);
 bn.set_gamma({1.0f, 1.0f});
 bn.set_beta({0.0f, 0.0f});
 
-// 4 batch rows, 2 channels, 1x1 spatial -- channel 0 centered at 10, channel 1 at -5.
+// 4 batch rows, 2 channels, 1x1 spatial -- channel 0 centered at 11, channel 1 at -4.
 Tensor batch(Shape({4, 2, 1, 1}), &backend, {10.0f, -5.0f, 12.0f, -3.0f, 8.0f, -7.0f, 14.0f, -1.0f});
 Tensor normalized = bn.forward(batch);
 ```
@@ -57,7 +57,7 @@ identity weight plus a bias, so `y = 2x + bias = [2.5, 3.5]`.
 `BatchNormModule` computes a mean and standard deviation per channel, over every batch row and
 spatial position of that channel. That's training mode, the default, which also updates running
 statistics; after `set_training(false)` it normalizes with those running statistics instead. With `gamma=1` and `beta=0`, each channel's output is exactly
-mean-zero, whatever its original scale. Channel 0 is centered near 10 and channel 1 near -5, and
+mean-zero, whatever its original scale. Channel 0 has mean 11 and channel 1 mean -4, and
 both land at 0.
 
 ![Two rows. Top: x = [1, 2] goes into inner, a LinearModule(2, 2) with identity weight and bias [0.5, -0.5], whose output [1.5, 1.5] goes into a plus node. A skip edge labelled "skip: x" carries x over the inner module to the same plus node. The result is y = x + inner(x) = [2.5, 3.5]. Bottom: a batch of shape (4, 2, 1, 1), channel 0 with mean 11 and channel 1 with mean -4, goes into BatchNormModule(2), which takes the mean and standard deviation of each channel over the batch rows and H x W, and in training mode updates its running statistics. The output is normalized: with gamma 1 and beta 0, both channels have mean 0](figures/residual_and_batchnorm.svg)

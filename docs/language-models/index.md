@@ -301,7 +301,7 @@ int main() {
 }
 ```
 
-There are two schedules for choosing which positions to fill:
+There are three schedules (`UnmaskingSchedule`) for choosing which positions to fill:
 
 - **`Confidence`** (LLaDA's) fills a fixed share of the masked positions at every step, taking
   the ones whose predicted token the model is surest of. Greedy, it is fully deterministic, which

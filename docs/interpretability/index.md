@@ -266,7 +266,11 @@ Re-initialization replaces each parameter tensor with Gaussian noise at that ten
 and leaves buffers such as BatchNorm's running statistics alone. `ParameterSnapshot` and
 `ReinitializeParameters` are available separately.
 
-LRP EpsilonPlus on the MNIST CNN and on the same network re-initialized. `rank_similarity` stays near 1 for all three digits even though the null model's maps are noise along the strokes: on a sparse input like MNIST, the zero background agrees under both models, so compare the ink pixels too.
+On sparse inputs such as MNIST, whose background is mostly zero, `rank_similarity` over every
+element stays high whatever the model learned, because an element that is 0 in both maps agrees
+trivially. Compare the two maps on the input's support (its nonzero elements) instead.
+
+LRP EpsilonPlus on the MNIST CNN and on the same network re-initialized: `rank_similarity` stays near 1 for all three digits, while on the ink pixels the two maps barely agree.
 
 ![Three MNIST digits, a 0, a 7 and a 3 the model calls an 8, each with an LRP heatmap from the trained model and one from the re-initialized model. The trained maps follow the strokes with coherent signs; the re-initialized maps are speckled red and blue along the same strokes. NullModelBaseline rank_similarity over all 784 pixels is 0.98, 1.00 and 0.98, while the signed correlation on the ink pixels only is 0.03, -0.44 and -0.14](figures/null_baseline_mnist.png)
 
