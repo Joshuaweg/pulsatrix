@@ -159,6 +159,37 @@ TEST(CircuitTracing, PrunesAndScoresAsCircuitTracerDoes) {
     EXPECT_EQ(back.links.size(), pruned.links.size());
 }
 
+// circuit-tracer's viewer keys a node by layer_feature_ctx. A logit's feature is its token id and
+// an embedding's jsNodeId is "E_<token>-<position>" (circuit_tracer/frontend/graph_models.py).
+TEST(CircuitTracing, ExportsTokenAndLogitNodesAsCircuitTracerDoes) {
+    CPUBackend cpu;
+    const SafetensorsFile g = Golden("llama");
+    std::unique_ptr<CausalLM> model = LoadCausalLM(std::string(PULSATRIX_TEST_FIXTURES_DIR) + "/hf_tiny/llama", &cpu);
+    const CrossLayerTranscoder clt = GoldenTranscoder(g, model->config().hidden_size, &cpu);
+    const std::vector<int64_t> ids = Ints(g, "ids");
+    CircuitTraceOptions o;
+    const CircuitTrace t = TraceCircuit(*model, clt, ids, o);
+    const AttributionGraph back = ParseNeuronpediaGraph(ToNeuronpediaJson(ToAttributionGraph(t, o)));
+    size_t logits = 0, tokens = 0;
+    for (const auto& n : back.nodes) {
+        if (n.feature_type == "logit") {
+            ASSERT_LT(logits, t.logit_tokens.size());
+            const int64_t tok = t.logit_tokens[logits++];
+            ASSERT_TRUE(n.feature.has_value()) << n.node_id;
+            EXPECT_EQ(*n.feature, tok) << n.node_id;
+            EXPECT_EQ(n.js_node_id, "L_" + std::to_string(tok) + "-" + std::to_string(t.num_positions - 1));
+        } else if (n.feature_type == "embedding") {
+            const int64_t p = n.ctx_idx;
+            const std::string tok = std::to_string(ids[static_cast<size_t>(p)]);
+            EXPECT_EQ(n.node_id, "E_" + tok + "_" + std::to_string(p));
+            EXPECT_EQ(n.js_node_id, "E_" + tok + "-" + std::to_string(p));
+            ++tokens;
+        }
+    }
+    EXPECT_EQ(logits, t.logit_tokens.size());
+    EXPECT_EQ(tokens, ids.size());
+}
+
 TEST(CircuitTracing, LoadsCircuitTracersTwoLayouts) {
     CPUBackend cpu;
     const SafetensorsFile g = Golden("llama");

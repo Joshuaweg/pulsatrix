@@ -686,7 +686,7 @@ AttributionGraph ToAttributionGraph(const CircuitTrace& t, const CircuitTraceOpt
             node.layer = "E";
             node.ctx_idx = p;
             node.feature_type = "embedding";
-            node.js_node_id = node.node_id;
+            node.js_node_id = "E_" + std::to_string(tok) + "-" + std::to_string(p);
             node.clerp = "Emb: \"" + g.prompt_tokens[static_cast<size_t>(p)] + "\"";
         } else {
             const auto k = static_cast<size_t>(i - t.logit_node(0));
@@ -694,6 +694,7 @@ AttributionGraph ToAttributionGraph(const CircuitTrace& t, const CircuitTraceOpt
             char prob[32];
             std::snprintf(prob, sizeof prob, "%.4f", t.logit_probabilities[k]);
             node.node_id = std::to_string(t.num_layers + 1) + "_" + std::to_string(tok) + "_" + std::to_string(t.num_positions - 1);
+            node.feature = tok;  // circuit-tracer's viewer keys nodes by layer_feature_ctx
             node.layer = std::to_string(t.num_layers + 1);
             node.ctx_idx = t.num_positions - 1;
             node.feature_type = "logit";
