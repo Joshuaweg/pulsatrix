@@ -22,9 +22,13 @@ namespace {
 // Tableau 10, as the projection view uses; one color per dimension.
 constexpr const char* kDimensionColors[] = {"#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2",
                                             "#edc948", "#b07aa1", "#ff9da7", "#9c755f", "#bab0ac"};
+// The same hues darkened until text in them reads on white at 4.5:1 or more (WCAG AA).
+constexpr const char* kDimensionTextColors[] = {"#4e79a7", "#a9631e", "#488240", "#c44c4d", "#507c79",
+                                                "#877329", "#946687", "#a16369", "#916d58", "#797270"};
 constexpr const char* kBandColor = "#ececec";
 
 const char* ColorOf(int dimension) { return kDimensionColors[static_cast<size_t>(dimension) % 10]; }
+const char* TextColorOf(int dimension) { return kDimensionTextColors[static_cast<size_t>(dimension) % 10]; }
 
 // The entries to draw, in the order the view lists them (or the document's).
 std::vector<const PersistenceDiagramEntry*> Selected(const PersistenceDiagramDocument& doc, const PersistenceViewOptions& view,
@@ -201,7 +205,8 @@ std::string RenderBarcodeSvg(const PersistenceDiagramDocument& doc, const Persis
 
     for (const PersistenceDiagramEntry* e : entries) {
         const char* color = ColorOf(e->dimension);
-        f.text("dimension-label", fs, y + fs * 0.9, "H" + std::to_string(e->dimension), "start", color, " font-weight=\"bold\"");
+        f.text("dimension-label", fs, y + fs * 0.9, "H" + std::to_string(e->dimension), "start", TextColorOf(e->dimension),
+               " font-weight=\"bold\"");
         std::vector<size_t> order(e->size());
         std::iota(order.begin(), order.end(), size_t{0});
         std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) {
@@ -241,7 +246,8 @@ std::string RenderBarcodeSvg(const PersistenceDiagramDocument& doc, const Persis
         y += fs * 0.8;
     }
     if (s.any_essential) {
-        f.line("infinity", X(s.infinity), f.top(), X(s.infinity), y, kAxisColor, 1.0, "5 4");
+        // The line starts under the glyph, so it doesn't run through it.
+        f.line("infinity", X(s.infinity), f.top() + fs * 0.4, X(s.infinity), y, kAxisColor, 1.0, "5 4");
         f.text("infinity-label", X(s.infinity), f.top(), "\xE2\x88\x9E", "middle", kMutedColor);
     }
     f.x_axis(y, x0, X(s.hi_finite), s.lo, s.hi_finite, "scale");
