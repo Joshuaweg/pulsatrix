@@ -150,6 +150,10 @@ improve before it must compete with the whole population. Reproduction adds node
 connections by mutation. XOR cannot be solved without a hidden node, so solving it shows the
 topology grew.
 
+A starting genome next to one that has grown a hidden node:
+
+![Two groups. Starting genome: input 0, the bias and input 1 each connect straight to the output, with no hidden nodes. After mutation: input 0, the bias and input 1 all connect to a hidden node H, made by splitting the bias-to-output connection, whose gene is now disabled; H connects to the output, and input 0 and input 1 still connect straight to the output as well. This is an example structure, without weights, not a genome printed from a run](figures/neat_genome_growth.svg)
+
 NEAT crossover is not implemented yet; reproduction is mutation-only.
 
 ### Evolutionary hyperparameter search: CMA-ES over a search space

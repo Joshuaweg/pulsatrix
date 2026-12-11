@@ -45,6 +45,10 @@ private:
 lives on the same device as the layer, and a CPU tensor reaching a GPU layer fails much later
 and less clearly. A layer with parameters usually returns its weight's device instead.
 
+Who calls each method you override:
+
+![Callers on the left, your layer's methods on the right. Your code or a container calls Module::forward(), which is not virtual and checks the input against compute_device(), then calls forward_impl(), pure virtual, the computation. A training step, where SequentialModule chains layers in reverse, calls backward(), pure virtual, the gradient with respect to the input. LRP::explain() first checks supports_lrp_rule(), virtual, Epsilon by default, then calls propagate_relevance(), pure virtual, the LRP rule, required to compile. An optimizer step, Adam or SGD step(module), reaches named_parameters(), virtual and empty by default, through parameters(), which drops the names. A grey op_type() box, pure virtual, the layer's OpType, has no caller drawn](figures/module_callers.svg)
+
 ### The LRP rule is required
 
 `propagate_relevance()` is pure virtual, so a layer without an LRP rule doesn't compile. This

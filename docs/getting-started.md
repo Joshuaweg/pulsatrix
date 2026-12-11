@@ -90,6 +90,10 @@ Where to go next:
 
 Pass `-D<OPTION>=ON` or `OFF` when you configure (`AUTO` too, where an option's default is `AUTO`).
 
+Each `ENABLE` option either adds a backend to the core library or builds a separate library on top of it:
+
+![In the top row, a CUDA backend box (PULSATRIX_ENABLE_CUDA) and a HIP/ROCm backend box (PULSATRIX_ENABLE_HIP) each have an arrow labelled "built into" pointing at pulsatrix_core, which is always built, as pulsatrix::core. Below, a group labelled "separate libraries; each links pulsatrix_core" holds four boxes: pulsatrix_py, the Python module (PULSATRIX_ENABLE_PYTHON); pulsatrix_viz, the ImGui and ImPlot GUI (PULSATRIX_ENABLE_VIZ); pulsatrix_orchestrator, LLM agents (PULSATRIX_ENABLE_ORCHESTRATOR); and pulsatrix_qual, qualification testing (PULSATRIX_ENABLE_QUAL). A dashed arrow labelled "when both are on" goes from pulsatrix_qual to pulsatrix_orchestrator. A grey box at the side, "executables, no library", lists PULSATRIX_BUILD_TESTS, PULSATRIX_BUILD_EXAMPLES and PULSATRIX_BUILD_FUZZERS](figures/build_components.svg)
+
 | Option | Default | What it does |
 |---|---|---|
 | `PULSATRIX_BUILD_TESTS` | `ON` | Builds the GoogleTest suite. |

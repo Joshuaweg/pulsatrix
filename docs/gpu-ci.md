@@ -31,6 +31,10 @@ the machine it runs on. Three things keep other people's code off it:
    ROCm container. The user is in the `docker` group, which the container needs and which is
    close to root access on the machine. That is why points 1 and 2 matter.
 
+How each kind of change reaches the runner, or doesn't:
+
+![Top row: a push to a branch here, by collaborators only or started by hand, triggers gpu.yml (on: push, workflow_dispatch), then a repository check, since each job runs only in this repository. If it passes, the jobs go to the gfx1151 runner: hip-tests, then hip-bench, in the ROCm container, as a user with no sudo. From the repository check, an arrow labelled "other repository" leads to "fork that copies gpu.yml: jobs are skipped". Middle row: a pull request from a fork leads to "no GPU run", because gpu.yml never runs on pull_request or pull_request_target. Bottom row: when a fork pull request's own workflow asks for the runner, maintainer approval is required for all external contributors, and a dashed arrow labelled "only if approved" goes up to the runner](figures/gpu_ci_gating.svg)
+
 ## Setting up the runner
 
 Once, on the GPU machine, from a checkout of this repository:

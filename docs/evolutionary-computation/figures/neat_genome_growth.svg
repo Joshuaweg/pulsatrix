@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="802" height="278" viewBox="0 0 802 278" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>NEAT: from a minimal genome to one with a hidden node</title><desc>Left: the starting genome. Input 0, the bias node and input 1 are each connected straight to the output, with no hidden nodes. Right: a genome after mutation. An add-node mutation split the bias-to-output connection into bias to H and H to output; the original connection gene is kept but disabled. Add-connection mutations then wired both inputs to H. Both inputs still connect straight to the output too. XOR cannot be solved without a hidden node like H.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="802" height="278" fill="#ffffff"/>
+<rect x="16.0" y="16.0" width="248.0" height="246.0" rx="10" fill="#F1F3F1" stroke="#8a958a" stroke-dasharray="5 4"/>
+<text x="28.0" y="36.0" font-size="12" font-weight="bold" fill="#2b3530">starting genome</text>
+<rect x="324.0" y="16.0" width="461.8" height="246.0" rx="10" fill="#F1F3F1" stroke="#8a958a" stroke-dasharray="5 4"/>
+<text x="336.0" y="36.0" font-size="12" font-weight="bold" fill="#2b3530">after mutation</text>
+<path class="edge" d="M120.0 69.0 L140.0 69.0 L140.0 149.0 L160.0 149.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M120.0 149.0 L160.0 149.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M120.0 229.0 L140.0 229.0 L140.0 149.0 L160.0 149.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M428.0 69.0 L448.0 69.0 L448.0 149.0 L468.0 149.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M428.0 149.0 L468.0 149.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M428.0 229.0 L448.0 229.0 L448.0 149.0 L468.0 149.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M641.8 149.0 L681.8 149.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M428.0 69.0 L726.8 69.0 L726.8 130.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M428.0 229.0 L726.8 229.0 L726.8 168.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="30.0" y="50.0" width="90.0" height="38.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="75.0" y="74.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">input 0</text>
+<rect x="30.0" y="130.0" width="90.0" height="38.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="75.0" y="154.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">bias</text>
+<rect x="30.0" y="210.0" width="90.0" height="38.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="75.0" y="234.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">input 1</text>
+<rect x="338.0" y="50.0" width="90.0" height="38.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="383.0" y="74.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">input 0</text>
+<rect x="338.0" y="130.0" width="90.0" height="38.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="383.0" y="154.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">bias</text>
+<rect x="338.0" y="210.0" width="90.0" height="38.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="383.0" y="234.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">input 1</text>
+<rect x="160.0" y="130.0" width="90.0" height="38.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="205.0" y="154.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">output</text>
+<rect x="468.0" y="112.0" width="173.8" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="554.9" y="136.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">hidden H</text>
+<text x="554.9" y="154.0" font-size="12" text-anchor="middle" fill="#1a1a1a">split from bias → output;</text>
+<text x="554.9" y="172.0" font-size="12" text-anchor="middle" fill="#1a1a1a">that gene is now disabled</text>
+<rect x="681.8" y="130.0" width="90.0" height="38.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="726.8" y="154.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">output</text>
+</svg>

@@ -73,6 +73,10 @@ int main() {
 }
 ```
 
+The pieces of a QUAL test and how they connect:
+
+![Fixtures, from LoadFixtures() as a FixtureSet of JSON or JSONL items, go with one mode to the run box: RunFixtures(), with RunOptions for the number of runs and the requirement. Below the run box, a subject, a Subject such as FunctionSubject, LocalLmSubject or OrchSubject, has an arrow labelled "responds" into the run. The run produces the result, FixtureRun.result, a Result with counts, interval, outcome and caveats. The result goes two ways: to the claim in words, DescribeResult(), and to reports, WriteReports(), which writes JSON, an Inspect log, samples.jsonl and junit.xml](figures/qual_flow.svg)
+
 `DescribeResult()` states the claim in words. The `Result` holds:
 - the counts, the rate and its interval;
 - whether runs were clustered by item;
