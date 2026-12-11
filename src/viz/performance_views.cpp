@@ -26,6 +26,8 @@ constexpr int64_t kMaxCount = int64_t{1} << 50;
 constexpr const char* kSeriesColors[] = {"#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2",
                                          "#edc948", "#b07aa1", "#ff9da7", "#9c755f", "#bab0ac"};
 constexpr const char* kWorseColor = "#e15759";
+// The same red, dark enough for text on white (5.6:1; kWorseColor is 3.7:1).
+constexpr const char* kWorseTextColor = "#c62828";
 constexpr const char* kSliceColor = "#4e79a7";
 
 bool In(double v, double lo, double hi) { return v >= lo && v <= hi; }
@@ -196,12 +198,8 @@ std::string RenderReliabilityDiagramSvg(const std::vector<ReliabilitySeries>& se
     auto X = [&](double v) { return x0 + (v - lo) / (1.0 - lo) * side; };
     auto Y = [&](double v) { return y_bottom - (std::max(v, lo) - lo) / (1.0 - lo) * side; };
 
+    // The diagonal is named in the legend: any label on the plot would sit where curves meet it.
     f.line("diagonal", X(lo), Y(lo), X(1), Y(1), kAxisColor, 1.0, "4 3");
-    // The label sits below the low end of the diagonal: the most confident bins, which hold most
-    // inputs, crowd the top end.
-    const double lx0 = X(lo + 0.04 * (1 - lo)) + fs * 0.9, ly0 = Y(lo + 0.04 * (1 - lo)) + fs * 0.9;
-    f.text("diagonal-label", lx0, ly0, "calibrated", "start", kMutedColor,
-           " font-size=\"" + Num(fs * 0.8) + "\" transform=\"rotate(-45 " + Num(lx0) + " " + Num(ly0) + ")\"");
     const double r_max = fs * 0.55, r_min = fs * 0.18;
     for (size_t k = 0; k < series.size(); ++k) {
         const ReliabilitySeries& s = series[k];
@@ -263,7 +261,10 @@ std::string RenderReliabilityDiagramSvg(const std::vector<ReliabilitySeries>& se
         f.text("legend-label", lx + fs * 1.2, ly + fs * 0.85, legend[k], "start", kTextColor, " font-size=\"" + Num(fs * 0.9) + "\"");
         right = std::max(right, lx + fs * 1.2 + TextWidth(legend[k], fs * 0.9));
     }
-    const double note_y = y_top + fs * 1.5 * static_cast<double>(series.size()) + fs * 0.6;
+    const double dy = y_top + fs * 1.5 * static_cast<double>(series.size());
+    f.line("legend-diagonal", lx, dy + fs * 0.5, lx + fs * 0.9, dy + fs * 0.5, kAxisColor, 1.0, "4 3");
+    f.text("legend-label", lx + fs * 1.2, dy + fs * 0.85, "calibrated", "start", kTextColor, " font-size=\"" + Num(fs * 0.9) + "\"");
+    const double note_y = dy + fs * 1.5 + fs * 0.6;
     f.text("legend-note", lx, note_y, "below the line: overconfident", "start", kMutedColor, " font-size=\"" + Num(fs * 0.8) + "\"");
     f.text("legend-note", lx, note_y + fs * 1.1, "above: underconfident", "start", kMutedColor, " font-size=\"" + Num(fs * 0.8) + "\"");
     right = std::max(right, lx + TextWidth("below the line: overconfident", fs * 0.8));
@@ -332,7 +333,7 @@ std::string RenderSliceErrorSvg(const SliceErrorReport& report, const SliceError
         f.body() += std::string("<circle class=\"slice") + (s.worse ? " worse" : "") + "\" cx=\"" + Num(X(s.error)) + "\" cy=\"" + Num(cy) +
                     "\" r=\"" + Num(fs * 0.38) + "\" fill=\"" + color + "\"><title>" + Escape(tip) + "</title></circle>\n";
         f.text("p-value", x1 + fs * 0.8, cy + fs * 0.3, "p = " + ValueText(s.p_value) + (s.worse ? " *" : ""), "start",
-               s.worse ? kWorseColor : kMutedColor, " font-size=\"" + Num(fs * 0.85) + "\"");
+               s.worse ? kWorseTextColor : kMutedColor, " font-size=\"" + Num(fs * 0.85) + "\"");
     }
     f.x_axis(y_bottom, x0, x1, lo, hi, view.metric);
     double bottom = y_bottom + fs * 4.2;
