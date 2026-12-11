@@ -39,7 +39,7 @@ int main() {
     bn.set_gamma({1.0f, 1.0f});  // identity scale -- constructor zero-initializes gamma/beta
     bn.set_beta({0.0f, 0.0f});
 
-    // 4 batch rows, 2 channels, 1x1 spatial -- channel 0 centered at 10, channel 1 at -5.
+    // 4 batch rows, 2 channels, 1x1 spatial -- channel 0 centered at 11, channel 1 at -4.
     Tensor batch(Shape({4, kChannels, 1, 1}), &backend,
                  {10.0f, -5.0f, 12.0f, -3.0f, 8.0f, -7.0f, 14.0f, -1.0f});
     Tensor normalized = bn.forward(batch);

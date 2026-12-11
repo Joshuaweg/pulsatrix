@@ -54,7 +54,7 @@ struct SeriesDocument {
     AxisScale x_scale = AxisScale::Linear;
     AxisScale y_scale = AxisScale::Linear;
     /** @brief What lo and hi are, for example "95% Wilson interval over 5 seeds". Shown under
-     *         the chart when not empty. */
+     *         the chart when not empty, after "Whiskers: " unless it mentions whiskers itself. */
     std::string interval;
     /** @brief At least one, each with at least one series. */
     std::vector<SeriesPanel> panels;
@@ -79,7 +79,8 @@ struct SeriesViewOptions {
 /**
  * @brief The panels stacked top to bottom, each a line per series with a marker per point and a
  *        whisker per interval; one legend for all panels. Every marker has a tooltip with its
- *        values.
+ *        values. Tick labels are plain numbers ("1000", "0.00004"; thousands grouped on an axis
+ *        that reaches 10,000), and a y label longer than a panel is high wraps onto more lines.
  * @note On a log axis every value must be positive, except that a lower interval bound at or
  *       below zero runs the whisker to the bottom of the axis.
  * @throws std::invalid_argument for an invalid document (see ToJson()), a non-finite value, a

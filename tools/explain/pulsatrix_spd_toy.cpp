@@ -17,8 +17,9 @@
 //     important (above 0.1), whether each feature has its own, and that subcomponent's share of
 //     the feature's weight row in W1 (its norm over the row's);
 //   - alive subcomponents (above 0.1 on some input) and the mean causal importance L0 on data.
-// PULSATRIX_SPD_DUMP=1 also prints every subcomponent's part of each feature's W1 row, with its
-// causal importance on that feature alone.
+// PULSATRIX_SPD_DUMP=1 also prints each subcomponent's part of each feature's W1 row, with its
+// causal importance on that feature alone. Parts with a norm below PULSATRIX_SPD_DUMP_MIN (0.05)
+// are left out; PULSATRIX_SPD_DUMP_MIN=0 prints all C of them for every feature.
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -72,6 +73,14 @@ int main(int argc, char** argv) {
         else Usage("unknown option " + a);
     }
     if (method != "spd" && method != "vpd") Usage("--method must be spd or vpd");
+    double dump_min = 0.05;
+    if (const char* text = std::getenv("PULSATRIX_SPD_DUMP_MIN")) {
+        char* end = nullptr;
+        dump_min = std::strtod(text, &end);
+        if (end == text || *end != '\0' || !std::isfinite(dump_min) || dump_min < 0) {
+            Usage("PULSATRIX_SPD_DUMP_MIN must be a number >= 0");
+        }
+    }
     const bool vpd = method == "vpd";
     CPUBackend cpu;
     uint64_t s = seed * 2654435761ULL + 99;
@@ -222,15 +231,16 @@ int main(int argc, char** argv) {
             for (int64_t k = 0; k < H; ++k) std::printf("%s%.3f", k ? ", " : "", w[static_cast<size_t>(j * H + k)]);
             std::printf(")\n");
             for (int64_t c = 0; c < C; ++c) {
-                double n = 0;
+                double n = 0, u_norm = 0;
                 for (int64_t k = 0; k < H; ++k) {
                     const double cw = static_cast<double>(v[static_cast<size_t>(j * C + c)]) * uw[static_cast<size_t>(c * H + k)];
                     n += cw * cw;
+                    u_norm += static_cast<double>(uw[static_cast<size_t>(c * H + k)]) * uw[static_cast<size_t>(c * H + k)];
                 }
-                if (std::sqrt(n) < 0.05) continue;
+                if (std::sqrt(n) < dump_min) continue;
                 std::printf("   c %2ld: row (", static_cast<long>(c));
                 for (int64_t k = 0; k < H; ++k) std::printf("%s%.3f", k ? ", " : "", v[static_cast<size_t>(j * C + c)] * uw[static_cast<size_t>(c * H + k)]);
-                std::printf("), V %.3f, |U| %.3f, CI on the feature %.3f\n", v[static_cast<size_t>(j * C + c)], std::sqrt(n) / std::abs(v[static_cast<size_t>(j * C + c)]),
+                std::printf("), V %.3f, |U| %.3f, CI on the feature %.3f\n", v[static_cast<size_t>(j * C + c)], std::sqrt(u_norm),
                             ci[0][static_cast<size_t>(j * C + c)]);
             }
         }

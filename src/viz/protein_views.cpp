@@ -7,6 +7,8 @@
 #include <map>
 #include <set>
 #include <stdexcept>
+#include <utility>
+#include <vector>
 
 #include "pulsatrix/protein_contacts.hpp"
 #include "html_detail.hpp"
@@ -459,6 +461,9 @@ const char* CategoryColor(size_t k) {
     return kPalette[k % (sizeof kPalette / sizeof kPalette[0])];
 }
 
+/** @brief Text on CategoryColor(k) at 4.5:1 or more: white on the blue, black on the lighter rest. */
+const char* CategoryTextColor(size_t k) { return k % 10 == 0 ? "#ffffff" : "#000000"; }
+
 /** @brief A track's color scale: diverging around zero when signed, Viridis from its minimum (or
  *         zero, when nothing is negative) otherwise. */
 struct TrackScale {
@@ -536,7 +541,21 @@ std::string RenderResidueTracksSvg(const ResidueTracksDocument& doc, const SvgOp
         for (size_t c = 0; c < categories.size(); ++c) {
             f.text("feature-label", x0 - fs * 0.5, ty + frow * 0.68, Truncate(categories[c].empty() ? "features" : categories[c], kLabelColumns), "end",
                    kTextColor, " font-size=\"" + Num(fs * 0.9) + "\"");
-            f.line("feature-axis", x0, ty + frow * 0.45, x0 + cw * static_cast<double>(n), ty + frow * 0.45, "#e0e0e0");
+            // The axis runs only between this row's features: under one it would cross its name.
+            std::vector<std::pair<double, double>> covered;
+            for (const auto& x : doc.features) {
+                if (x.category != categories[c]) continue;
+                const int64_t s = std::max(x.start - doc.first_position, from), e = std::min(x.end - doc.first_position, from + n - 1);
+                if (s <= e) covered.emplace_back(x0 + cw * static_cast<double>(s - from), x0 + cw * static_cast<double>(e - from + 1));
+            }
+            std::sort(covered.begin(), covered.end());
+            double gap_from = x0;
+            const double row_end = x0 + cw * static_cast<double>(n);
+            for (size_t k = 0; k <= covered.size(); ++k) {
+                const double gap_to = k < covered.size() ? covered[k].first : row_end;
+                if (gap_to - gap_from >= 1.0) f.line("feature-axis", gap_from, ty + frow * 0.45, gap_to, ty + frow * 0.45, "#e0e0e0");
+                if (k < covered.size()) gap_from = std::max(gap_from, covered[k].second);
+            }
             for (const auto& x : doc.features) {
                 if (x.category != categories[c]) continue;
                 const int64_t s = std::max(x.start - doc.first_position, from), e = std::min(x.end - doc.first_position, from + n - 1);
@@ -546,7 +565,7 @@ std::string RenderResidueTracksSvg(const ResidueTracksDocument& doc, const SvgOp
                             "\" height=\"" + Num(frow - 3) + "\" rx=\"3\" fill=\"" + CategoryColor(c) + "\"><title>" +
                             Escape(x.name + " (" + std::to_string(x.start) + "-" + std::to_string(x.end) + ")") + "</title></rect>\n";
                 if (TextWidth(x.name, fs * 0.8) + fs * 0.4 < fw) {
-                    f.text("feature-name", fx + fw / 2, ty + frow * 0.68, x.name, "middle", "#ffffff",
+                    f.text("feature-name", fx + fw / 2, ty + frow * 0.68, x.name, "middle", CategoryTextColor(c),
                            " font-size=\"" + Num(fs * 0.8) + "\" pointer-events=\"none\"");
                 }
             }

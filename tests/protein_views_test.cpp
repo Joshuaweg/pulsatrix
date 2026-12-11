@@ -288,6 +288,82 @@ TEST(ProteinViews, TracksDrawEveryResidueAndClipFeaturesToBlocks) {
     EXPECT_EQ(Count(svg, "class=\"legend\""), 2u);
 }
 
+// The number in attribute @p name of the element that starts at @p at.
+double NumAt(const std::string& svg, size_t at, const std::string& name) {
+    const size_t key = svg.find(" " + name + "=\"", at);
+    return std::stod(svg.substr(key + name.size() + 3));
+}
+
+TEST(ProteinViews, TheFeatureAxisRunsOnlyBetweenFeatures) {
+    // A feature's name sits on its box; an axis line through the box would cross the name.
+    const ResidueTracksDocument t = ParseResidueTracksDocument(Fixture("residue_tracks.v1.json"));
+    const std::string axis_tag = "<line class=\"feature-axis\"";
+    const std::string feature_tag = "<rect class=\"feature\"";
+    for (int width : {300, 900}) {
+        SvgOptions options;
+        options.width = width;
+        const std::string svg = RenderResidueTracksSvg(t, options);
+        size_t axes = 0;
+        for (size_t a = svg.find(axis_tag); a != std::string::npos; a = svg.find(axis_tag, a + 1)) {
+            ++axes;
+            const double x1 = NumAt(svg, a, "x1"), x2 = NumAt(svg, a, "x2"), y = NumAt(svg, a, "y1");
+            EXPECT_LT(x1, x2);
+            for (size_t f = svg.find(feature_tag); f != std::string::npos; f = svg.find(feature_tag, f + 1)) {
+                const double fx = NumAt(svg, f, "x"), fy = NumAt(svg, f, "y");
+                const double fw = NumAt(svg, f, "width"), fh = NumAt(svg, f, "height");
+                if (y < fy || y > fy + fh) continue;  // another row
+                EXPECT_FALSE(x1 < fx + fw && fx < x2) << "axis " << x1 << "-" << x2 << " under the feature at " << fx;
+            }
+        }
+        EXPECT_GT(axes, 0u);
+    }
+}
+
+// WCAG 2 contrast ratio of two "#rrggbb" colors.
+double Contrast(const std::string& a, const std::string& b) {
+    auto luminance = [](const std::string& hex) {
+        double rgb[3];
+        for (int i = 0; i < 3; ++i) {
+            const double c = std::stoi(hex.substr(1 + 2 * i, 2), nullptr, 16) / 255.0;
+            rgb[i] = c <= 0.03928 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);
+        }
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    };
+    const double la = luminance(a), lb = luminance(b);
+    return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);
+}
+
+// The text value of attribute @p name of the element that starts at @p at.
+std::string TextAt(const std::string& svg, size_t at, const std::string& name) {
+    const size_t start = svg.find(" " + name + "=\"", at) + name.size() + 3;
+    return svg.substr(start, svg.find('"', start) - start);
+}
+
+TEST(ProteinViews, FeatureNamesReadOnEveryCategoryColor) {
+    // Ten categories, one feature each, so every color of the palette holds a name.
+    ResidueTracksDocument t = ParseResidueTracksDocument(Fixture("residue_tracks.v1.json"));
+    t.features.clear();
+    for (int k = 0; k < 10; ++k) {
+        ResidueTracksDocument::Feature x;
+        x.name = "f" + std::to_string(k);
+        x.start = t.first_position + 2 * k;
+        x.end = x.start + 1;
+        x.category = "c" + std::to_string(k);
+        t.features.push_back(x);
+    }
+    SvgOptions wide;
+    wide.width = 1200;
+    const std::string svg = RenderResidueTracksSvg(t, wide);
+    size_t names = 0;
+    for (size_t at = svg.find("<text class=\"feature-name\""); at != std::string::npos; at = svg.find("<text class=\"feature-name\"", at + 1)) {
+        const size_t box = svg.rfind("<rect class=\"feature\"", at);
+        ASSERT_NE(box, std::string::npos);
+        EXPECT_GE(Contrast(TextAt(svg, at, "fill"), TextAt(svg, box, "fill")), 4.5) << TextAt(svg, box, "fill");
+        ++names;
+    }
+    EXPECT_EQ(names, 10u);
+}
+
 TEST(ProteinViews, PagesHoldTheFigureWithoutScripts) {
     const MutationMapDocument m = ParseMutationMapDocument(Fixture("mutation_map.v1.json"));
     HtmlOptions o;

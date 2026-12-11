@@ -207,6 +207,20 @@ std::string Hex(RgbColor c) {
     return buf;
 }
 
+// WCAG 2 contrast ratio of two "#rrggbb" colors.
+double ContrastRatio(const std::string& a, const std::string& b) {
+    auto luminance = [](const std::string& hex) {
+        double channel[3];
+        for (int i = 0; i < 3; ++i) {
+            const double v = std::stoi(hex.substr(1 + 2 * static_cast<size_t>(i), 2), nullptr, 16) / 255.0;
+            channel[i] = v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4);
+        }
+        return 0.2126 * channel[0] + 0.7152 * channel[1] + 0.0722 * channel[2];
+    };
+    const double la = luminance(a), lb = luminance(b);
+    return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);
+}
+
 std::unique_ptr<Element> Parsed(const std::string& svg) {
     std::unique_ptr<Element> root;
     EXPECT_NO_THROW(root = ParseXml(svg)) << svg.substr(0, 400);
@@ -432,6 +446,68 @@ TEST(SvgHeatmapTest, LargeGridsAreAnEmbeddedPngWithTheSameColors) {
         EXPECT_NEAR(pixel(7, col, 0), want.r, 0.6 / 255.0 + 1e-6) << col;
         EXPECT_NEAR(pixel(7, col, 1), want.g, 0.6 / 255.0 + 1e-6) << col;
         EXPECT_NEAR(pixel(7, col, 2), want.b, 0.6 / 255.0 + 1e-6) << col;
+    }
+}
+
+TEST(SvgHeatmapTest, AdjacentCellsShareExactEdges) {
+    // Each cell's edges come from shared rounded boundaries, so crispEdges can't open a seam.
+    HeatmapDocument doc{"", 31, 31, std::vector<float>(31 * 31), {}, {}};
+    for (size_t i = 0; i < doc.values.size(); ++i) doc.values[i] = static_cast<float>(i % 7);
+    for (int width : {380, 400, 420, 640, 777}) {
+        SvgOptions opt;
+        opt.width = width;
+        auto root = Parsed(RenderHeatmapSvg(doc, opt));
+        auto cells = ByClass(*root, "cell");
+        ASSERT_EQ(cells.size(), 31u * 31u);
+        for (size_t r = 0; r < 31; ++r) {
+            for (size_t c = 0; c + 1 < 31; ++c) {
+                const Element& a = *cells[r * 31 + c];
+                const Element& b = *cells[r * 31 + c + 1];
+                EXPECT_NEAR(a.num("x") + a.num("width"), b.num("x"), 1e-9) << "width " << width << " row " << r << " col " << c;
+            }
+        }
+        for (size_t r = 0; r + 1 < 31; ++r) {
+            const Element& a = *cells[r * 31];
+            const Element& b = *cells[(r + 1) * 31];
+            EXPECT_NEAR(a.num("y") + a.num("height"), b.num("y"), 1e-9) << "width " << width << " row " << r;
+        }
+    }
+}
+
+TEST(SvgHeatmapTest, AnAllZeroGridSaysSoInsteadOfDrawingAScale) {
+    HeatmapDocument doc{"", 2, 2, {0.0f, 0.0f, 0.0f, kNaN}, {}, {}};
+    auto root = Parsed(RenderHeatmapSvg(doc));
+    auto cells = ByClass(*root, "cell");
+    ASSERT_EQ(cells.size(), 4u);
+    for (size_t i = 0; i < 3; ++i) {
+        EXPECT_NE(cells[i]->get("fill"), Hex(ViridisColormap(0.0f)));  // not the dark end of a 0..1 scale
+        EXPECT_GE(ContrastRatio(cells[i]->get("fill"), "#000000"), 12.0) << "a light, neutral fill";
+    }
+    EXPECT_TRUE(ByClass(*root, "colorbar").empty());
+    auto note = ByClass(*root, "heatmap-note");
+    ASSERT_EQ(note.size(), 1u);
+    EXPECT_NE(AllText(*note[0]).find("0"), std::string::npos);
+    // A grid with a nonzero value keeps its color bar.
+    doc.values[0] = 1.0f;
+    EXPECT_EQ(ByClass(*Parsed(RenderHeatmapSvg(doc)), "colorbar").size(), 1u);
+    EXPECT_TRUE(ByClass(*Parsed(RenderHeatmapSvg(doc)), "heatmap-note").empty());
+}
+
+TEST(SvgHeatmapTest, ColorBarLabelsAreAtLeastTheBaseFontSize) {
+    HeatmapDocument doc{"", 2, 2, {0.0f, 1.0f, 2.0f, 3.0f}, {}, {}};
+    for (int font_size : {12, 16}) {
+        SvgOptions opt;
+        opt.font_size = font_size;
+        auto root = Parsed(RenderHeatmapSvg(doc, opt));
+        auto bars = ByClass(*root, "colorbar");
+        ASSERT_EQ(bars.size(), 1u);
+        auto labels = ByClass(*bars[0], "tick-label");
+        ASSERT_FALSE(labels.empty());
+        for (const Element* l : labels) {
+            const std::string size = l->get("font-size");
+            const double px = size.empty() ? font_size : std::stod(size);
+            EXPECT_GE(px, static_cast<double>(font_size)) << AllText(*l);
+        }
     }
 }
 
@@ -718,6 +794,69 @@ TEST(SvgGlobalSensitivityTest, MorrisPlotsMuStarAgainstSigmaOnOneScale) {
     EXPECT_THROW((void)RenderMorrisSvg(MorrisDocument{}), std::invalid_argument);
 }
 
+// A box around a label, generous enough to hold what a browser draws: the renderer's own estimate
+// of the width (0.6 em a character), from a full em above the baseline to 0.3 em below it.
+struct Box {
+    double left, top, right, bottom;
+};
+
+Box LabelBox(const Element& text, double fs) {
+    const double w = static_cast<double>(text.text.size()) * 0.6 * fs;
+    const double x = text.num("x"), y = text.num("y");
+    const std::string anchor = text.get("text-anchor");
+    const double left = anchor == "end" ? x - w : anchor == "middle" ? x - w / 2 : x;
+    return {left, y - fs, left + w, y + 0.3 * fs};
+}
+
+// Whether the segment (x1, y1)-(x2, y2) passes through the box (Liang-Barsky clipping).
+bool Crosses(const Box& b, double x1, double y1, double x2, double y2) {
+    double t0 = 0, t1 = 1;
+    const double dx = x2 - x1, dy = y2 - y1;
+    for (auto [p, q] : {std::pair{-dx, x1 - b.left}, {dx, b.right - x1}, {-dy, y1 - b.top}, {dy, b.bottom - y1}}) {
+        if (p == 0) {
+            if (q < 0) return false;
+            continue;
+        }
+        const double t = q / p;
+        if (p < 0) t0 = std::max(t0, t);
+        else t1 = std::min(t1, t);
+        if (t0 > t1) return false;
+    }
+    return true;
+}
+
+TEST(SvgGlobalSensitivityTest, MorrisLabelsStayClearOfTheDiagonalAndEveryOtherMark) {
+    // Ishigami's three inputs: x2 sits on the line sigma = mu*, where a label up and to the right of
+    // its point would lie along the line.
+    MorrisDocument doc{"y", 50,
+                       {{"x1", 7.7f, 7.7f, 6.0f, 0.6f}, {"x2", 0.0f, 7.9f, 7.9f, 0.5f}, {"x3", 0.0f, 6.1f, 8.3f, 0.4f},
+                        {"x4", 0.1f, 0.2f, 0.1f, 0.05f}, {"a long feature name", 3.0f, 3.0f, 3.0f, 0.2f}}};
+    const double fs = SvgOptions{}.font_size;
+    auto root = Parsed(RenderMorrisSvg(doc));
+    const Element& diagonal = *ByClass(*root, "diagonal").front();
+    const auto labels = ByClass(*root, "feature-label");
+    const auto points = ByClass(*root, "point");
+    const auto confs = ByClass(*root, "conf");
+    const auto axes = ByClass(*root, "axis");
+    ASSERT_EQ(labels.size(), doc.features.size());
+    std::vector<Box> boxes{LabelBox(*ByClass(*root, "diagonal-label").front(), fs * 0.85)};
+    for (const Element* label : labels) {
+        const Box b = LabelBox(*label, fs);
+        SCOPED_TRACE(label->text);
+        EXPECT_FALSE(Crosses(b, diagonal.num("x1"), diagonal.num("y1"), diagonal.num("x2"), diagonal.num("y2")));
+        for (const Element* c : confs) EXPECT_FALSE(Crosses(b, c->num("x1"), c->num("y1"), c->num("x2"), c->num("y2")));
+        for (const Element* a : axes) EXPECT_FALSE(Crosses(b, a->num("x1"), a->num("y1"), a->num("x2"), a->num("y2")));
+        for (const Element* p : points) {
+            const double cx = p->num("cx"), cy = p->num("cy"), r = p->num("r");
+            EXPECT_FALSE(cx + r > b.left && cx - r < b.right && cy + r > b.top && cy - r < b.bottom);
+        }
+        for (const Box& o : boxes) EXPECT_FALSE(o.left < b.right && b.left < o.right && o.top < b.bottom && b.top < o.bottom);
+        EXPECT_GE(b.left, 0.0);
+        EXPECT_LE(b.right, root->num("width"));
+        boxes.push_back(b);
+    }
+}
+
 TEST(SvgGlobalSensitivityTest, SobolRowsSortByTotalOrderWithBothBars) {
     SobolDocument doc{"y", 64, {{"a", 0.1f, 0.2f, 0.05f, 0.05f}, {"b", 0.6f, 0.7f, 0.0f, 0.1f}, {"c", 0.0f, 0.05f, 0.0f, 0.0f}}};
     auto root = Parsed(RenderSobolSvg(doc));
@@ -760,6 +899,38 @@ TEST(SvgCounterfactualSetTest, OneColumnPerCounterfactualAndOneRowPerChangedFeat
     mismatched[1].features[0].original = 41.0f;
     EXPECT_THROW((void)RenderCounterfactualSetSvg(mismatched), std::invalid_argument);
     EXPECT_THROW((void)RenderCounterfactualSetSvg({}), std::invalid_argument);
+}
+
+TEST(SvgCounterfactualSetTest, HonoursTheRequestedWidth) {
+    for (int width : {360, 640, 900}) {
+        SvgOptions opt;
+        opt.width = width;
+        auto root = Parsed(RenderCounterfactualSetSvg(CounterfactualSet(), opt));
+        EXPECT_EQ(root->num("width"), width);
+        for (const Element* cell : ByClass(*root, "changed")) {
+            EXPECT_LE(cell->num("x") + cell->num("width"), width);
+        }
+    }
+}
+
+TEST(SvgCounterfactualSetTest, EveryCellsTextMeetsWcagAA) {
+    // 41 counterfactuals, each moving one feature by a different amount in [-1, 1] scale units:
+    // every color the cells can take, with the text on it.
+    std::vector<CounterfactualDocument> docs;
+    for (int k = -20; k <= 20; ++k) {
+        if (k == 0) continue;
+        const float delta = static_cast<float>(k) / 20.0f;
+        docs.push_back(CounterfactualDocument{"y", true, 0.0f, 1.0f, {{"a", 0.0f, delta, 1.0f}, {"b", 1.0f, 1.0f, 1.0f}}});
+    }
+    auto root = Parsed(RenderCounterfactualSetSvg(docs));
+    auto cells = ByClass(*root, "changed");
+    auto values = ByClass(*root, "value");
+    ASSERT_EQ(cells.size(), docs.size());
+    ASSERT_EQ(values.size(), docs.size());
+    for (size_t i = 0; i < cells.size(); ++i) {
+        EXPECT_GE(ContrastRatio(cells[i]->get("fill"), values[i]->get("fill")), 4.5)
+            << cells[i]->get("fill") << " under " << values[i]->get("fill");
+    }
 }
 
 // ---- golden files: each chart, from the VIZ-1 document fixtures, must match

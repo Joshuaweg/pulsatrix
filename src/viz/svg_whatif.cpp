@@ -367,6 +367,36 @@ std::string RenderCounterfactualSvg(const CounterfactualDocument& doc, int max_r
 
 // ---- Morris ---------------------------------------------------------------------------------
 
+namespace {
+
+// A label's box: the estimated width, from an em above the baseline to 0.3 em below it, which
+// holds what a browser draws.
+struct LabelBox {
+    double left, top, right, bottom;
+    bool overlaps(const LabelBox& o) const { return left < o.right && o.left < right && top < o.bottom && o.top < bottom; }
+};
+
+// Whether the segment (x1, y1)-(x2, y2) passes through @p b, grown by @p pad (Liang-Barsky).
+bool SegmentCrosses(const LabelBox& b, double pad, double x1, double y1, double x2, double y2) {
+    double t0 = 0, t1 = 1;
+    const double dx = x2 - x1, dy = y2 - y1;
+    const double p[4] = {-dx, dx, -dy, dy};
+    const double q[4] = {x1 - (b.left - pad), (b.right + pad) - x1, y1 - (b.top - pad), (b.bottom + pad) - y1};
+    for (int i = 0; i < 4; ++i) {
+        if (p[i] == 0) {
+            if (q[i] < 0) return false;
+            continue;
+        }
+        const double t = q[i] / p[i];
+        if (p[i] < 0) t0 = std::max(t0, t);
+        else t1 = std::min(t1, t);
+        if (t0 > t1) return false;
+    }
+    return true;
+}
+
+}  // namespace
+
 std::string RenderMorrisSvg(const MorrisDocument& doc, const SvgOptions& options) {
     CheckOptions(options);
     if (doc.features.empty()) {
@@ -399,10 +429,72 @@ std::string RenderMorrisSvg(const MorrisDocument& doc, const SvgOptions& options
 
     f.line("diagonal", X(0), Y(0), X(hi), Y(hi), kMutedColor, 1.0, "4 3");
     // Below the line's upper end, where no point can sit closer to it than the line itself.
-    f.text("diagonal-label", X(hi) - fs * 0.3, Y(hi * 0.88) + fs * 0.9,
-           "\xCF\x83 = \xCE\xBC*", "end", kMutedColor, " font-size=\"" + Num(fs * 0.85) + "\"");
-    const std::string point_color = Hex(DivergingColormap(0.8f));
+    const std::string diagonal_label = "\xCF\x83 = \xCE\xBC*";
+    const double dlx = X(hi) - fs * 0.3, dly = Y(hi * 0.88) + fs * 0.9;
+    f.text("diagonal-label", dlx, dly, diagonal_label, "end", kMutedColor, " font-size=\"" + Num(fs * 0.85) + "\"");
+
+    // Each label goes where it crosses no line and covers no point or other label: first on the
+    // side of its point away from the diagonal (up and left above it, down and right below), then
+    // the other corners, then the same a little further out.
+    const double r = fs * 0.35;
+    struct Segment {
+        double x1, y1, x2, y2;
+    };
+    std::vector<Segment> lines{{X(0), Y(0), X(hi), Y(hi)}, {x0, y_top, x0, y_bottom}, {x0, y_bottom, xr, y_bottom}};
     for (const auto& ft : doc.features) {
+        if (ft.mu_star_conf > 0.0f) {
+            lines.push_back({X(std::max(0.0f, ft.mu_star - ft.mu_star_conf)), Y(ft.sigma), X(ft.mu_star + ft.mu_star_conf), Y(ft.sigma)});
+        }
+    }
+    std::vector<LabelBox> taken{{dlx - TextWidth(diagonal_label, fs * 0.85), dly - fs * 0.85, dlx, dly + fs * 0.3}};
+    for (const auto& ft : doc.features) {
+        const double px = X(ft.mu_star), py = Y(ft.sigma);
+        taken.push_back({px - r, py - r, px + r, py + r});
+    }
+    const double right_edge = f.width() - fs * 0.5;
+    std::vector<LabelBox> placed;
+    for (const auto& ft : doc.features) {
+        const double px = X(ft.mu_star), py = Y(ft.sigma);
+        const std::string name = Truncate(ft.name, 24);
+        const double w = TextWidth(name, fs);
+        const bool above = ft.sigma > ft.mu_star;
+        // (dx, dy) picks a corner: -1 left or up, +1 right or down.
+        const int corners[4][2] = {{above ? -1 : 1, above ? -1 : 1}, {1, -1}, {-1, 1}, {above ? 1 : -1, above ? 1 : -1}};
+        auto box_at = [&](int dx, int dy, double gap) {
+            const double left = dx > 0 ? px + r + gap : px - r - gap - w;
+            const double baseline = dy > 0 ? py + r + gap + fs : py - r - gap - fs * 0.3;
+            return LabelBox{left, baseline - fs, left + w, baseline + fs * 0.3};
+        };
+        auto clear = [&](const LabelBox& b) {
+            if (b.left < fs * 0.25 || b.right > right_edge || b.top < 0 || b.bottom > y_bottom) return false;
+            for (const Segment& s : lines) {
+                if (SegmentCrosses(b, 1.0, s.x1, s.y1, s.x2, s.y2)) return false;
+            }
+            for (const LabelBox& t : taken) {
+                if (b.overlaps(t)) return false;
+            }
+            return true;
+        };
+        LabelBox chosen = box_at(corners[0][0], corners[0][1], fs * 0.15);
+        bool found = false;
+        for (double gap : {fs * 0.15, fs * 0.8, fs * 1.6}) {
+            for (const auto& c : corners) {
+                const LabelBox b = box_at(c[0], c[1], gap);
+                if (clear(b)) {
+                    chosen = b;
+                    found = true;
+                    break;
+                }
+            }
+            if (found) break;
+        }
+        taken.push_back(chosen);
+        placed.push_back(chosen);
+    }
+
+    const std::string point_color = Hex(DivergingColormap(0.8f));
+    for (size_t i = 0; i < doc.features.size(); ++i) {
+        const auto& ft = doc.features[i];
         const double px = X(ft.mu_star), py = Y(ft.sigma);
         f.body() += "<g class=\"feature\">\n";
         if (ft.mu_star_conf > 0.0f) {
@@ -414,7 +506,7 @@ std::string RenderMorrisSvg(const MorrisDocument& doc, const SvgOptions& options
                     Escape(ft.name + ": \xCE\xBC* " + ValueText(ft.mu_star) + ", \xCF\x83 " + ValueText(ft.sigma) +
                            ", \xCE\xBC " + ValueText(ft.mu)) +
                     "</title></circle>\n";
-        f.text("feature-label", px + fs * 0.5, py - fs * 0.4, Truncate(ft.name, 24));
+        f.text("feature-label", placed[i].left, placed[i].bottom - fs * 0.3, Truncate(ft.name, 24));
         f.body() += "</g>\n";
     }
     f.y_axis(x0, y_top, y_bottom, 0.0, hi, "\xCF\x83 (spread of effects)", label_w);
@@ -548,19 +640,32 @@ std::string RenderCounterfactualSetSvg(const std::vector<CounterfactualDocument>
     const std::string target = first.target.empty() ? "the target" : first.target;
     size_t valid = 0;
     for (const auto& d : docs) valid += d.valid ? 1 : 0;
-    Figure f(options, std::to_string(docs.size()) + " counterfactuals for " + target);
-    const double fs = f.fs();
-    double name_w = TextWidth("feature", fs);
-    for (size_t j : rows) name_w = std::max(name_w, TextWidth(Truncate(first.features[j].name, 24), fs));
+    // Lay out first, so the figure is the requested width: the cells share the width the names
+    // leave. Names shorten (to no fewer than 8 characters) before the figure grows past it.
+    const double fs = options.font_size;
+    const double n_cols = static_cast<double>(docs.size() + 1);
     double cell_w = TextWidth("input", fs);
     for (size_t j : rows) {
         cell_w = std::max(cell_w, TextWidth(ValueText(first.features[j].original), fs));
         for (const auto& d : docs) cell_w = std::max(cell_w, TextWidth(ValueText(d.features[j].counterfactual), fs));
     }
     cell_w += fs * 1.2;
+    size_t max_name_chars = 24;
+    double name_w = 0;
+    while (true) {
+        name_w = TextWidth("feature", fs);
+        for (size_t j : rows) name_w = std::max(name_w, TextWidth(Truncate(first.features[j].name, max_name_chars), fs));
+        if (max_name_chars <= 8 || fs * 3 + name_w + cell_w * n_cols <= options.width) break;
+        --max_name_chars;
+    }
     const double x_name = fs;
     const double x_cells = x_name + name_w + fs;
-    const double row_h = fs * 1.8;
+    cell_w = std::max(cell_w, (options.width - x_cells - fs) / n_cols);
+    SvgOptions sized = options;
+    const double needed = x_cells + cell_w * n_cols + fs;
+    if (needed > options.width + 1e-6) sized.width = static_cast<int>(std::ceil(needed));
+    Figure f(sized, std::to_string(docs.size()) + " counterfactuals for " + target);
+    const double row_h = fs * 2.2;
     double y = f.top() + fs * 0.8;
     f.text("summary", fs, y, std::to_string(valid) + " of " + std::to_string(docs.size()) + " reach " + target, "start",
            kMutedColor);
@@ -588,7 +693,7 @@ std::string RenderCounterfactualSetSvg(const std::vector<CounterfactualDocument>
                         Num(x_cells + cell_w * static_cast<double>(docs.size() + 1) - x_name + fs * 0.4) +
                         "\" height=\"" + Num(row_h) + "\" fill=\"#f6f6f6\"/>\n";
         }
-        f.text("feature-label", x_name, ty, Truncate(first.features[j].name, 24));
+        f.text("feature-label", x_name, ty, Truncate(first.features[j].name, max_name_chars));
         f.text("original", x_cells + cell_w / 2, ty, ValueText(first.features[j].original), "middle", kTextColor,
                std::string(" font-family=\"") + kMonoFont + "\"");
         for (size_t c = 0; c < docs.size(); ++c) {
@@ -608,7 +713,7 @@ std::string RenderCounterfactualSetSvg(const std::vector<CounterfactualDocument>
         f.text("summary", fs, bottom + fs, "No counterfactual changes any feature", "start", kMutedColor);
         bottom += fs * 1.5;
     }
-    return f.finish(bottom + fs, x_cells + cell_w * static_cast<double>(docs.size() + 1) + fs);
+    return f.finish(bottom + fs);
 }
 
 }  // namespace pulsatrix

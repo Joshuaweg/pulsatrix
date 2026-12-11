@@ -43,8 +43,9 @@ integrated gradients: IG = [0.4200, -0.1000], sum=0.3200 (F(x)-F(baseline)=0.320
 `ctx.backward_pass()`. The gradient that comes back *is* the saliency map.
 
 `IntegratedGradients` instead averages the gradient along the straight-line path from
-`baseline` to `input`, over 200 steps. On this input the two methods happen to agree, because
-the ReLU doesn't switch on or off along the path.
+`baseline` to `input`, over 200 steps, and multiplies that average by `input - baseline`. On this
+input the two methods happen to agree, because `input - baseline` is 1 in each feature and the
+ReLU doesn't switch on or off along the path.
 
 ![The baseline [0, 0] goes into "200 points on the path", b + (k/200)(x - b) for k = 1 to 200, and the input x = [1, 1], with F(x) = 0.32, is the end of the path. The gradient of output target_index is taken at each point, then the average gradient is multiplied by (x - baseline) for each input feature, giving the green result IG = [0.42, -0.10], whose sum 0.32 equals F(x) - F(baseline): completeness. A second edge labelled "one point" goes from the input x to a grey saliency box: the gradient at x only, [0.42, -0.10], with no sum guarantee](figures/integrated_gradients_path.svg)
 

@@ -8,6 +8,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "pulsatrix/viz/document.hpp"
 #include "pulsatrix/viz/html.hpp"
@@ -181,16 +182,89 @@ TEST(SeriesViewTest, LogAxes) {
     EXPECT_THROW((void)RenderSeriesSvg(LogExample(), {}, narrow), std::invalid_argument);
 }
 
-TEST(SeriesViewTest, LongYLabelsFitTheirPanel) {
+// The value of attribute @p name in the element that starts at @p at, or "".
+std::string AttrAt(const std::string& svg, size_t at, const std::string& name) {
+    const size_t end = svg.find('>', at);
+    const size_t key = svg.find(" " + name + "=\"", at);
+    if (key == std::string::npos || key > end) return "";
+    const size_t start = key + name.size() + 3;
+    return svg.substr(start, svg.find('"', start) - start);
+}
+
+// The rotated y-axis caption lines of the first panel, in order, and the panel's height.
+std::vector<std::string> YLabelLines(const std::string& svg, double* plot_h, double* font_size) {
+    const size_t axis = svg.find("<line class=\"axis\"");
+    *plot_h = std::stod(AttrAt(svg, axis, "y2")) - std::stod(AttrAt(svg, axis, "y1"));
+    std::vector<std::string> lines;
+    const std::string tag = "<text class=\"axis-label\"";
+    for (size_t at = svg.find(tag); at != std::string::npos; at = svg.find(tag, at + 1)) {
+        if (AttrAt(svg, at, "transform").find("rotate(-90") == std::string::npos) continue;
+        const std::string size = AttrAt(svg, at, "font-size");
+        *font_size = size.empty() ? SvgOptions{}.font_size : std::stod(size);
+        const size_t open = svg.find('>', at) + 1;
+        lines.push_back(svg.substr(open, svg.find("</text>", open) - open));
+    }
+    return lines;
+}
+
+TEST(SeriesViewTest, LongYLabelsWrapToTheirPanelAndKeepEveryWord) {
     SeriesDocument doc = Example();
+    doc.y_label = "share of episodes that end in a catastrophe before the final step, averaged over five training seeds";
+    double plot_h = 0, font_size = 0;
+    const std::vector<std::string> lines = YLabelLines(RenderSeriesSvg(doc), &plot_h, &font_size);
+    ASSERT_GE(lines.size(), 2u);  // two panels: the first panel's lines come first
+    std::string joined;
+    for (const std::string& line : lines) {
+        EXPECT_EQ(line.find("\xE2\x80\xA6"), std::string::npos) << line;  // nothing cut
+        EXPECT_LE(static_cast<double>(line.size()) * 0.6 * font_size, plot_h) << line;
+        if (joined.size() < doc.y_label.size()) joined += (joined.empty() ? "" : " ") + line;
+    }
+    EXPECT_EQ(joined, doc.y_label);
+
+    // One word longer than the panel is split, not dropped.
     doc.y_label = std::string(200, 'y');
+    const std::vector<std::string> word = YLabelLines(RenderSeriesSvg(doc), &plot_h, &font_size);
+    std::string all;
+    for (const std::string& line : word) {
+        EXPECT_LE(static_cast<double>(line.size()) * 0.6 * font_size, plot_h);
+        all += line;
+    }
+    EXPECT_EQ(all, std::string(400, 'y'));  // once for each panel
+}
+
+// Every tick label, joined by "|".
+std::string TickLabels(const std::string& svg) {
+    std::string out = "|";
+    const std::string tag = "<text class=\"tick-label\"";
+    for (size_t at = svg.find(tag); at != std::string::npos; at = svg.find(tag, at + 1)) {
+        const size_t open = svg.find('>', at) + 1;
+        out += svg.substr(open, svg.find("</text>", open) - open) + "|";
+    }
+    return out;
+}
+
+TEST(SeriesViewTest, TickLabelsArePlainNumbers) {
+    SeriesDocument doc;
+    SeriesPanel p;
+    p.series.push_back({"loss", {0.00002, 0.00004, 0.00006}, {200, 1200, 600}, {}, {}});
+    doc.panels = {p};
+    std::string ticks = TickLabels(RenderSeriesSvg(doc));
+    EXPECT_NE(ticks.find("|1000|"), std::string::npos) << ticks;
+    EXPECT_NE(ticks.find("|0.00004|"), std::string::npos) << ticks;
+    EXPECT_EQ(ticks.find('e'), std::string::npos) << ticks;
+    doc.panels[0].series[0].y = {2000, 25000, 9000};
+    ticks = TickLabels(RenderSeriesSvg(doc));
+    EXPECT_NE(ticks.find("|20,000|"), std::string::npos) << ticks;  // grouped on an axis that reaches five digits
+    EXPECT_NE(ticks.find("|5,000|"), std::string::npos) << ticks;
+    EXPECT_EQ(ticks.find('e'), std::string::npos) << ticks;
+}
+
+TEST(SeriesViewTest, TheIntervalNoteIsPrefixedOnlyWhenItDoesNotSayWhatItIs) {
+    SeriesDocument doc = Example();
+    doc.interval = "Whiskers show the 95% interval over 5 seeds";
     const std::string svg = RenderSeriesSvg(doc);
-    const size_t label = svg.find("rotate(-90");
-    ASSERT_NE(label, std::string::npos);
-    const std::string text = svg.substr(svg.find('>', label) + 1, svg.find("</text>", label) - svg.find('>', label) - 1);
-    EXPECT_LT(text.size(), 200u);
-    EXPECT_EQ(text.substr(text.size() - 3), "\xE2\x80\xA6");  // cut, with an ellipsis
-    EXPECT_NE(svg.find(std::string(200, 'y')), std::string::npos);  // tooltips keep the full label
+    EXPECT_NE(svg.find(">Whiskers show the 95% interval over 5 seeds<"), std::string::npos);
+    EXPECT_EQ(svg.find("Whiskers: "), std::string::npos);
 }
 
 TEST(SeriesViewTest, SharedYGivesEveryPanelTheSameTicks) {

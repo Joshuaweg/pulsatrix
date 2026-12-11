@@ -26,7 +26,11 @@ if (VizDocumentKind(text.str()) == "attribution") {
 }
 ```
 
-There are twenty kinds. Each has a struct, a writer (`ToJson`) and a reader (`Parse<Kind>Document`):
+There are twenty kinds of visualization document. Each has a struct, a writer (`ToJson`) and a
+reader: `Parse<Kind>Document` for most, `ParseClassificationReport` and `ParseSliceErrorReport` for
+the two performance reports. Other `pulsatrix.*.v1` schemas exist outside this table, such as
+the qualification reports (`pulsatrix.qual_*.v1`), `pulsatrix.explanation.v1` and
+`pulsatrix.uncertainty.v1`; they are not drawn by these views.
 
 | Schema | Struct | Holds | Converts from and to |
 |---|---|---|---|

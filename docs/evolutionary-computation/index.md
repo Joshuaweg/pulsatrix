@@ -143,7 +143,7 @@ NEATEvolutionResult result =
 // result.best_fitness: its fitness (4.0 means XOR is solved exactly)
 ```
 
-**What's happening:** every genome starts minimal: inputs wired straight to the output, with
+**What's happening:** every genome starts minimal: the inputs and the bias node wired straight to the output, with
 no hidden nodes. Each generation, NEAT scores every genome and groups similar genomes into
 species. Genomes then share fitness within their species, so a new structure gets time to
 improve before it must compete with the whole population. Reproduction adds nodes and

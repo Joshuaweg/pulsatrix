@@ -106,8 +106,8 @@ say), pushes a model towards a class. It works in three steps:
 #include "pulsatrix/tcav.hpp"
 
 ExplainerContext ctx({&conv1, &relu1, &conv2, &relu2, &flatten, &fc});
-// Node i + 1 is module i's output: 4 is relu2's.
-const TcavResult r = RunTcav(ctx, /*layer=*/4, /*target=*/zebra, zebra_images, striped_images,
+// Node i + 1 is module i's output: 2 is relu1's.
+const TcavResult r = RunTcav(ctx, /*layer=*/2, /*target=*/zebra, zebra_images, striped_images,
                              random_image_sets, &backend);
 // r.mean_score, r.significant, r.test.p_value, r.cav_accuracies
 ```
@@ -138,6 +138,10 @@ Things to know:
   sampling noise tilts every CAV the same way. In the test, an ignored concept passed the test
   in 8 of 40 trials with 30 concept examples, where about 2 are expected by chance. With 300
   examples it passed in none.
+- **Pick a layer the head doesn't read directly.** At a layer that feeds a linear head (relu2
+  above, through `flatten` into `fc`), the logit's gradient is that head's weight row, the same
+  for every input. Every input then has the same sensitivity sign, so every TCAV score is exactly
+  0 or 1. Use an earlier layer, where the gradient depends on the input.
 - **Check the CAV's accuracy.** `cav_accuracies` are measured on held-out examples. Near 0.5,
   the layer doesn't separate the concept and the CAV means nothing.
 - **Logistic regression or difference of means.** `CavOptions::method` chooses. Logistic

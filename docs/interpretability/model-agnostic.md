@@ -489,6 +489,10 @@ every platform. The analyzers reproduce SALib 1.6 (`morris.analyze`, and `sobol.
 second order) on the same samples; the confidence intervals are bootstraps with a different
 generator, so they agree in size, not digit for digit.
 
+Morris screening of the Ishigami function, 100 trajectories. All three features matter; x3 has the smallest μ* but the largest σ, the mark of an effect that depends on the other features:
+
+![Scatter of sigma, the spread of effects, against mu star, the mean absolute elementary effect, with a dashed sigma = mu star diagonal and a horizontal confidence interval on mu star for each point. x1 sits at mu star 7.7, sigma 6.3, below the diagonal. x2 sits on the diagonal at mu star 7.9, sigma 7.9, with a negligible interval. x3 sits at mu star 5.6, sigma 8.3, above the diagonal](figures/morris_ishigami.svg)
+
 Sobol indices of the Ishigami function, from 4,096 base samples. The analytic values are first
 order 0.31, 0.44 and 0 and total order 0.56, 0.44 and 0.24. x3 does nothing alone but matters
 through its interaction with x1:

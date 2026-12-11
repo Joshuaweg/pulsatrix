@@ -50,6 +50,30 @@ size_t Count(const std::string& haystack, const std::string& needle) {
     return n;
 }
 
+// The value of @p name in the element that starts at or before @p at.
+std::string AttrAt(const std::string& svg, size_t at, const std::string& name) {
+    const size_t open = svg.rfind('<', at);
+    const size_t end = svg.find('>', open);
+    const size_t key = svg.find(" " + name + "=\"", open);
+    if (key == std::string::npos || key > end) return "";
+    const size_t start = key + name.size() + 3;
+    return svg.substr(start, svg.find('"', start) - start);
+}
+
+// WCAG 2 contrast ratio of two "#rrggbb" colors.
+double Contrast(const std::string& a, const std::string& b) {
+    auto luminance = [](const std::string& hex) {
+        double rgb[3];
+        for (int i = 0; i < 3; ++i) {
+            const double c = std::stoi(hex.substr(1 + 2 * i, 2), nullptr, 16) / 255.0;
+            rgb[i] = c <= 0.03928 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);
+        }
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    };
+    const double la = luminance(a), lb = luminance(b);
+    return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);
+}
+
 // Three classes and 60 inputs. Input i's label is i % 3; the model puts p on its guess, which is
 // the label except for every fourth input, and splits the rest evenly. With sharpen, p is pushed
 // toward 1: the same guesses, made more confidently.
@@ -196,6 +220,23 @@ TEST(ReliabilityDiagram, OverlaysSeveralClassifiers) {
     EXPECT_NE(svg.find("sharp: ECE"), std::string::npos);
 }
 
+TEST(ReliabilityDiagram, TheCalibratedLineIsNamedInTheLegendWhereNoLineCrossesIt) {
+    // A label on the diagonal is crossed by the diagonal, and by any curve that meets it there.
+    const std::string svg = RenderReliabilityDiagramSvg({{"soft", Example(false)}, {"sharp", Example(true)}});
+    const size_t label = svg.find(">calibrated<");
+    ASSERT_NE(label, std::string::npos);
+    EXPECT_EQ(AttrAt(svg, label, "class"), "legend-label");
+    EXPECT_EQ(AttrAt(svg, label, "transform"), "");
+    // Right of the plot, which ends where the diagonal does; a dashed swatch stands for the line.
+    const size_t diagonal = svg.find("<line class=\"diagonal\"");
+    ASSERT_NE(diagonal, std::string::npos);
+    EXPECT_GT(std::stod(AttrAt(svg, label, "x")), std::stod(AttrAt(svg, diagonal + 1, "x2")));
+    const size_t swatch = svg.find("<line class=\"legend-diagonal\"");
+    ASSERT_NE(swatch, std::string::npos);
+    EXPECT_EQ(AttrAt(svg, swatch + 1, "stroke-dasharray"), AttrAt(svg, diagonal + 1, "stroke-dasharray"));
+    EXPECT_LT(std::stod(AttrAt(svg, swatch + 1, "x2")), std::stod(AttrAt(svg, label, "x")));
+}
+
 TEST(ReliabilityDiagram, RejectsUnusableInput) {
     EXPECT_THROW((void)RenderReliabilityDiagramSvg(std::vector<ReliabilitySeries>{}), std::invalid_argument);
     std::vector<ReliabilitySeries> eleven(11, ReliabilitySeries{"x", Example(false)});
@@ -217,6 +258,19 @@ TEST(SliceErrorView, DrawsEverySliceWorstFirst) {
     EXPECT_NE(svg.find("all: 0.18"), std::string::npos);
     EXPECT_EQ(svg.find("class=\"reference\""), std::string::npos);
     EXPECT_NE(mime_bundle_repr(r).find("image/svg+xml"), nullptr);
+}
+
+TEST(SliceErrorView, EveryLabelIsReadableOnWhite) {
+    // WCAG AA asks 4.5:1 of normal text; the red of the worse slice's mark is too light for its p-value.
+    const std::string svg = RenderSliceErrorSvg(SliceExample());
+    size_t texts = 0;
+    for (size_t at = svg.find("<text"); at != std::string::npos; at = svg.find("<text", at + 1)) {
+        const std::string fill = AttrAt(svg, at + 1, "fill");
+        ASSERT_EQ(fill.size(), 7u) << fill;
+        EXPECT_GE(Contrast(fill, "#ffffff"), 4.5) << svg.substr(at, svg.find("</text>", at) - at);
+        ++texts;
+    }
+    EXPECT_GT(texts, 10u);
 }
 
 TEST(SliceErrorView, DrawsAReferenceAndCutsLongLists) {

@@ -56,7 +56,9 @@ The `SparseAutoencoder` is `LinearModule(4,12) -> ReLU -> LinearModule(12,4)`. I
 is overcomplete: 3x wider than the input. It is trained with MSE to reconstruct its own input.
 An L1 penalty on the hidden ReLU activations keeps them sparse. Each feature's decoder direction
 is kept at unit length, so the penalty can't be met by shrinking the activations and growing the
-decoder instead. This recipe keeps to the simplest SAE; for real activations, start with a TopK
+decoder instead. Each `train_step` is one full-batch step. The loops run epoch 0 through 300
+inclusive, so the SAE takes 301 steps and the last one is printed; the probe likewise takes 201.
+This recipe keeps to the simplest SAE; for real activations, start with a TopK
 or BatchTopK SAE ([Finding features](../../mechanistic-interpretability/featurizers.md)).
 
 The `LinearProbe` is a separate, simpler model: `LinearModule(4,1)` trained with

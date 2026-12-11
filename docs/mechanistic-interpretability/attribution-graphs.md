@@ -132,6 +132,10 @@ With Gemma Scope 2's 16k per-layer transcoders, on the GPU:
 Each graph takes about 14 s on a Radeon 8060S GPU, or 31 s on a 16-core CPU with a peak of 5.7 GB
 of memory, and the two give the same graph.
 
+The graph in circuit-tracer's viewer, with the " Paris" logit selected (label text darkened for this screenshot):
+
+![circuit-tracer's link graph for "The Eiffel Tower is located in the city of" with Gemma 3 270M: prompt tokens along the x axis, layers from Emb to L17 up the y axis, and the 10 candidate logits at the top right, from France and St to Lyon and Paris. The " Paris" logit, p = 0.861, is selected and its incoming edges are drawn, mostly from late-layer features at the last token. The side panel lists its strongest inputs: L15 feature 546 (+2.949), L11 feature 297 (+2.533), L13 feature 469 (+2.100), Error L3 (+1.566), Error L16 (+1.055) and the " Eiffel" embedding (+1.017)](figures/attribution_graph_gemma_eiffel.png)
+
 - **" Paris" comes from a handful of late features at the last token,** in layers 11 to 17.
   Error nodes and the " Eiffel" token embedding also feed it directly.
 - **The 270M model doesn't know the two-hop fact** in circuit-tracer's demo prompt. It

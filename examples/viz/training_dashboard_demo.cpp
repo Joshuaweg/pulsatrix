@@ -51,8 +51,14 @@ int main() {
             net.train_step(input, target_tensor, optimizer, sink, step);
         }
 
-        ImGui::SetNextWindowSize(ImVec2(980, 680), ImGuiCond_FirstUseEver);
-        ImGui::Begin("Training Dashboard");
+        // Fill the OS window, every frame, so the plots' right edge isn't cut off and the
+        // panel follows the window when it is resized.
+        const ImGuiViewport* vp = ImGui::GetMainViewport();
+        ImGui::SetNextWindowPos(vp->WorkPos);
+        ImGui::SetNextWindowSize(vp->WorkSize);
+        ImGui::Begin("Training Dashboard", nullptr,
+                     ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse |
+                         ImGuiWindowFlags_NoSavedSettings);
         TrainingDashboard::Draw(sink);
         ImGui::End();
     });

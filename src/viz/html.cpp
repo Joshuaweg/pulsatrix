@@ -529,7 +529,7 @@ JsonValue ToVegaLiteCounterfactualSet(const std::vector<CounterfactualDocument>&
             }
         }
     }
-    Arr values;
+    std::vector<Obj> cells;
     double max_abs = 0;
     int64_t row = 0;
     for (size_t i = 0; i < first.size(); ++i) {
@@ -539,14 +539,14 @@ JsonValue ToVegaLiteCounterfactualSet(const std::vector<CounterfactualDocument>&
             changed = changed || std::abs((f.counterfactual - f.original) / (f.scale > 0 ? f.scale : 1.0f)) > 1e-3f;
         }
         if (!changed) continue;
-        values.push_back(Obj{{"feature", first[i].name}, {"row", row}, {"column", "input"}, {"col", static_cast<int64_t>(0)},
+        cells.push_back(Obj{{"feature", first[i].name}, {"row", row}, {"column", "input"}, {"col", static_cast<int64_t>(0)},
                              {"value", NumF(first[i].original)}, {"change", NumF(0.0f)}, {"label", svg_detail::ValueText(first[i].original)}});
         for (size_t k = 0; k < docs.size(); ++k) {
             const auto& f = docs[k].features[i];
             const float units = (f.counterfactual - f.original) / (f.scale > 0 ? f.scale : 1.0f);
             const bool moved = std::abs(units) > 1e-3f;
             max_abs = std::max(max_abs, std::abs(static_cast<double>(units)));
-            values.push_back(Obj{{"feature", first[i].name},
+            cells.push_back(Obj{{"feature", first[i].name},
                                  {"row", row},
                                  {"column", "#" + std::to_string(k + 1) + (docs[k].valid ? " \xE2\x9C\x93" : " \xE2\x9C\x97")},
                                  {"col", static_cast<int64_t>(k + 1)},
@@ -556,17 +556,45 @@ JsonValue ToVegaLiteCounterfactualSet(const std::vector<CounterfactualDocument>&
         }
         ++row;
     }
+    // Each label's color, for the cell color the scale below gives it (straight RGB lines between
+    // the three stops), so every label meets WCAG AA.
+    const double m = max_abs > 0 ? max_abs : 1.0;
+    auto stop = [](float t) {
+        RgbColor c = DivergingColormap(t);
+        auto byte = [](float v) { return std::round(std::clamp(v, 0.0f, 1.0f) * 255.0f) / 255.0f; };
+        return RgbColor{byte(c.r), byte(c.g), byte(c.b)};
+    };
+    const RgbColor low = stop(-1.0f), mid = stop(0.0f), high = stop(1.0f);
+    Arr values;
+    for (Obj& cell : cells) {
+        double change = 0;
+        for (const auto& kv : cell) {
+            if (kv.first == "change") change = kv.second.as_double();
+        }
+        const float t = static_cast<float>(std::clamp(std::abs(change) / m, 0.0, 1.0));
+        const RgbColor& end = change < 0 ? low : high;
+        const RgbColor fill{mid.r + (end.r - mid.r) * t, mid.g + (end.g - mid.g) * t, mid.b + (end.b - mid.b) * t};
+        cell.emplace_back("ink", svg_detail::TextOn(fill));
+        values.push_back(std::move(cell));
+    }
     Obj spec = Base("Counterfactuals", options, std::move(values), std::to_string(docs.size()) + " counterfactuals of one input");
     spec.emplace_back("height", Obj{{"step", 28}});
+    // The whole chart, labels and legend included, is options.width wide.
+    spec.emplace_back("autosize", Obj{{"type", "fit-x"}, {"contains", "padding"}});
+    Obj scale = DivergingScale(max_abs).as_object();
+    scale.emplace_back("interpolate", "rgb");
     const JsonValue x = Field("column", "ordinal", Obj{{"sort", Obj{{"field", "col"}}}, {"title", nullptr}, {"axis", Obj{{"orient", "top"}, {"labelAngle", 0}}}});
     const JsonValue y = Field("feature", "nominal", Obj{{"sort", Obj{{"field", "row"}}}, {"title", nullptr}});
     spec.emplace_back("layer", Arr{Obj{{"mark", Obj{{"type", "rect"}, {"tooltip", true}}},
                                        {"encoding", Obj{{"x", x}, {"y", y},
-                                                        {"color", Field("change", "quantitative", Obj{{"scale", DivergingScale(max_abs)}, {"legend", Obj{{"title", "change (scale units)"}}}})},
+                                                        {"color", Field("change", "quantitative", Obj{{"scale", scale}, {"legend", Obj{{"title", "change (scale units)"}, {"orient", "bottom"}}}})},
                                                         {"tooltip", Tooltip({{"feature", "nominal"}, {"column", "nominal"}, {"value", "quantitative"},
                                                                              {"change", "quantitative"}})}}}},
                                    Obj{{"mark", Obj{{"type", "text"}, {"fontSize", 12}}},
-                                       {"encoding", Obj{{"x", x}, {"y", y}, {"text", Field("label", "nominal")}}}}});
+                                       {"encoding", Obj{{"x", x}, {"y", y}, {"text", Field("label", "nominal")},
+                                                        {"color", Obj{{"field", "ink"}, {"type", "nominal"}, {"scale", nullptr}, {"legend", nullptr}}}}}}});
+    // The labels' colors are data, not a second scale to merge with the cells'.
+    spec.emplace_back("resolve", Obj{{"scale", Obj{{"color", "independent"}}}});
     return spec;
 }
 
@@ -600,7 +628,13 @@ JsonValue ToVegaLiteMorris(const MorrisDocument& doc, const HtmlOptions& options
                                                {"tooltip", Tooltip({{"feature", "nominal"}, {"mu_star", "quantitative"}, {"sigma", "quantitative"},
                                                                     {"mu", "quantitative"}})}}},
                               {"params", ZoomParams()}},
-                          Obj{{"mark", Obj{{"type", "text"}, {"align", "left"}, {"dx", 7}, {"fontSize", 11}}},
+                          // Labels off the confidence rule's row, on the side away from the dashed line:
+                          // up and left above it, down and right on or below it.
+                          Obj{{"transform", Arr{Obj{{"filter", "datum.sigma > datum.mu_star"}}}},
+                              {"mark", Obj{{"type", "text"}, {"align", "right"}, {"baseline", "bottom"}, {"dx", -5}, {"dy", -5}, {"fontSize", 11}}},
+                              {"encoding", Obj{{"x", x}, {"y", y}, {"text", Field("feature", "nominal")}}}},
+                          Obj{{"transform", Arr{Obj{{"filter", "datum.sigma <= datum.mu_star"}}}},
+                              {"mark", Obj{{"type", "text"}, {"align", "left"}, {"baseline", "top"}, {"dx", 5}, {"dy", 5}, {"fontSize", 11}}},
                               {"encoding", Obj{{"x", x}, {"y", y}, {"text", Field("feature", "nominal")}}}}});
     return spec;
 }
@@ -773,7 +807,9 @@ JsonValue ToVegaLiteFeatureHistogram(const FeatureDashboardDocument& doc, const 
     Obj spec = Base("Activations", options, std::move(values));
     spec.emplace_back("height", 160);
     spec.emplace_back("mark", Obj{{"type", "bar"}, {"tooltip", true}, {"color", "#d6604d"}});
-    spec.emplace_back("encoding", Obj{{"x", Field("lo", "quantitative", Obj{{"title", "activation"}})},
+    // About one tick per 70 pixels, and a label dropped rather than drawn over its neighbor.
+    const Obj axis{{"tickCount", std::max(2, options.width / 70)}, {"labelOverlap", "greedy"}, {"labelSeparation", 6}};
+    spec.emplace_back("encoding", Obj{{"x", Field("lo", "quantitative", Obj{{"title", "activation"}, {"axis", axis}})},
                                       {"x2", Obj{{"field", "hi"}}},
                                       {"y", Field("count", "quantitative", Obj{{"title", "count"}})},
                                       {"y2", Obj{{"datum", 0}}},  // fill each bin down to zero
@@ -914,7 +950,9 @@ std::string RenderCounterfactualHtml(const CounterfactualDocument& doc, int max_
     return VegaLitePage(ToVegaLiteCounterfactual(doc, max_rows, options), Heading(options, "Counterfactual"), options);
 }
 std::string RenderCounterfactualSetHtml(const std::vector<CounterfactualDocument>& docs, const HtmlOptions& options) {
-    return VegaLitePage(ToVegaLiteCounterfactualSet(docs, options), Heading(options, "Counterfactuals"), options);
+    // A window narrower than the chart scrolls it rather than cutting it off.
+    return VegaLitePage(ToVegaLiteCounterfactualSet(docs, options), Heading(options, "Counterfactuals"), options,
+                        "<style>#vis{overflow-x:auto}</style>\n");
 }
 std::string RenderMorrisHtml(const MorrisDocument& doc, const HtmlOptions& options) {
     return VegaLitePage(ToVegaLiteMorris(doc, options), Heading(options, "Morris screening"), options);

@@ -110,8 +110,10 @@ pulsatrix_spd_toy --method spd --steps 40000 --batch 4096
 - **Faster settings for experiments.** A learning rate of 1e-2 and an importance coefficient of
   1e-2 reach one subcomponent per feature in 3,000 steps of 1,024.
 
-`PULSATRIX_SPD_DUMP=1` makes the tool print every subcomponent's part of each feature's weight
-row, with its causal importance. That makes problems visible. In development, the first toy
+`PULSATRIX_SPD_DUMP=1` makes the tool print each subcomponent's part of each feature's weight
+row, with its causal importance. Parts with a norm below 0.05 are left out;
+`PULSATRIX_SPD_DUMP_MIN` sets that cutoff, and `PULSATRIX_SPD_DUMP_MIN=0` prints every
+subcomponent for every feature, the full causal-importance map. That makes problems visible. In development, the first toy
 target had dropped one of its five features, so that feature's weight row was almost zero.
 Measures relative to that row were then meaningless.
 

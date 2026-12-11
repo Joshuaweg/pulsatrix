@@ -2,6 +2,7 @@
 // diagram, barcode and Betti curve views.
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
@@ -52,6 +53,30 @@ size_t Count(const std::string& haystack, const std::string& needle) {
     size_t n = 0;
     for (size_t at = haystack.find(needle); at != std::string::npos; at = haystack.find(needle, at + 1)) ++n;
     return n;
+}
+
+// The value of @p name in the element that starts at or before @p at.
+std::string AttrAt(const std::string& svg, size_t at, const std::string& name) {
+    const size_t open = svg.rfind('<', at);
+    const size_t end = svg.find('>', open);
+    const size_t key = svg.find(" " + name + "=\"", open);
+    if (key == std::string::npos || key > end) return "";
+    const size_t start = key + name.size() + 3;
+    return svg.substr(start, svg.find('"', start) - start);
+}
+
+// WCAG 2 contrast ratio of two "#rrggbb" colors.
+double Contrast(const std::string& a, const std::string& b) {
+    auto luminance = [](const std::string& hex) {
+        double rgb[3];
+        for (int i = 0; i < 3; ++i) {
+            const double c = std::stoi(hex.substr(1 + 2 * i, 2), nullptr, 16) / 255.0;
+            rgb[i] = c <= 0.03928 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);
+        }
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    };
+    const double la = luminance(a), lb = luminance(b);
+    return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);
 }
 
 // H0 with one essential component, H1 with a long loop, a short one and a tested pair.
@@ -216,6 +241,35 @@ TEST(PersistenceViews, EachViewDrawsEveryFeature) {
     bad.grid_points = 1;
     EXPECT_THROW((void)RenderBettiCurveSvg(doc, bad), std::invalid_argument);
     EXPECT_NE(mime_bundle_repr(doc).find("image/svg+xml"), nullptr);
+}
+
+TEST(PersistenceViews, EveryLabelIsReadableAndNoLineCrossesOne) {
+    // Ten dimensions, so every color of the palette labels a row of the barcode.
+    PersistenceDiagramDocument doc = Example();
+    for (int d = 2; d < 10; ++d) {
+        PersistenceDiagramEntry e;
+        e.dimension = d;
+        e.births = {0.5};
+        e.deaths = {0.75};
+        doc.diagrams.push_back(e);
+    }
+    for (const std::string& svg : {RenderBarcodeSvg(doc), RenderPersistenceDiagramSvg(doc), RenderBettiCurveSvg(doc)}) {
+        for (size_t at = svg.find("<text"); at != std::string::npos; at = svg.find("<text", at + 1)) {
+            const std::string fill = AttrAt(svg, at + 1, "fill");
+            if (fill == "#ffffff") continue;  // on a filled mark, not on the page
+            ASSERT_EQ(fill.size(), 7u) << fill;
+            EXPECT_GE(Contrast(fill, "#ffffff"), 4.5) << svg.substr(at, svg.find("</text>", at) - at);
+        }
+    }
+    // The barcode's infinity line starts below its glyph, whose box reaches 0.3 em under the baseline.
+    const std::string barcode = RenderBarcodeSvg(doc);
+    const size_t glyph = barcode.find("<text class=\"infinity-label\"");
+    const size_t line = barcode.find("<line class=\"infinity\"");
+    ASSERT_NE(glyph, std::string::npos);
+    ASSERT_NE(line, std::string::npos);
+    const double fs = SvgOptions{}.font_size;
+    EXPECT_GT(std::stod(AttrAt(barcode, line + 1, "y1")), std::stod(AttrAt(barcode, glyph + 1, "y")) + 0.3 * fs);
+    EXPECT_GE(std::stod(AttrAt(barcode, glyph + 1, "y")) - fs, 0.0);  // and the glyph stays on the canvas
 }
 
 TEST(PersistenceViews, AnEmptyDiagramSaysSo) {

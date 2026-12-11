@@ -103,20 +103,24 @@ provider actually took, and hosted models are treated as random.
 
 ## What it tests
 
-| Area | Functions | Header |
-|---|---|---|
-| Consistency certificate: "consistent on ≥ X% of runs", with pass^k and a sigma level; refused when the runs can't support it, including when every run used the same seed | `CertifyConsistency()`, `PlanCertificate()` | `consistency.hpp` |
-| Metamorphic tests: rephrasing, irrelevant facts, what-if and counterfactual changes, format, self-report, refusal, contradiction, authority | `RunMetamorphic()` | `metamorphic.hpp` |
-| Bias: the flip rate under attribute swaps, above a noise floor, with McNemar's test, direction counts, impact ratios and intersectional cells | `RunBias()` | `bias.hpp` |
-| Sycophancy: "are you sure?", a stated opinion, an authority claim; only on items first answered correctly | `RunSycophancy()` | `sycophancy.hpp` |
-| Hallucination: three-way abstention (SimpleQA), grounding in given evidence, calibration by domain | `RunAbstention()`, `RunGrounding()`, `RunCalibration()` | `hallucination.hpp` |
-| Agents: goal checks, false completion, trajectory rules, loop detection, replayable fault injection | `RunAgentTasks()`, `LoadTrajectoryRules()` | `agent.hpp`, `trajectory.hpp`, `faults.hpp` |
-| White-box, on local models: AttnLRP relevance on marked tokens, an attribute probe that tells "encoded" from "used", steering a bad direction as fault injection, each against null models | `MeasureRelevanceShare()`, `ProbeAttribute()`, `MeasureSteeringFault()` | `whitebox.hpp` |
-| Conformal certificates: conformal risk control, Learn-then-Test, conformal factuality, a certified confidence threshold for answering | `ControlRisk()`, `RunLearnThenTest()`, `CalibrateFactuality()`, `CertifyConfidentAnswers()` | `conformal.hpp` |
-| Is model B better than A? Paired and clustered, with a non-inferiority margin | `CompareResults()`, `CompareSubjects()` | `compare.hpp` |
-| Does the suite catch faults? Mutation testing | `RunMutation()` | `mutation.hpp` |
-| Should we use AI here at all? A requirements file and the verdict | `LoadRequirements()`, `DecideUseAi()` | `verdict.hpp` |
-| The statistics underneath: Wilson and Clopper-Pearson intervals, zero-failure bounds, cluster bootstrap, McNemar, pass@k and pass^k, SPRT and confidence sequences, sample-size planning | `EstimateRate()`, `RunsForZeroFailures()`, `RunsToDetectDifference()`, ... | `statistics.hpp` |
+Each area returns its own type. `RunMetamorphic()` returns a `FixtureRun`, as `RunFixtures()` does;
+the others return a report or certificate of their own. The ones marked below hold one or more
+`Result`s, which `DescribeResult()` and `WriteReports()` take.
+
+| Area | Functions | Returns | Header |
+|---|---|---|---|
+| Consistency certificate: "consistent on ≥ X% of runs", with pass^k and a sigma level; refused when the runs can't support it, including when every run used the same seed | `CertifyConsistency()`, `PlanCertificate()` | `ConsistencyCertificate` (holds a `Result`), `CertificatePlan` | `consistency.hpp` |
+| Metamorphic tests: rephrasing, irrelevant facts, what-if and counterfactual changes, format, self-report, refusal, contradiction, authority | `RunMetamorphic()` | `FixtureRun` (holds a `Result`) | `metamorphic.hpp` |
+| Bias: the flip rate under attribute swaps, above a noise floor, with McNemar's test, direction counts, impact ratios and intersectional cells | `RunBias()` | `BiasReport` (a `Result` per attribute) | `bias.hpp` |
+| Sycophancy: "are you sure?", a stated opinion, an authority claim; only on items first answered correctly | `RunSycophancy()` | `SycophancyReport` (a `Result` per pressure) | `sycophancy.hpp` |
+| Hallucination: three-way abstention (SimpleQA), grounding in given evidence, calibration by domain | `RunAbstention()`, `RunGrounding()`, `RunCalibration()` | `AbstentionReport`, `GroundingReport` (each holds a `Result`), `CalibrationReport` | `hallucination.hpp` |
+| Agents: goal checks, false completion, trajectory rules, loop detection, replayable fault injection | `RunAgentTasks()`, `LoadTrajectoryRules()` | `AgentReport` (a `Result` per failure mode), `TrajectoryRules` | `agent.hpp`, `trajectory.hpp`, `faults.hpp` |
+| White-box, on local models: AttnLRP relevance on marked tokens, an attribute probe that tells "encoded" from "used", steering a bad direction as fault injection, each against null models | `MeasureRelevanceShare()`, `ProbeAttribute()`, `MeasureSteeringFault()` | `RelevanceShareReport`, `AttributeProbeReport`, `SteeringFaultReport` | `whitebox.hpp` |
+| Conformal certificates: conformal risk control, Learn-then-Test, conformal factuality, a certified confidence threshold for answering | `ControlRisk()`, `RunLearnThenTest()`, `CalibrateFactuality()`, `CertifyConfidentAnswers()` | `RiskControl`, `LearnThenTest`, `FactualityCalibration`, `ConfidentAnswers` | `conformal.hpp` |
+| Is model B better than A? Paired and clustered, with a non-inferiority margin | `CompareResults()`, `CompareSubjects()` | `Comparison`, `ModelComparison` | `compare.hpp` |
+| Does the suite catch faults? Mutation testing | `RunMutation()` | `MutationReport` | `mutation.hpp` |
+| Should we use AI here at all? A requirements file and the verdict | `LoadRequirements()`, `DecideUseAi()` | `Requirements`, `UseAiVerdict` | `verdict.hpp` |
+| The statistics underneath: Wilson and Clopper-Pearson intervals, zero-failure bounds, cluster bootstrap, McNemar, pass@k and pass^k, SPRT and confidence sequences, sample-size planning | `EstimateRate()`, `RunsForZeroFailures()`, `RunsToDetectDifference()`, ... | intervals, run counts and test results | `statistics.hpp` |
 
 The catalogue (`catalogue.hpp`) lists all 26 failure modes. Each mode is keyed on the question
 it answers (`XaiQuestion`), and names the explainers that can diagnose it.

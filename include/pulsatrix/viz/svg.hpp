@@ -59,7 +59,8 @@ struct SvgOptions {
  * @brief The heatmap's grid with square cells and a color bar. Signed grids use the diverging
  *        map on a range symmetric about zero, unsigned grids Viridis on [0, max]
  *        (ComputeHeatmapColorScale's rule). Non-finite cells are gray and left out of the
- *        scale. Row and column labels are drawn when the document has them.
+ *        scale. Row and column labels are drawn when the document has them. A grid whose finite
+ *        values are all 0 is drawn in one light gray with a note saying so, and no color bar.
  * @note Grids up to 4096 cells are drawn as one rectangle per cell. Larger grids, such as a
  *       224 x 224 saliency map, are embedded as a lossless PNG image drawn with sharp pixel
  *       edges, which keeps the file small.
@@ -182,7 +183,9 @@ struct PartialDependenceSvgOptions {
  * @brief Several counterfactuals of one input side by side (CFS-7): a column for the input and one
  *        per counterfactual (headed by whether it reaches the target), and a row for every feature
  *        that at least one of them changes. Changed values are on a background colored by the
- *        change's direction and size in scale units; unchanged ones are blank.
+ *        change's direction and size in scale units; unchanged ones are blank. The columns share
+ *        the width the feature names leave; when the values don't fit in options.width, names
+ *        shorten to 8 characters, then the figure grows wider.
  * @throws std::invalid_argument if @p docs is empty, the documents describe different inputs
  *         (feature names or original values differ), a value is non-finite, or the options are
  *         unusable.
