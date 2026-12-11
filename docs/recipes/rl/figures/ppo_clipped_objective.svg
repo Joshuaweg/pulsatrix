@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="634" height="552" viewBox="0 0 634 552" role="img" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<title>PPO clipped surrogate per step, clip_epsilon = 0.2</title>
+<rect class="background" width="100%" height="100%" fill="#ffffff"/>
+<text class="chart-title" x="12" y="18" font-size="15" font-weight="bold" fill="#222222">PPO clipped surrogate per step, clip_epsilon = 0.2</text>
+<line class="legend-swatch" x1="58.08" y1="37.2" x2="72.48" y2="37.2" stroke="#4e79a7" stroke-width="2"/>
+<circle class="legend-marker" cx="65.28" cy="37.2" r="3.6" fill="#4e79a7"/>
+<text class="legend-label" x="77.28" y="41.4" text-anchor="start" fill="#222222">unclipped r · A</text>
+<line class="legend-swatch" x1="199.68" y1="37.2" x2="214.08" y2="37.2" stroke="#f28e2b" stroke-width="2"/>
+<circle class="legend-marker" cx="206.88" cy="37.2" r="3.6" fill="#f28e2b"/>
+<text class="legend-label" x="218.88" y="41.4" text-anchor="start" fill="#222222">PPOClippedLoss objective (−loss)</text>
+<text class="panel-title" x="58.08" y="64.8" text-anchor="start" fill="#222222" font-weight="bold">advantage A = +1: flat above r = 1.2, no gain from pushing further</text>
+<line class="grid" x1="58.08" y1="264" x2="622" y2="264" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="239.62" x2="622" y2="239.62" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="215.24" x2="622" y2="215.24" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="190.86" x2="622" y2="190.86" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="166.48" x2="622" y2="166.48" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="142.1" x2="622" y2="142.1" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="117.71" x2="622" y2="117.71" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="93.33" x2="622" y2="93.33" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="58.08" y1="72" x2="58.08" y2="264" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="53.88" y1="264" x2="58.08" y2="264" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="267.6" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="53.88" y1="239.62" x2="58.08" y2="239.62" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="243.22" text-anchor="end" fill="#666666" font-size="10.2">0.2</text>
+<line class="tick" x1="53.88" y1="215.24" x2="58.08" y2="215.24" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="218.84" text-anchor="end" fill="#666666" font-size="10.2">0.4</text>
+<line class="tick" x1="53.88" y1="190.86" x2="58.08" y2="190.86" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="194.46" text-anchor="end" fill="#666666" font-size="10.2">0.6</text>
+<line class="tick" x1="53.88" y1="166.48" x2="58.08" y2="166.48" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="170.08" text-anchor="end" fill="#666666" font-size="10.2">0.8</text>
+<line class="tick" x1="53.88" y1="142.1" x2="58.08" y2="142.1" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="145.7" text-anchor="end" fill="#666666" font-size="10.2">1</text>
+<line class="tick" x1="53.88" y1="117.71" x2="58.08" y2="117.71" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="121.31" text-anchor="end" fill="#666666" font-size="10.2">1.2</text>
+<line class="tick" x1="53.88" y1="93.33" x2="58.08" y2="93.33" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="96.93" text-anchor="end" fill="#666666" font-size="10.2">1.4</text>
+<line class="axis" x1="58.08" y1="264" x2="622" y2="264" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="134.98" y1="264" x2="134.98" y2="268.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="134.98" y="280.2" text-anchor="middle" fill="#666666" font-size="10.2">0.6</text>
+<line class="tick" x1="237.51" y1="264" x2="237.51" y2="268.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="237.51" y="280.2" text-anchor="middle" fill="#666666" font-size="10.2">0.8</text>
+<line class="tick" x1="340.04" y1="264" x2="340.04" y2="268.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="340.04" y="280.2" text-anchor="middle" fill="#666666" font-size="10.2">1</text>
+<line class="tick" x1="442.57" y1="264" x2="442.57" y2="268.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="442.57" y="280.2" text-anchor="middle" fill="#666666" font-size="10.2">1.2</text>
+<line class="tick" x1="545.1" y1="264" x2="545.1" y2="268.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="545.1" y="280.2" text-anchor="middle" fill="#666666" font-size="10.2">1.4</text>
+<polyline class="series" points="83.71,203.05 96.53,200 109.35,196.95 122.16,193.9 134.98,190.86 147.79,187.81 160.61,184.76 173.43,181.71 186.24,178.67 199.06,175.62 211.88,172.57 224.69,169.52 237.51,166.48 250.33,163.43 263.14,160.38 275.96,157.33 288.77,154.29 301.59,151.24 314.41,148.19 327.22,145.14 340.04,142.1 352.86,139.05 365.67,136 378.49,132.95 391.31,129.9 404.12,126.86 416.94,123.81 429.75,120.76 442.57,117.71 455.39,114.67 468.2,111.62 481.02,108.57 493.84,105.52 506.65,102.48 519.47,99.43 532.29,96.38 545.1,93.33 557.92,90.29 570.73,87.24 583.55,84.19 596.37,81.14" fill="none" stroke="#4e79a7" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="83.71" cy="203.05" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.5, y 0.5</title></circle>
+<circle class="point" cx="96.53" cy="200" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.525, y 0.525</title></circle>
+<circle class="point" cx="109.35" cy="196.95" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.55, y 0.55</title></circle>
+<circle class="point" cx="122.16" cy="193.9" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.575, y 0.575</title></circle>
+<circle class="point" cx="134.98" cy="190.86" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.6, y 0.6</title></circle>
+<circle class="point" cx="147.79" cy="187.81" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.625, y 0.625</title></circle>
+<circle class="point" cx="160.61" cy="184.76" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.65, y 0.65</title></circle>
+<circle class="point" cx="173.43" cy="181.71" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.675, y 0.675</title></circle>
+<circle class="point" cx="186.24" cy="178.67" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.7, y 0.7</title></circle>
+<circle class="point" cx="199.06" cy="175.62" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.725, y 0.725</title></circle>
+<circle class="point" cx="211.88" cy="172.57" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.75, y 0.75</title></circle>
+<circle class="point" cx="224.69" cy="169.52" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.775, y 0.775</title></circle>
+<circle class="point" cx="237.51" cy="166.48" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.8, y 0.8</title></circle>
+<circle class="point" cx="250.33" cy="163.43" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.825, y 0.825</title></circle>
+<circle class="point" cx="263.14" cy="160.38" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.85, y 0.85</title></circle>
+<circle class="point" cx="275.96" cy="157.33" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.875, y 0.875</title></circle>
+<circle class="point" cx="288.77" cy="154.29" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.9, y 0.9</title></circle>
+<circle class="point" cx="301.59" cy="151.24" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.925, y 0.925</title></circle>
+<circle class="point" cx="314.41" cy="148.19" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.95, y 0.95</title></circle>
+<circle class="point" cx="327.22" cy="145.14" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.975, y 0.975</title></circle>
+<circle class="point" cx="340.04" cy="142.1" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1, y 1</title></circle>
+<circle class="point" cx="352.86" cy="139.05" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.02, y 1.02</title></circle>
+<circle class="point" cx="365.67" cy="136" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.05, y 1.05</title></circle>
+<circle class="point" cx="378.49" cy="132.95" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.07, y 1.07</title></circle>
+<circle class="point" cx="391.31" cy="129.9" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.1, y 1.1</title></circle>
+<circle class="point" cx="404.12" cy="126.86" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.12, y 1.12</title></circle>
+<circle class="point" cx="416.94" cy="123.81" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.15, y 1.15</title></circle>
+<circle class="point" cx="429.75" cy="120.76" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.18, y 1.18</title></circle>
+<circle class="point" cx="442.57" cy="117.71" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.2, y 1.2</title></circle>
+<circle class="point" cx="455.39" cy="114.67" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.23, y 1.23</title></circle>
+<circle class="point" cx="468.2" cy="111.62" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.25, y 1.25</title></circle>
+<circle class="point" cx="481.02" cy="108.57" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.27, y 1.27</title></circle>
+<circle class="point" cx="493.84" cy="105.52" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.3, y 1.3</title></circle>
+<circle class="point" cx="506.65" cy="102.48" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.32, y 1.32</title></circle>
+<circle class="point" cx="519.47" cy="99.43" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.35, y 1.35</title></circle>
+<circle class="point" cx="532.29" cy="96.38" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.38, y 1.38</title></circle>
+<circle class="point" cx="545.1" cy="93.33" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.4, y 1.4</title></circle>
+<circle class="point" cx="557.92" cy="90.29" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.43, y 1.43</title></circle>
+<circle class="point" cx="570.73" cy="87.24" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.45, y 1.45</title></circle>
+<circle class="point" cx="583.55" cy="84.19" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.48, y 1.48</title></circle>
+<circle class="point" cx="596.37" cy="81.14" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.5, y 1.5</title></circle>
+<polyline class="series" points="83.71,203.05 96.53,200 109.35,196.95 122.16,193.9 134.98,190.86 147.79,187.81 160.61,184.76 173.43,181.71 186.24,178.67 199.06,175.62 211.88,172.57 224.69,169.52 237.51,166.48 250.33,163.43 263.14,160.38 275.96,157.33 288.77,154.29 301.59,151.24 314.41,148.19 327.22,145.14 340.04,142.1 352.86,139.05 365.67,136 378.49,132.95 391.31,129.9 404.12,126.86 416.94,123.81 429.75,120.76 442.57,117.71 455.39,117.71 468.2,117.71 481.02,117.71 493.84,117.71 506.65,117.71 519.47,117.71 532.29,117.71 545.1,117.71 557.92,117.71 570.73,117.71 583.55,117.71 596.37,117.71" fill="none" stroke="#f28e2b" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="83.71" cy="203.05" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.5, y 0.5</title></circle>
+<circle class="point" cx="96.53" cy="200" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.525, y 0.525</title></circle>
+<circle class="point" cx="109.35" cy="196.95" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.55, y 0.55</title></circle>
+<circle class="point" cx="122.16" cy="193.9" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.575, y 0.575</title></circle>
+<circle class="point" cx="134.98" cy="190.86" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.6, y 0.6</title></circle>
+<circle class="point" cx="147.79" cy="187.81" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.625, y 0.625</title></circle>
+<circle class="point" cx="160.61" cy="184.76" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.65, y 0.65</title></circle>
+<circle class="point" cx="173.43" cy="181.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.675, y 0.675</title></circle>
+<circle class="point" cx="186.24" cy="178.67" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.7, y 0.7</title></circle>
+<circle class="point" cx="199.06" cy="175.62" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.725, y 0.725</title></circle>
+<circle class="point" cx="211.88" cy="172.57" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.75, y 0.75</title></circle>
+<circle class="point" cx="224.69" cy="169.52" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.775, y 0.775</title></circle>
+<circle class="point" cx="237.51" cy="166.48" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.8, y 0.8</title></circle>
+<circle class="point" cx="250.33" cy="163.43" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.825, y 0.825</title></circle>
+<circle class="point" cx="263.14" cy="160.38" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.85, y 0.85</title></circle>
+<circle class="point" cx="275.96" cy="157.33" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.875, y 0.875</title></circle>
+<circle class="point" cx="288.77" cy="154.29" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.9, y 0.9</title></circle>
+<circle class="point" cx="301.59" cy="151.24" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.925, y 0.925</title></circle>
+<circle class="point" cx="314.41" cy="148.19" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.95, y 0.95</title></circle>
+<circle class="point" cx="327.22" cy="145.14" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.975, y 0.975</title></circle>
+<circle class="point" cx="340.04" cy="142.1" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1, y 1</title></circle>
+<circle class="point" cx="352.86" cy="139.05" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.02, y 1.02</title></circle>
+<circle class="point" cx="365.67" cy="136" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.05, y 1.05</title></circle>
+<circle class="point" cx="378.49" cy="132.95" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.07, y 1.07</title></circle>
+<circle class="point" cx="391.31" cy="129.9" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.1, y 1.1</title></circle>
+<circle class="point" cx="404.12" cy="126.86" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.12, y 1.12</title></circle>
+<circle class="point" cx="416.94" cy="123.81" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.15, y 1.15</title></circle>
+<circle class="point" cx="429.75" cy="120.76" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.18, y 1.18</title></circle>
+<circle class="point" cx="442.57" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.2, y 1.2</title></circle>
+<circle class="point" cx="455.39" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.23, y 1.2</title></circle>
+<circle class="point" cx="468.2" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.25, y 1.2</title></circle>
+<circle class="point" cx="481.02" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.27, y 1.2</title></circle>
+<circle class="point" cx="493.84" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.3, y 1.2</title></circle>
+<circle class="point" cx="506.65" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.32, y 1.2</title></circle>
+<circle class="point" cx="519.47" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.35, y 1.2</title></circle>
+<circle class="point" cx="532.29" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.38, y 1.2</title></circle>
+<circle class="point" cx="545.1" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.4, y 1.2</title></circle>
+<circle class="point" cx="557.92" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.43, y 1.2</title></circle>
+<circle class="point" cx="570.73" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.45, y 1.2</title></circle>
+<circle class="point" cx="583.55" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.48, y 1.2</title></circle>
+<circle class="point" cx="596.37" cy="117.71" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.5, y 1.2</title></circle>
+<text class="panel-title" x="58.08" y="302.4" text-anchor="start" fill="#222222" font-weight="bold">advantage A = −1: flat below r = 0.8, no gain from pushing further</text>
+<line class="grid" x1="58.08" y1="475.42" x2="622" y2="475.42" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="440.51" x2="622" y2="440.51" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="405.6" x2="622" y2="405.6" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="370.69" x2="622" y2="370.69" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="335.78" x2="622" y2="335.78" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="58.08" y1="309.6" x2="58.08" y2="501.6" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="53.88" y1="475.42" x2="58.08" y2="475.42" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="479.02" text-anchor="end" fill="#666666" font-size="10.2">-1.4</text>
+<line class="tick" x1="53.88" y1="440.51" x2="58.08" y2="440.51" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="444.11" text-anchor="end" fill="#666666" font-size="10.2">-1.2</text>
+<line class="tick" x1="53.88" y1="405.6" x2="58.08" y2="405.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="409.2" text-anchor="end" fill="#666666" font-size="10.2">-1</text>
+<line class="tick" x1="53.88" y1="370.69" x2="58.08" y2="370.69" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="374.29" text-anchor="end" fill="#666666" font-size="10.2">-0.8</text>
+<line class="tick" x1="53.88" y1="335.78" x2="58.08" y2="335.78" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="339.38" text-anchor="end" fill="#666666" font-size="10.2">-0.6</text>
+<line class="axis" x1="58.08" y1="501.6" x2="622" y2="501.6" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="134.98" y1="501.6" x2="134.98" y2="505.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="134.98" y="517.8" text-anchor="middle" fill="#666666" font-size="10.2">0.6</text>
+<line class="tick" x1="237.51" y1="501.6" x2="237.51" y2="505.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="237.51" y="517.8" text-anchor="middle" fill="#666666" font-size="10.2">0.8</text>
+<line class="tick" x1="340.04" y1="501.6" x2="340.04" y2="505.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="340.04" y="517.8" text-anchor="middle" fill="#666666" font-size="10.2">1</text>
+<line class="tick" x1="442.57" y1="501.6" x2="442.57" y2="505.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="442.57" y="517.8" text-anchor="middle" fill="#666666" font-size="10.2">1.2</text>
+<line class="tick" x1="545.1" y1="501.6" x2="545.1" y2="505.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="545.1" y="517.8" text-anchor="middle" fill="#666666" font-size="10.2">1.4</text>
+<polyline class="series" points="83.71,318.33 96.53,322.69 109.35,327.05 122.16,331.42 134.98,335.78 147.79,340.15 160.61,344.51 173.43,348.87 186.24,353.24 199.06,357.6 211.88,361.96 224.69,366.33 237.51,370.69 250.33,375.05 263.14,379.42 275.96,383.78 288.77,388.15 301.59,392.51 314.41,396.87 327.22,401.24 340.04,405.6 352.86,409.96 365.67,414.33 378.49,418.69 391.31,423.05 404.12,427.42 416.94,431.78 429.75,436.15 442.57,440.51 455.39,444.87 468.2,449.24 481.02,453.6 493.84,457.96 506.65,462.33 519.47,466.69 532.29,471.05 545.1,475.42 557.92,479.78 570.73,484.15 583.55,488.51 596.37,492.87" fill="none" stroke="#4e79a7" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="83.71" cy="318.33" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.5, y -0.5</title></circle>
+<circle class="point" cx="96.53" cy="322.69" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.525, y -0.525</title></circle>
+<circle class="point" cx="109.35" cy="327.05" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.55, y -0.55</title></circle>
+<circle class="point" cx="122.16" cy="331.42" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.575, y -0.575</title></circle>
+<circle class="point" cx="134.98" cy="335.78" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.6, y -0.6</title></circle>
+<circle class="point" cx="147.79" cy="340.15" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.625, y -0.625</title></circle>
+<circle class="point" cx="160.61" cy="344.51" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.65, y -0.65</title></circle>
+<circle class="point" cx="173.43" cy="348.87" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.675, y -0.675</title></circle>
+<circle class="point" cx="186.24" cy="353.24" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.7, y -0.7</title></circle>
+<circle class="point" cx="199.06" cy="357.6" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.725, y -0.725</title></circle>
+<circle class="point" cx="211.88" cy="361.96" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.75, y -0.75</title></circle>
+<circle class="point" cx="224.69" cy="366.33" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.775, y -0.775</title></circle>
+<circle class="point" cx="237.51" cy="370.69" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.8, y -0.8</title></circle>
+<circle class="point" cx="250.33" cy="375.05" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.825, y -0.825</title></circle>
+<circle class="point" cx="263.14" cy="379.42" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.85, y -0.85</title></circle>
+<circle class="point" cx="275.96" cy="383.78" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.875, y -0.875</title></circle>
+<circle class="point" cx="288.77" cy="388.15" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.9, y -0.9</title></circle>
+<circle class="point" cx="301.59" cy="392.51" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.925, y -0.925</title></circle>
+<circle class="point" cx="314.41" cy="396.87" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.95, y -0.95</title></circle>
+<circle class="point" cx="327.22" cy="401.24" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 0.975, y -0.975</title></circle>
+<circle class="point" cx="340.04" cy="405.6" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1, y -1</title></circle>
+<circle class="point" cx="352.86" cy="409.96" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.02, y -1.02</title></circle>
+<circle class="point" cx="365.67" cy="414.33" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.05, y -1.05</title></circle>
+<circle class="point" cx="378.49" cy="418.69" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.07, y -1.07</title></circle>
+<circle class="point" cx="391.31" cy="423.05" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.1, y -1.1</title></circle>
+<circle class="point" cx="404.12" cy="427.42" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.12, y -1.12</title></circle>
+<circle class="point" cx="416.94" cy="431.78" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.15, y -1.15</title></circle>
+<circle class="point" cx="429.75" cy="436.15" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.18, y -1.18</title></circle>
+<circle class="point" cx="442.57" cy="440.51" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.2, y -1.2</title></circle>
+<circle class="point" cx="455.39" cy="444.87" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.23, y -1.23</title></circle>
+<circle class="point" cx="468.2" cy="449.24" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.25, y -1.25</title></circle>
+<circle class="point" cx="481.02" cy="453.6" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.27, y -1.27</title></circle>
+<circle class="point" cx="493.84" cy="457.96" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.3, y -1.3</title></circle>
+<circle class="point" cx="506.65" cy="462.33" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.32, y -1.32</title></circle>
+<circle class="point" cx="519.47" cy="466.69" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.35, y -1.35</title></circle>
+<circle class="point" cx="532.29" cy="471.05" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.38, y -1.38</title></circle>
+<circle class="point" cx="545.1" cy="475.42" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.4, y -1.4</title></circle>
+<circle class="point" cx="557.92" cy="479.78" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.43, y -1.43</title></circle>
+<circle class="point" cx="570.73" cy="484.15" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.45, y -1.45</title></circle>
+<circle class="point" cx="583.55" cy="488.51" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.48, y -1.48</title></circle>
+<circle class="point" cx="596.37" cy="492.87" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>unclipped r · A: probability ratio r = π_new(a|s) / π_old(a|s) 1.5, y -1.5</title></circle>
+<polyline class="series" points="83.71,370.69 96.53,370.69 109.35,370.69 122.16,370.69 134.98,370.69 147.79,370.69 160.61,370.69 173.43,370.69 186.24,370.69 199.06,370.69 211.88,370.69 224.69,370.69 237.51,370.69 250.33,375.05 263.14,379.42 275.96,383.78 288.77,388.15 301.59,392.51 314.41,396.87 327.22,401.24 340.04,405.6 352.86,409.96 365.67,414.33 378.49,418.69 391.31,423.05 404.12,427.42 416.94,431.78 429.75,436.15 442.57,440.51 455.39,444.87 468.2,449.24 481.02,453.6 493.84,457.96 506.65,462.33 519.47,466.69 532.29,471.05 545.1,475.42 557.92,479.78 570.73,484.15 583.55,488.51 596.37,492.87" fill="none" stroke="#f28e2b" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="83.71" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.5, y -0.8</title></circle>
+<circle class="point" cx="96.53" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.525, y -0.8</title></circle>
+<circle class="point" cx="109.35" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.55, y -0.8</title></circle>
+<circle class="point" cx="122.16" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.575, y -0.8</title></circle>
+<circle class="point" cx="134.98" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.6, y -0.8</title></circle>
+<circle class="point" cx="147.79" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.625, y -0.8</title></circle>
+<circle class="point" cx="160.61" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.65, y -0.8</title></circle>
+<circle class="point" cx="173.43" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.675, y -0.8</title></circle>
+<circle class="point" cx="186.24" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.7, y -0.8</title></circle>
+<circle class="point" cx="199.06" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.725, y -0.8</title></circle>
+<circle class="point" cx="211.88" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.75, y -0.8</title></circle>
+<circle class="point" cx="224.69" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.775, y -0.8</title></circle>
+<circle class="point" cx="237.51" cy="370.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.8, y -0.8</title></circle>
+<circle class="point" cx="250.33" cy="375.05" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.825, y -0.825</title></circle>
+<circle class="point" cx="263.14" cy="379.42" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.85, y -0.85</title></circle>
+<circle class="point" cx="275.96" cy="383.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.875, y -0.875</title></circle>
+<circle class="point" cx="288.77" cy="388.15" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.9, y -0.9</title></circle>
+<circle class="point" cx="301.59" cy="392.51" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.925, y -0.925</title></circle>
+<circle class="point" cx="314.41" cy="396.87" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.95, y -0.95</title></circle>
+<circle class="point" cx="327.22" cy="401.24" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 0.975, y -0.975</title></circle>
+<circle class="point" cx="340.04" cy="405.6" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1, y -1</title></circle>
+<circle class="point" cx="352.86" cy="409.96" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.02, y -1.02</title></circle>
+<circle class="point" cx="365.67" cy="414.33" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.05, y -1.05</title></circle>
+<circle class="point" cx="378.49" cy="418.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.07, y -1.07</title></circle>
+<circle class="point" cx="391.31" cy="423.05" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.1, y -1.1</title></circle>
+<circle class="point" cx="404.12" cy="427.42" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.12, y -1.12</title></circle>
+<circle class="point" cx="416.94" cy="431.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.15, y -1.15</title></circle>
+<circle class="point" cx="429.75" cy="436.15" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.18, y -1.18</title></circle>
+<circle class="point" cx="442.57" cy="440.51" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.2, y -1.2</title></circle>
+<circle class="point" cx="455.39" cy="444.87" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.23, y -1.23</title></circle>
+<circle class="point" cx="468.2" cy="449.24" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.25, y -1.25</title></circle>
+<circle class="point" cx="481.02" cy="453.6" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.27, y -1.27</title></circle>
+<circle class="point" cx="493.84" cy="457.96" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.3, y -1.3</title></circle>
+<circle class="point" cx="506.65" cy="462.33" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.32, y -1.32</title></circle>
+<circle class="point" cx="519.47" cy="466.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.35, y -1.35</title></circle>
+<circle class="point" cx="532.29" cy="471.05" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.38, y -1.38</title></circle>
+<circle class="point" cx="545.1" cy="475.42" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.4, y -1.4</title></circle>
+<circle class="point" cx="557.92" cy="479.78" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.43, y -1.43</title></circle>
+<circle class="point" cx="570.73" cy="484.15" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.45, y -1.45</title></circle>
+<circle class="point" cx="583.55" cy="488.51" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.48, y -1.48</title></circle>
+<circle class="point" cx="596.37" cy="492.87" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>PPOClippedLoss objective (−loss): probability ratio r = π_new(a|s) / π_old(a|s) 1.5, y -1.5</title></circle>
+<text class="axis-label" x="340.04" y="532.8" text-anchor="middle" fill="#666666">probability ratio r = π_new(a|s) / π_old(a|s)</text>
+</svg>

@@ -94,6 +94,10 @@ and a `DisjunctionModule` (Product t-conorm) compute the rule's truth for each i
 `SatisfactionLoss` then turns those into one loss. Every step has `forward()`/`backward()`, so
 the whole rule trains with ordinary gradient descent and no separate solver.
 
+`ConjunctionModule`'s three t-norms over [0, 1]²:
+
+![Three heatmaps of a AND b, with a across the columns from 0 to 1 and b down the rows with 1 at the top, coloured from 0 to 1. Product, a times b, rises smoothly toward the top-right corner. Lukasiewicz, max(0, a + b - 1), is exactly 0 across the whole lower-left triangle below the diagonal a + b = 1. Goedel, min(a, b), has L-shaped bands of equal value. All three agree on the edges: 0 when either input is 0, and the other input when one of them is 1](figures/fuzzy_and_tnorms.svg)
+
 To run it: `cmake --build build --target neuro_symbolic_toy_kb_demo`. The demo
 (`examples/neuro_symbolic_toy_kb_demo.cpp`) trains for 500 epochs and prints the loss and
 satisfaction as it goes.

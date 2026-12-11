@@ -57,6 +57,10 @@ represent XOR (see `examples/sequence_model_demo.cpp` for the full argument). So
 settles on the best monotone fit: predict the current bit and ignore history. It lands on loss
 0.2416 regardless of learning rate or seed.
 
+The training curves behind those final numbers:
+
+![MSE loss on a log scale against epoch, 0 to 2000, with Adam at learning rate 0.05. RNNModule stays flat at about 0.24 the whole time and gets 53.3% of timesteps right. LSTMModule drops after about 200 epochs and levels off near 0.014. GRUModule falls fastest, to about 2e-5. LSTM and GRU both end with 100% of timesteps right](figures/sequence_models_loss.svg)
+
 `LSTMModule` and `GRUModule` solve the task exactly. Their *multiplicative* gates let the carried
 state flip sign depending on the current input, which a plain tanh unit can't do. The RNN's
 failure is a limit of what it can represent, not an optimization failure.

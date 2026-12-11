@@ -390,6 +390,10 @@ with the same buffer rule as `torch.optim.SGD`.
 and cosine to `min_ratio`. `LRScheduler` applies one to an optimizer: every rate, including each
 parameter group's, becomes its starting rate times the multiplier.
 
+With warmup 100 and total 1000, the four schedules look like this:
+
+![Learning-rate multiplier, 0 to 1, against step in thousands, for Constant(100), Linear(100, 1000), Cosine(100, 1000) and Cosine(100, 1000, 0.1). All four ramp linearly from 0 to 1 over the first 100 steps. Constant then stays at 1, Linear falls in a straight line to 0 at step 1000, and the two cosines curve down to 0 or to 0.1 and stay there after step 1000](figures/lr_schedules.svg)
+
 ```cpp
 #include "pulsatrix/lr_scheduler.hpp"
 

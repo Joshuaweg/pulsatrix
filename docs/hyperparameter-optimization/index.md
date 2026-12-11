@@ -131,6 +131,10 @@ evaluates the most promising one.
 
 Both return every `Trial` in the order it was run.
 
+One GP-BO iteration on a 1-D toy objective: the GP fitted to the five random trials, and the expected improvement that picks the next one.
+
+![Two panels over x in [0, 1]. Top: the true objective and the GP posterior mean with plus or minus 2 standard deviation whiskers. The whiskers shrink to zero at the five random trials, x = 0.18, 0.37, 0.73, 0.80 and 0.95, and are widest near x = 0, far from any trial. Bottom: expected improvement, near zero almost everywhere, with a peak at x of about 0.85. That peak is the next trial, close to the true maximum of the objective](figures/gp_bo_posterior_ei.svg)
+
 ### Early stopping: Successive Halving, Hyperband, ASHA
 
 ```cpp

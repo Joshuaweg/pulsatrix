@@ -87,6 +87,10 @@ rule B accuracy from scratch, same budget: 0.862
 The printed losses can differ slightly with other compilers; the data and initialization use a
 portable generator, so the trends don't.
 
+Every step of the three runs, with the learning rate they share:
+
+![Two panels against optimizer step, 0 to 300. Top: token cross-entropy loss. Pretraining on rule A starts at about 1.4, chance level, and falls to about 0.16. Fine-tuning on rule B from the rule-A model starts at 3.19, above chance, but falls fastest, to about 0.02. Rule B from scratch is the noisiest and ends near 0.32. Bottom: the learning rate ramps linearly to 0.01 over 10 warmup steps, then follows a cosine down to 0 at step 300](figures/tagger_finetune_curves.svg)
+
 ## What's happening
 
 - **The first fine-tuning loss (3.19) is worse than chance (ln 4 ≈ 1.39).** The pretrained model

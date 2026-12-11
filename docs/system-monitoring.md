@@ -54,6 +54,10 @@ JSON Lines, one object per line, with ISO-8601 UTC timestamps to the millisecond
 
 CSV is also available (`pulsatrix::LogFormat::Csv` in C++, `format="csv"` in Python).
 
+Plotted, 30 s of `system_monitor_demo`'s log on a Ryzen AI Max (Strix Halo) machine, idle and then running a CPU gemm from the 10 s mark. System CPU also counts other programs that were running:
+
+![Four stacked panels against elapsed time from 0 to 30 s, with marks idle at 0 s and cpu gemm 256 at 10 s. Utilization: system CPU and this process's share of all cores jump from about 0 to about 11% at 10 s, while GPU stays at 0. Temperature: CPU Tctl climbs from 32 to about 90 degrees C, and GPU edge from 29 to 38. Power for the whole amdgpu APU package rises from about 7 W to 70 to 87 W. Memory: system RAM about 6.3 to 7 GiB, GPU VRAM flat at 0.36 GiB](figures/system_monitor_log.svg)
+
 ## Missing metrics are never reported as zero
 
 If the platform can't read a metric, it's reported as missing: `std::nullopt` in C++, `null` in

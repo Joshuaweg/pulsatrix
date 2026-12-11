@@ -65,4 +65,8 @@ exceeds `1 + clip_epsilon`, so each row is clipped to `1.2 * advantage`. The los
 the unchanged one (−1.216702 × 1.2 = −1.460042). Clipped rows contribute no gradient, which is
 what limits how far one PPO update can move the policy away from the data that collected it.
 
+One step's objective as the ratio moves, for a positive and a negative advantage:
+
+![Two panels against the probability ratio r from 0.5 to 1.5, with clip_epsilon 0.2. Advantage +1: PPOClippedLoss's objective, minus the loss, follows r times A up to r = 1.2 and is flat at 1.2 above it, while the unclipped line keeps rising. Advantage -1: the objective is flat at -0.8 below r = 0.8 and follows r times A above it. Once clipped, pushing r further gains nothing](figures/ppo_clipped_objective.svg)
+
 See also: [Reinforcement Learning](../../reinforcement-learning/index.md#generalized-advantage-estimation).

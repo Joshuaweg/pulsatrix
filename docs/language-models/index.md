@@ -320,6 +320,10 @@ model on it reproduces that step.
 the prompt through every step that led to them; see
 [D2 in pulsatrix](../interpretability/diffusion-lrp.md#d2-in-pulsatrix).
 
+The Confidence schedule filling a 32-token gap in a 1024-token passage, one token per step:
+
+![A grid of the 32 masked positions, as rows in text order labelled with the token filled there, against the 32 steps, as columns. Each row is grey while its position is still masked, then coloured from its commit step on by the model's probability for that token. The two paragraph-break newlines are filled first, in steps 0 to 3. Then the end of the gap is filled, working back toward the start, and the word happy comes last, at step 31](figures/mdlm_commit_grid.svg)
+
 **How MDLM loads.** MDLM's blocks are DiT blocks with adaLN-Zero conditioning on the noise level,
 but MDLM-owt was trained with that conditioning switched off, so every modulation vector is a
 constant. `LoadEncoderLM` computes them once and folds them into the LayerNorms and output
