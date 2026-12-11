@@ -70,6 +70,29 @@ Tensor pred = net.forward(input);
 // net.train_step(input, target, optimizer, sink, step) runs forward, backward and one Adam update
 ```
 
+A run prints:
+
+```text
+XOR training demo -- Linear(2,4)->ReLU->Linear(4,1), Adam(lr=0.01)
+epoch     0 | mean loss 0.370519
+epoch   100 | mean loss 0.015606
+epoch   200 | mean loss 0.000022
+epoch   300 | mean loss 0.000000
+epoch   400 | mean loss 0.000000
+epoch   500 | mean loss 0.000000
+epoch   600 | mean loss 0.000000
+epoch   700 | mean loss 0.000000
+epoch   800 | mean loss 0.000000
+epoch   900 | mean loss 0.000000
+epoch  1000 | mean loss 0.000000
+
+Final predictions:
+  (0, 0) -> raw -0.0000, rounded 0 (target 0)
+  (0, 1) -> raw 1.0000, rounded 1 (target 1)
+  (1, 0) -> raw 1.0000, rounded 1 (target 1)
+  (1, 1) -> raw -0.0000, rounded 0 (target 0)
+```
+
 Every demo is built the same way, and you can build a single one with `--target`:
 
 ```bash

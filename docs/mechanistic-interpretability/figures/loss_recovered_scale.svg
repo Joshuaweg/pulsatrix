@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="252" viewBox="0 0 790 252" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Loss recovered: where the spliced-in featurizer sits between zeroing and the clean model</title><desc>MeasureLossRecovered evaluates the loss three ways. With the position zeroed (AblationHook) the loss is lr.ablated, which scores 0. With the reconstructions spliced in (SpliceHook) it is lr.spliced. With the model unchanged it is lr.clean, which scores 1. lr.recovered = (ablated - spliced) / (ablated - clean) places the spliced loss on that scale. If zeroing does not raise the loss the score is NaN, which happens on random models.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="790" height="252" fill="#ffffff"/>
+<path class="edge" d="M141.4 62.0 L238.7 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M470.3 62.0 L567.7 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="16.0" width="125.4" height="92.0" rx="7" fill="#FFF1D6" stroke="#9a6200" stroke-width="1.3"/>
+<text x="78.7" y="40.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">recovered = 0</text>
+<text x="78.7" y="58.0" font-size="12" text-anchor="middle" fill="#1a1a1a">position zeroed</text>
+<text x="78.7" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">AblationHook</text>
+<text x="78.7" y="94.0" font-size="12" text-anchor="middle" fill="#1a1a1a">loss lr.ablated</text>
+<rect x="238.7" y="16.0" width="231.6" height="92.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="354.5" y="40.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">featurizer spliced in</text>
+<text x="354.5" y="58.0" font-size="12" text-anchor="middle" fill="#1a1a1a">reconstructions replace the position</text>
+<text x="354.5" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">SpliceHook</text>
+<text x="354.5" y="94.0" font-size="12" text-anchor="middle" fill="#1a1a1a">loss lr.spliced</text>
+<rect x="567.7" y="16.0" width="206.6" height="92.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="671.0" y="40.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">recovered = 1</text>
+<text x="671.0" y="58.0" font-size="12" text-anchor="middle" fill="#ffffff">model unchanged</text>
+<text x="671.0" y="76.0" font-size="12" text-anchor="middle" fill="#ffffff">splicing costs nothing</text>
+<text x="671.0" y="94.0" font-size="12" text-anchor="middle" fill="#ffffff">loss lr.clean</text>
+<rect x="16.0" y="153.0" width="454.3" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="243.2" y="177.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">lr.recovered</text>
+<text x="243.2" y="195.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">(ablated - spliced) / (ablated - clean)</text>
+<text x="243.2" y="213.0" font-size="12" text-anchor="middle" fill="#1a1a1a">how far the spliced loss moves from 0 toward 1</text>
+<rect x="567.7" y="144.0" width="206.6" height="92.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="671.0" y="168.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">NaN</text>
+<text x="671.0" y="186.0" font-size="12" text-anchor="middle" fill="#1a1a1a">zeroing does not raise the loss:</text>
+<text x="671.0" y="204.0" font-size="12" text-anchor="middle" fill="#1a1a1a">nothing to recover</text>
+<text x="671.0" y="222.0" font-size="12" text-anchor="middle" fill="#1a1a1a">(happens on random models)</text>
+<g class="label-bg"><rect x="154.4" y="37.0" width="71.3" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="190.1" y="51.0" font-size="12" text-anchor="middle" fill="#1a1a1a">lower loss</text></g>
+<g class="label-bg"><rect x="483.3" y="37.0" width="71.3" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="519.0" y="51.0" font-size="12" text-anchor="middle" fill="#1a1a1a">lower loss</text></g>
+</svg>

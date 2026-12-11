@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="825" height="538" viewBox="0 0 825 538" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Twenty document kinds, grouped by where they come from, read the same way</title><desc>The twenty pulsatrix.&lt;kind&gt;.v1 document kinds, grouped: attributions, circuits and features (attribution, heatmap, token_relevance, circuit_graph, feature_dashboard) from Attribution, HeatmapGrid and CircuitGraph; global and local explanations (morris, sobol, sensitivity, counterfactual, partial_dependence) from MorrisResult, SobolResult, LocalSensitivityResult, CounterfactualResult, IceResult and AleResult; protein sequences (mutation_map, sequence_logo, contact_map, residue_tracks); representations (projection, persistence_diagram); and training and evaluation (training_log, classification_report, slice_error, series). Each is written by ToJson and read by its Parse reader, such as ParseAttributionDocument; VizDocumentKind names the kind so a viewer picks the reader. The ImGui widgets, which have Draw overloads for attribution, heatmap, circuit graph and token relevance documents, the SVG renderer and any tool outside pulsatrix read the same file.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="825" height="538" fill="#ffffff"/>
+<path class="edge" d="M295.5 62.0 L319.5 62.0 L319.5 287.0 L343.5 287.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M295.5 170.0 L319.5 170.0 L319.5 287.0 L343.5 287.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M295.5 287.0 L343.5 287.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M295.5 395.0 L319.5 395.0 L319.5 287.0 L343.5 287.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M295.5 485.0 L319.5 485.0 L319.5 287.0 L343.5 287.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M539.9 287.0 L563.9 287.0 L563.9 170.0 L587.9 170.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M539.9 287.0 L587.9 287.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M539.9 287.0 L563.9 287.0 L563.9 395.0 L587.9 395.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="16.0" width="279.5" height="92.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="155.8" y="40.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">attributions, circuits, features</text>
+<text x="155.8" y="58.0" font-size="12" text-anchor="middle" fill="#ffffff">attribution, heatmap, token_relevance,</text>
+<text x="155.8" y="76.0" font-size="12" text-anchor="middle" fill="#ffffff">circuit_graph, feature_dashboard</text>
+<text x="155.8" y="94.0" font-size="12" text-anchor="middle" fill="#ffffff">from Attribution, HeatmapGrid, CircuitGraph</text>
+<rect x="16.0" y="124.0" width="279.5" height="92.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="155.8" y="148.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">global and local explanations</text>
+<text x="155.8" y="166.0" font-size="12" text-anchor="middle" fill="#ffffff">morris, sobol, sensitivity,</text>
+<text x="155.8" y="184.0" font-size="12" text-anchor="middle" fill="#ffffff">counterfactual, partial_dependence</text>
+<text x="155.8" y="202.0" font-size="12" text-anchor="middle" fill="#ffffff">from MorrisResult, SobolResult, ...</text>
+<rect x="16.0" y="250.0" width="279.5" height="74.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="155.8" y="274.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">protein sequences</text>
+<text x="155.8" y="292.0" font-size="12" text-anchor="middle" fill="#ffffff">mutation_map, sequence_logo,</text>
+<text x="155.8" y="310.0" font-size="12" text-anchor="middle" fill="#ffffff">contact_map, residue_tracks</text>
+<rect x="16.0" y="358.0" width="279.5" height="74.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="155.8" y="382.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">representations</text>
+<text x="155.8" y="400.0" font-size="12" text-anchor="middle" fill="#ffffff">projection (PCA, UMAP, t-SNE),</text>
+<text x="155.8" y="418.0" font-size="12" text-anchor="middle" fill="#ffffff">persistence_diagram</text>
+<rect x="16.0" y="448.0" width="279.5" height="74.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="155.8" y="472.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">training and evaluation</text>
+<text x="155.8" y="490.0" font-size="12" text-anchor="middle" fill="#ffffff">training_log, classification_report,</text>
+<text x="155.8" y="508.0" font-size="12" text-anchor="middle" fill="#ffffff">slice_error, series</text>
+<rect x="343.5" y="232.0" width="196.3" height="110.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="441.7" y="256.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">one JSON file</text>
+<text x="441.7" y="274.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">pulsatrix.&lt;kind&gt;.v1</text>
+<text x="441.7" y="292.0" font-size="12" text-anchor="middle" fill="#1a1a1a">written by ToJson</text>
+<text x="441.7" y="310.0" font-size="12" text-anchor="middle" fill="#1a1a1a">kind from VizDocumentKind()</text>
+<text x="441.7" y="328.0" font-size="12" text-anchor="middle" fill="#1a1a1a">read by its Parse... reader</text>
+<rect x="587.9" y="124.0" width="221.0" height="92.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="698.4" y="148.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">ImGui widgets</text>
+<text x="698.4" y="166.0" font-size="12" text-anchor="middle" fill="#ffffff">Draw overloads for attribution,</text>
+<text x="698.4" y="184.0" font-size="12" text-anchor="middle" fill="#ffffff">heatmap, circuit graph, tokens</text>
+<text x="698.4" y="202.0" font-size="12" text-anchor="middle" fill="#ffffff">needs PULSATRIX_ENABLE_VIZ</text>
+<rect x="587.9" y="268.0" width="221.0" height="38.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="698.4" y="292.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">SVG renderer</text>
+<rect x="587.9" y="376.0" width="221.0" height="38.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="698.4" y="400.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">any tool outside pulsatrix</text>
+</svg>

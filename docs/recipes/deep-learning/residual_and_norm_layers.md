@@ -60,4 +60,6 @@ statistics; after `set_training(false)` it normalizes with those running statist
 mean-zero, whatever its original scale. Channel 0 is centered near 10 and channel 1 near -5, and
 both land at 0.
 
+![Two rows. Top: x = [1, 2] goes into inner, a LinearModule(2, 2) with identity weight and bias [0.5, -0.5], whose output [1.5, 1.5] goes into a plus node. A skip edge labelled "skip: x" carries x over the inner module to the same plus node. The result is y = x + inner(x) = [2.5, 3.5]. Bottom: a batch of shape (4, 2, 1, 1), channel 0 with mean 11 and channel 1 with mean -4, goes into BatchNormModule(2), which takes the mean and standard deviation of each channel over the batch rows and H x W, and in training mode updates its running statistics. The output is normalized: with gamma 1 and beta 0, both channels have mean 0](figures/residual_and_batchnorm.svg)
+
 See also: [Deep Learning Modules and Layers](../../deep-learning/index.md#choosing-a-normalization-layer).

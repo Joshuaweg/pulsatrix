@@ -23,6 +23,8 @@ Recipes are smaller and more didactic than the full demos in
 [`examples/README.md`](https://github.com/Joshuaweg/pulsatrix/blob/master/examples/README.md)).
 Recipes link to the related full demo where one exists.
 
+![Eight thumbnails of figures from recipes, each captioned with its recipe title: LRP heatmaps of MNIST digits; a TEM-1 protein structure coloured by relevance; month embeddings forming a circle; GFlowNet HyperGrid visit maps; DQN on CartPole, episode length and epsilon curves; distillation perplexity curves for half the layers of SmolLM2; born-again network accuracy by generation; and an XOR probability map from a notebook report](figures/recipe_thumbnails.png)
+
 ## Deep Learning Modules and Layers
 
 - [XOR training walkthrough](deep-learning/xor_training.md)

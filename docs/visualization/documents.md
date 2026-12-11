@@ -51,6 +51,10 @@ There are twenty kinds. Each has a struct, a writer (`ToJson`) and a reader (`Pa
 | `pulsatrix.residue_tracks.v1` | `ResidueTracksDocument` | `title`, `sequence`, `first_position`, `tracks` (`name`, one value per residue, `signed`), `features` (`name`, `start`, `end`, `category`) and `residue_ids` | — |
 | `pulsatrix.series.v1` | `SeriesDocument` (`viz/series.hpp`) | `title`, `x_label`, `y_label`, `x_scale` and `y_scale` (`"linear"` or `"log"`), `interval` (what the intervals are), and `panels`, each a `title` and `series`: a `name`, `x`, `y` and optional `lo` and `hi`, one per point | — (sweeps, trade-off curves, results over seeds) |
 
+The twenty kinds, grouped by what produces them:
+
+![Five teal group boxes on the left, each listing its kinds. Attributions, circuits and features: attribution, heatmap, token_relevance, circuit_graph and feature_dashboard, from Attribution, HeatmapGrid and CircuitGraph. Global and local explanations: morris, sobol, sensitivity, counterfactual and partial_dependence, from MorrisResult, SobolResult and others. Protein sequences: mutation_map, sequence_logo, contact_map and residue_tracks. Representations: projection (PCA, UMAP, t-SNE) and persistence_diagram. Training and evaluation: training_log, classification_report, slice_error and series. All five point to a central box, one JSON file, pulsatrix.<kind>.v1, written by ToJson, with its kind from VizDocumentKind() and read by its Parse reader. That box points to three green consumers: ImGui widgets (Draw overloads for attribution, heatmap, circuit graph and tokens, needing PULSATRIX_ENABLE_VIZ), the SVG renderer, and any tool outside pulsatrix](figures/document_kinds_hub.svg)
+
 ### Token relevance for text
 
 `viz/text_relevance.hpp` builds a `token_relevance.v1` document from a real explanation, so its

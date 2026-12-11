@@ -48,4 +48,8 @@ features). It weights each coalition by the SHAP kernel and solves a weighted re
 On a linear model this recovers the closed form exactly: the `phi` column matches `w*(x-b)` to
 four decimal places. The large bias appears in every coalition's `f(S)`, so it cancels out.
 
+The same attribution as a waterfall, from the baseline output f(0) = 100 to the prediction f(x) = 111:
+
+![Waterfall on a value axis from 96 to 112. From a dashed base line at 100, x0 raises the total by 2 (red), x1 lowers it by 6 (blue) and x2 raises it by 15 (red), ending at 111. The three SHAP values add up exactly to f(x) - f(baseline) = 11](figures/kernel_shap_waterfall.svg)
+
 See also: [Model-Agnostic Explainers](../../interpretability/model-agnostic.md#kernelshap).

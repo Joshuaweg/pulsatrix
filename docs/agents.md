@@ -31,6 +31,10 @@ at a pinned version). Two settings control TLS:
 Plain HTTP is enough for a local server such as llama-server or Ollama. The Claude API needs
 HTTPS.
 
+Which libraries a request goes through, and the build option that controls each:
+
+![Two provider boxes at the top: MakeAnthropicProvider(), for the Claude API, which needs HTTPS, and MakeOpenAiCompatibleProvider(), for llama-server, vLLM or Ollama, where plain HTTP is enough. Both feed HttpTransport from MakeHttpTransport(), which uses libcurl if built and cpp-httplib otherwise. The transport goes to two backends: cpp-httplib, always built, and the libcurl backend, PULSATRIX_ORCHESTRATOR_CURL, default OFF. For HTTPS, cpp-httplib uses OpenSSL 3 (PULSATRIX_ORCHESTRATOR_OPENSSL: AUTO by default, which uses it if found; ON requires it; OFF is plain HTTP only), and libcurl uses its own TLS, Schannel on Windows. A dashed edge marked "OFF, or AUTO without OpenSSL" leads from OpenSSL to an amber box: no TLS in the build, so every https:// request fails with HttpError kind Tls, and HttpsSupported() tells you at run time](figures/http_tls_stack.svg)
+
 !!! warning "Without OpenSSL, `AUTO` builds anyway"
     If CMake doesn't find OpenSSL, `AUTO` only prints a status line, and every `https://`
     request (every Claude call) then fails at run time with an `HttpError` of kind `Tls`. Pass

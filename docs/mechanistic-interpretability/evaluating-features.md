@@ -52,6 +52,8 @@ LossRecovered lr = MeasureLossRecovered(sae, /*position=*/4, [&](const HiddenSta
 // lr.clean, lr.spliced, lr.ablated; lr.recovered = (ablated - spliced) / (ablated - clean)
 ```
 
+![Three boxes in a row, linked left to right by arrows labelled "lower loss". Amber, recovered = 0: the position is zeroed with AblationHook, giving loss lr.ablated. Blue, featurizer spliced in: reconstructions replace the position with SpliceHook, giving loss lr.spliced. Green, recovered = 1: the model is unchanged and splicing costs nothing, loss lr.clean. Below, lr.recovered = (ablated - spliced) / (ablated - clean): how far the spliced loss moves from 0 toward 1. A grey NaN box: zeroing does not raise the loss, so there is nothing to recover; this happens on random models](figures/loss_recovered_scale.svg)
+
 - **1** means splicing costs nothing; **0** means it is as bad as zeroing the position.
 - **NaN** means zeroing the position doesn't raise the loss, so there is nothing to recover.
   This happens on random models.
