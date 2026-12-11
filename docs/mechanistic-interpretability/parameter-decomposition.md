@@ -26,6 +26,8 @@ pulsatrix implements two methods from Goodfire's line of work:
 A penalty on `g` (**importance minimality**) pushes each input to use as few subcomponents as
 possible. After training, a subcomponent is a mechanism, and `g` says which inputs use it.
 
+![A weight matrix W is split into C rank-one subcomponents, W approximately equal to the sum over c of V[:, c] U[c, :]. The subcomponents and W feed faithfulness: V U must add back up to W. The input feeds the causal importance g, in [0, 1] per subcomponent. g and the subcomponents feed a masked forward pass with masks m = g + (1 - g) r, which feeds masked reconstruction: the output must not change. g also feeds importance minimality, a penalty on g so that each input uses few subcomponents](figures/spd_terms.svg)
+
 ## Quick start
 
 Wrap each `LinearModule` you want to decompose in a `ComponentLinear`, and build the model from

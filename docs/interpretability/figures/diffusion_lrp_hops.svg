@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="894" height="550" viewBox="0 0 894 550" role="img" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<title>Trajectory LRP on the planted DDPM, 20 DDIM steps: relevance per step as a share of the explained value (mean of 12 samples)</title>
+<rect class="background" width="100%" height="100%" fill="#ffffff"/>
+<line class="legend-swatch" x1="58.08" y1="18" x2="72.48" y2="18" stroke="#4e79a7" stroke-width="2"/>
+<circle class="legend-marker" cx="65.28" cy="18" r="3.6" fill="#4e79a7"/>
+<text class="legend-label" x="77.28" y="22.2" text-anchor="start" fill="#222222">relevance arriving on the step&apos;s output</text>
+<line class="legend-swatch" x1="372.48" y1="18" x2="386.88" y2="18" stroke="#f28e2b" stroke-width="2"/>
+<circle class="legend-marker" cx="379.68" cy="18" r="3.6" fill="#f28e2b"/>
+<text class="legend-label" x="391.68" y="22.2" text-anchor="start" fill="#222222">skip, to x_t</text>
+<line class="legend-swatch" x1="492.48" y1="18" x2="506.88" y2="18" stroke="#59a14f" stroke-width="2"/>
+<circle class="legend-marker" cx="499.68" cy="18" r="3.6" fill="#59a14f"/>
+<text class="legend-label" x="511.68" y="22.2" text-anchor="start" fill="#222222">network</text>
+<line class="legend-swatch" x1="576.48" y1="18" x2="590.88" y2="18" stroke="#e15759" stroke-width="2"/>
+<circle class="legend-marker" cx="583.68" cy="18" r="3.6" fill="#e15759"/>
+<text class="legend-label" x="595.68" y="22.2" text-anchor="start" fill="#222222">noise</text>
+<line class="legend-swatch" x1="646.08" y1="18" x2="660.48" y2="18" stroke="#76b7b2" stroke-width="2"/>
+<circle class="legend-marker" cx="653.28" cy="18" r="3.6" fill="#76b7b2"/>
+<text class="legend-label" x="665.28" y="22.2" text-anchor="start" fill="#222222">absorbed</text>
+<line class="legend-swatch" x1="737.28" y1="18" x2="751.68" y2="18" stroke="#edc948" stroke-width="2"/>
+<circle class="legend-marker" cx="744.48" cy="18" r="3.6" fill="#edc948"/>
+<text class="legend-label" x="756.48" y="22.2" text-anchor="start" fill="#222222">network, to x_t</text>
+<line class="legend-swatch" x1="58.08" y1="34.8" x2="72.48" y2="34.8" stroke="#b07aa1" stroke-width="2"/>
+<circle class="legend-marker" cx="65.28" cy="34.8" r="3.6" fill="#b07aa1"/>
+<text class="legend-label" x="77.28" y="39" text-anchor="start" fill="#222222">network, to the class</text>
+<line class="legend-swatch" x1="242.88" y1="34.8" x2="257.28" y2="34.8" stroke="#ff9da7" stroke-width="2"/>
+<circle class="legend-marker" cx="250.08" cy="34.8" r="3.6" fill="#ff9da7"/>
+<text class="legend-label" x="262.08" y="39" text-anchor="start" fill="#222222">network, to the timestep</text>
+<text class="panel-title" x="58.08" y="62.4" text-anchor="start" fill="#222222" font-weight="bold">DDIM, eta 0: each step&apos;s split (the noise sink is exactly 0)</text>
+<line class="grid" x1="58.08" y1="261.6" x2="882" y2="261.6" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="225.03" x2="882" y2="225.03" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="188.46" x2="882" y2="188.46" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="151.89" x2="882" y2="151.89" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="115.31" x2="882" y2="115.31" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="78.74" x2="882" y2="78.74" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="58.08" y1="69.6" x2="58.08" y2="261.6" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="53.88" y1="261.6" x2="58.08" y2="261.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="265.2" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="53.88" y1="225.03" x2="58.08" y2="225.03" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="228.63" text-anchor="end" fill="#666666" font-size="10.2">0.2</text>
+<line class="tick" x1="53.88" y1="188.46" x2="58.08" y2="188.46" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="192.06" text-anchor="end" fill="#666666" font-size="10.2">0.4</text>
+<line class="tick" x1="53.88" y1="151.89" x2="58.08" y2="151.89" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="155.49" text-anchor="end" fill="#666666" font-size="10.2">0.6</text>
+<line class="tick" x1="53.88" y1="115.31" x2="58.08" y2="115.31" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="118.91" text-anchor="end" fill="#666666" font-size="10.2">0.8</text>
+<line class="tick" x1="53.88" y1="78.74" x2="58.08" y2="78.74" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="82.34" text-anchor="end" fill="#666666" font-size="10.2">1</text>
+<line class="axis" x1="58.08" y1="261.6" x2="882" y2="261.6" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="253.22" y1="261.6" x2="253.22" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="253.22" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">5</text>
+<line class="tick" x1="450.33" y1="261.6" x2="450.33" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="450.33" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">10</text>
+<line class="tick" x1="647.44" y1="261.6" x2="647.44" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="647.44" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">15</text>
+<line class="tick" x1="844.55" y1="261.6" x2="844.55" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="844.55" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">20</text>
+<text class="axis-label" x="19.2" y="165.6" text-anchor="middle" fill="#666666" transform="rotate(-90 19.2 165.6)">share of value</text>
+<polyline class="series" points="95.53,261.14 134.95,261.04 174.37,260.91 213.8,260.77 253.22,260.62 292.64,260.4 332.06,260.12 371.48,259.68 410.91,259.17 450.33,258.49 489.75,257.65 529.17,256.48 568.6,254.74 608.02,252.41 647.44,249.1 686.86,243.78 726.28,233.23 765.71,213.76 805.13,167.86 844.55,78.74" fill="none" stroke="#4e79a7" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="95.53" cy="261.14" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 1, share of value 0.00252</title></circle>
+<circle class="point" cx="134.95" cy="261.04" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 2, share of value 0.00305</title></circle>
+<circle class="point" cx="174.37" cy="260.91" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 3, share of value 0.00377</title></circle>
+<circle class="point" cx="213.8" cy="260.77" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 4, share of value 0.00456</title></circle>
+<circle class="point" cx="253.22" cy="260.62" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 5, share of value 0.00536</title></circle>
+<circle class="point" cx="292.64" cy="260.4" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 6, share of value 0.00656</title></circle>
+<circle class="point" cx="332.06" cy="260.12" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 7, share of value 0.00807</title></circle>
+<circle class="point" cx="371.48" cy="259.68" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 8, share of value 0.0105</title></circle>
+<circle class="point" cx="410.91" cy="259.17" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 9, share of value 0.0133</title></circle>
+<circle class="point" cx="450.33" cy="258.49" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 10, share of value 0.017</title></circle>
+<circle class="point" cx="489.75" cy="257.65" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 11, share of value 0.0216</title></circle>
+<circle class="point" cx="529.17" cy="256.48" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 12, share of value 0.028</title></circle>
+<circle class="point" cx="568.6" cy="254.74" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 13, share of value 0.0375</title></circle>
+<circle class="point" cx="608.02" cy="252.41" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 14, share of value 0.0503</title></circle>
+<circle class="point" cx="647.44" cy="249.1" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 15, share of value 0.0684</title></circle>
+<circle class="point" cx="686.86" cy="243.78" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 16, share of value 0.0974</title></circle>
+<circle class="point" cx="726.28" cy="233.23" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 17, share of value 0.155</title></circle>
+<circle class="point" cx="765.71" cy="213.76" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 18, share of value 0.262</title></circle>
+<circle class="point" cx="805.13" cy="167.86" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 19, share of value 0.513</title></circle>
+<circle class="point" cx="844.55" cy="78.74" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>relevance arriving on the step&apos;s output: DDIM step (1 reads x_T, 20 writes x_0) 20, share of value 1</title></circle>
+<polyline class="series" points="95.53,261.17 134.95,261.08 174.37,260.95 213.8,260.81 253.22,260.67 292.64,260.47 332.06,260.23 371.48,259.87 410.91,259.37 450.33,258.72 489.75,257.9 529.17,256.85 568.6,255.44 608.02,253.32 647.44,250.41 686.86,245.55 726.28,236.09 765.71,218.18 805.13,174.86 844.55,87.93" fill="none" stroke="#f28e2b" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="95.53" cy="261.17" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 1, share of value 0.00233</title></circle>
+<circle class="point" cx="134.95" cy="261.08" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 2, share of value 0.00286</title></circle>
+<circle class="point" cx="174.37" cy="260.95" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 3, share of value 0.00354</title></circle>
+<circle class="point" cx="213.8" cy="260.81" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 4, share of value 0.00432</title></circle>
+<circle class="point" cx="253.22" cy="260.67" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 5, share of value 0.0051</title></circle>
+<circle class="point" cx="292.64" cy="260.47" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 6, share of value 0.00618</title></circle>
+<circle class="point" cx="332.06" cy="260.23" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 7, share of value 0.0075</title></circle>
+<circle class="point" cx="371.48" cy="259.87" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 8, share of value 0.00948</title></circle>
+<circle class="point" cx="410.91" cy="259.37" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 9, share of value 0.0122</title></circle>
+<circle class="point" cx="450.33" cy="258.72" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 10, share of value 0.0158</title></circle>
+<circle class="point" cx="489.75" cy="257.9" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 11, share of value 0.0202</title></circle>
+<circle class="point" cx="529.17" cy="256.85" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 12, share of value 0.026</title></circle>
+<circle class="point" cx="568.6" cy="255.44" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 13, share of value 0.0337</title></circle>
+<circle class="point" cx="608.02" cy="253.32" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 14, share of value 0.0453</title></circle>
+<circle class="point" cx="647.44" cy="250.41" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 15, share of value 0.0612</title></circle>
+<circle class="point" cx="686.86" cy="245.55" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 16, share of value 0.0878</title></circle>
+<circle class="point" cx="726.28" cy="236.09" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 17, share of value 0.14</title></circle>
+<circle class="point" cx="765.71" cy="218.18" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 18, share of value 0.237</title></circle>
+<circle class="point" cx="805.13" cy="174.86" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 19, share of value 0.474</title></circle>
+<circle class="point" cx="844.55" cy="87.93" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>skip, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 20, share of value 0.95</title></circle>
+<polyline class="series" points="95.53,261.58 134.95,261.58 174.37,261.58 213.8,261.59 253.22,261.58 292.64,261.56 332.06,261.53 371.48,261.46 410.91,261.44 450.33,261.44 489.75,261.43 529.17,261.34 568.6,261.1 608.02,260.9 647.44,260.6 686.86,260.35 726.28,259.74 765.71,259.28 805.13,258.5 844.55,258.14" fill="none" stroke="#59a14f" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="95.53" cy="261.58" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 1, share of value 0.00011</title></circle>
+<circle class="point" cx="134.95" cy="261.58" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 2, share of value 9e-05</title></circle>
+<circle class="point" cx="174.37" cy="261.58" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 3, share of value 0.0001</title></circle>
+<circle class="point" cx="213.8" cy="261.59" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 4, share of value 7e-05</title></circle>
+<circle class="point" cx="253.22" cy="261.58" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 5, share of value 0.00011</title></circle>
+<circle class="point" cx="292.64" cy="261.56" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 6, share of value 0.00022</title></circle>
+<circle class="point" cx="332.06" cy="261.53" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 7, share of value 0.00036</title></circle>
+<circle class="point" cx="371.48" cy="261.46" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 8, share of value 0.00078</title></circle>
+<circle class="point" cx="410.91" cy="261.44" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 9, share of value 0.0009</title></circle>
+<circle class="point" cx="450.33" cy="261.44" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 10, share of value 0.0009</title></circle>
+<circle class="point" cx="489.75" cy="261.43" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 11, share of value 0.00091</title></circle>
+<circle class="point" cx="529.17" cy="261.34" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 12, share of value 0.00144</title></circle>
+<circle class="point" cx="568.6" cy="261.1" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 13, share of value 0.00276</title></circle>
+<circle class="point" cx="608.02" cy="260.9" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 14, share of value 0.00385</title></circle>
+<circle class="point" cx="647.44" cy="260.6" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 15, share of value 0.00546</title></circle>
+<circle class="point" cx="686.86" cy="260.35" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 16, share of value 0.00682</title></circle>
+<circle class="point" cx="726.28" cy="259.74" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 17, share of value 0.0102</title></circle>
+<circle class="point" cx="765.71" cy="259.28" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 18, share of value 0.0127</title></circle>
+<circle class="point" cx="805.13" cy="258.5" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 19, share of value 0.0169</title></circle>
+<circle class="point" cx="844.55" cy="258.14" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>network: DDIM step (1 reads x_T, 20 writes x_0) 20, share of value 0.0189</title></circle>
+<polyline class="series" points="95.53,261.6 134.95,261.6 174.37,261.6 213.8,261.6 253.22,261.6 292.64,261.6 332.06,261.6 371.48,261.6 410.91,261.6 450.33,261.6 489.75,261.6 529.17,261.6 568.6,261.6 608.02,261.6 647.44,261.6 686.86,261.6 726.28,261.6 765.71,261.6 805.13,261.6 844.55,261.6" fill="none" stroke="#e15759" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="95.53" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 1, share of value 0</title></circle>
+<circle class="point" cx="134.95" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 2, share of value 0</title></circle>
+<circle class="point" cx="174.37" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 3, share of value 0</title></circle>
+<circle class="point" cx="213.8" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 4, share of value 0</title></circle>
+<circle class="point" cx="253.22" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 5, share of value 0</title></circle>
+<circle class="point" cx="292.64" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 6, share of value 0</title></circle>
+<circle class="point" cx="332.06" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 7, share of value 0</title></circle>
+<circle class="point" cx="371.48" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 8, share of value 0</title></circle>
+<circle class="point" cx="410.91" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 9, share of value 0</title></circle>
+<circle class="point" cx="450.33" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 10, share of value 0</title></circle>
+<circle class="point" cx="489.75" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 11, share of value 0</title></circle>
+<circle class="point" cx="529.17" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 12, share of value 0</title></circle>
+<circle class="point" cx="568.6" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 13, share of value 0</title></circle>
+<circle class="point" cx="608.02" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 14, share of value 0</title></circle>
+<circle class="point" cx="647.44" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 15, share of value 0</title></circle>
+<circle class="point" cx="686.86" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 16, share of value 0</title></circle>
+<circle class="point" cx="726.28" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 17, share of value 0</title></circle>
+<circle class="point" cx="765.71" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 18, share of value 0</title></circle>
+<circle class="point" cx="805.13" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 19, share of value 0</title></circle>
+<circle class="point" cx="844.55" cy="261.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>noise: DDIM step (1 reads x_T, 20 writes x_0) 20, share of value 0</title></circle>
+<polyline class="series" points="95.53,261.59 134.95,261.58 174.37,261.58 213.8,261.57 253.22,261.57 292.64,261.57 332.06,261.56 371.48,261.56 410.91,261.56 450.33,261.54 489.75,261.52 529.17,261.49 568.6,261.4 608.02,261.39 647.44,261.29 686.86,261.08 726.28,260.6 765.71,259.5 805.13,257.69 844.55,255.87" fill="none" stroke="#76b7b2" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="95.53" cy="261.59" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 1, share of value 8e-05</title></circle>
+<circle class="point" cx="134.95" cy="261.58" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 2, share of value 0.0001</title></circle>
+<circle class="point" cx="174.37" cy="261.58" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 3, share of value 0.00013</title></circle>
+<circle class="point" cx="213.8" cy="261.57" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 4, share of value 0.00017</title></circle>
+<circle class="point" cx="253.22" cy="261.57" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 5, share of value 0.00015</title></circle>
+<circle class="point" cx="292.64" cy="261.57" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 6, share of value 0.00016</title></circle>
+<circle class="point" cx="332.06" cy="261.56" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 7, share of value 0.0002</title></circle>
+<circle class="point" cx="371.48" cy="261.56" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 8, share of value 0.00023</title></circle>
+<circle class="point" cx="410.91" cy="261.56" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 9, share of value 0.00021</title></circle>
+<circle class="point" cx="450.33" cy="261.54" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 10, share of value 0.00033</title></circle>
+<circle class="point" cx="489.75" cy="261.52" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 11, share of value 0.00046</title></circle>
+<circle class="point" cx="529.17" cy="261.49" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 12, share of value 0.00059</title></circle>
+<circle class="point" cx="568.6" cy="261.4" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 13, share of value 0.00107</title></circle>
+<circle class="point" cx="608.02" cy="261.39" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 14, share of value 0.00115</title></circle>
+<circle class="point" cx="647.44" cy="261.29" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 15, share of value 0.00169</title></circle>
+<circle class="point" cx="686.86" cy="261.08" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 16, share of value 0.00284</title></circle>
+<circle class="point" cx="726.28" cy="260.6" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 17, share of value 0.00549</title></circle>
+<circle class="point" cx="765.71" cy="259.5" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 18, share of value 0.0115</title></circle>
+<circle class="point" cx="805.13" cy="257.69" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 19, share of value 0.0214</title></circle>
+<circle class="point" cx="844.55" cy="255.87" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>absorbed: DDIM step (1 reads x_T, 20 writes x_0) 20, share of value 0.0314</title></circle>
+<text class="panel-title" x="58.08" y="300" text-anchor="start" fill="#222222" font-weight="bold">DDIM, eta 0: where the network&apos;s share went</text>
+<line class="grid" x1="58.08" y1="482.41" x2="882" y2="482.41" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="439.01" x2="882" y2="439.01" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="395.6" x2="882" y2="395.6" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="352.19" x2="882" y2="352.19" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="58.08" y1="308.79" x2="882" y2="308.79" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="58.08" y1="307.2" x2="58.08" y2="499.2" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="53.88" y1="482.41" x2="58.08" y2="482.41" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="486.01" text-anchor="end" fill="#666666" font-size="10.2">-0.4</text>
+<line class="tick" x1="53.88" y1="439.01" x2="58.08" y2="439.01" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="442.61" text-anchor="end" fill="#666666" font-size="10.2">-0.2</text>
+<line class="tick" x1="53.88" y1="395.6" x2="58.08" y2="395.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="399.2" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="53.88" y1="352.19" x2="58.08" y2="352.19" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="355.79" text-anchor="end" fill="#666666" font-size="10.2">0.2</text>
+<line class="tick" x1="53.88" y1="308.79" x2="58.08" y2="308.79" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="52.08" y="312.39" text-anchor="end" fill="#666666" font-size="10.2">0.4</text>
+<line class="axis" x1="58.08" y1="499.2" x2="882" y2="499.2" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="253.22" y1="499.2" x2="253.22" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="253.22" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">5</text>
+<line class="tick" x1="450.33" y1="499.2" x2="450.33" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="450.33" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">10</text>
+<line class="tick" x1="647.44" y1="499.2" x2="647.44" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="647.44" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">15</text>
+<line class="tick" x1="844.55" y1="499.2" x2="844.55" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="844.55" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">20</text>
+<text class="axis-label" x="19.2" y="403.2" text-anchor="middle" fill="#666666" transform="rotate(-90 19.2 403.2)">share of value</text>
+<polyline class="series" points="95.53,395.65 134.95,395.67 174.37,395.71 213.8,395.72 253.22,395.72 292.64,395.78 332.06,395.8 371.48,395.91 410.91,395.97 450.33,396.13 489.75,396.31 529.17,396.54 568.6,396.83 608.02,397.28 647.44,397.98 686.86,399.82 726.28,404.73 765.71,413.46 805.13,441.77 844.55,490.47" fill="none" stroke="#edc948" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="95.53" cy="395.65" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 1, share of value -0.00021</title></circle>
+<circle class="point" cx="134.95" cy="395.67" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 2, share of value -0.00034</title></circle>
+<circle class="point" cx="174.37" cy="395.71" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 3, share of value -0.00049</title></circle>
+<circle class="point" cx="213.8" cy="395.72" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 4, share of value -0.00054</title></circle>
+<circle class="point" cx="253.22" cy="395.72" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 5, share of value -0.00054</title></circle>
+<circle class="point" cx="292.64" cy="395.78" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 6, share of value -0.00082</title></circle>
+<circle class="point" cx="332.06" cy="395.8" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 7, share of value -0.00094</title></circle>
+<circle class="point" cx="371.48" cy="395.91" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 8, share of value -0.00142</title></circle>
+<circle class="point" cx="410.91" cy="395.97" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 9, share of value -0.0017</title></circle>
+<circle class="point" cx="450.33" cy="396.13" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 10, share of value -0.00246</title></circle>
+<circle class="point" cx="489.75" cy="396.31" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 11, share of value -0.00325</title></circle>
+<circle class="point" cx="529.17" cy="396.54" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 12, share of value -0.00435</title></circle>
+<circle class="point" cx="568.6" cy="396.83" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 13, share of value -0.00567</title></circle>
+<circle class="point" cx="608.02" cy="397.28" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 14, share of value -0.00776</title></circle>
+<circle class="point" cx="647.44" cy="397.98" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 15, share of value -0.0109</title></circle>
+<circle class="point" cx="686.86" cy="399.82" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 16, share of value -0.0194</title></circle>
+<circle class="point" cx="726.28" cy="404.73" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 17, share of value -0.0421</title></circle>
+<circle class="point" cx="765.71" cy="413.46" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 18, share of value -0.0823</title></circle>
+<circle class="point" cx="805.13" cy="441.77" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 19, share of value -0.213</title></circle>
+<circle class="point" cx="844.55" cy="490.47" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>network, to x_t: DDIM step (1 reads x_T, 20 writes x_0) 20, share of value -0.437</title></circle>
+<polyline class="series" points="95.53,395.43 134.95,395.42 174.37,395.36 213.8,395.34 253.22,395.31 292.64,395.27 332.06,395.2 371.48,395.05 410.91,394.99 450.33,394.86 489.75,394.73 529.17,394.51 568.6,394.05 608.02,393.5 647.44,392.67 686.86,390.89 726.28,386.81 765.71,379.51 805.13,356.81 844.55,315.93" fill="none" stroke="#b07aa1" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="95.53" cy="395.43" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 1, share of value 0.00078</title></circle>
+<circle class="point" cx="134.95" cy="395.42" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 2, share of value 0.00084</title></circle>
+<circle class="point" cx="174.37" cy="395.36" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 3, share of value 0.00109</title></circle>
+<circle class="point" cx="213.8" cy="395.34" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 4, share of value 0.00122</title></circle>
+<circle class="point" cx="253.22" cy="395.31" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 5, share of value 0.00132</title></circle>
+<circle class="point" cx="292.64" cy="395.27" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 6, share of value 0.00153</title></circle>
+<circle class="point" cx="332.06" cy="395.2" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 7, share of value 0.00186</title></circle>
+<circle class="point" cx="371.48" cy="395.05" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 8, share of value 0.00254</title></circle>
+<circle class="point" cx="410.91" cy="394.99" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 9, share of value 0.00282</title></circle>
+<circle class="point" cx="450.33" cy="394.86" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 10, share of value 0.00339</title></circle>
+<circle class="point" cx="489.75" cy="394.73" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 11, share of value 0.00401</title></circle>
+<circle class="point" cx="529.17" cy="394.51" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 12, share of value 0.00502</title></circle>
+<circle class="point" cx="568.6" cy="394.05" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 13, share of value 0.00715</title></circle>
+<circle class="point" cx="608.02" cy="393.5" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 14, share of value 0.0097</title></circle>
+<circle class="point" cx="647.44" cy="392.67" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 15, share of value 0.0135</title></circle>
+<circle class="point" cx="686.86" cy="390.89" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 16, share of value 0.0217</title></circle>
+<circle class="point" cx="726.28" cy="386.81" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 17, share of value 0.0405</title></circle>
+<circle class="point" cx="765.71" cy="379.51" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 18, share of value 0.0741</title></circle>
+<circle class="point" cx="805.13" cy="356.81" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 19, share of value 0.179</title></circle>
+<circle class="point" cx="844.55" cy="315.93" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>network, to the class: DDIM step (1 reads x_T, 20 writes x_0) 20, share of value 0.367</title></circle>
+<polyline class="series" points="95.53,395.7 134.95,395.69 174.37,395.71 213.8,395.74 253.22,395.76 292.64,395.72 332.06,395.74 371.48,395.71 410.91,395.68 450.33,395.63 489.75,395.59 529.17,395.46 568.6,395.37 608.02,395.26 647.44,395.03 686.86,394.6 726.28,393.03 765.71,391.09 805.13,384.79 844.55,376.63" fill="none" stroke="#ff9da7" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="95.53" cy="395.7" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 1, share of value -0.00044</title></circle>
+<circle class="point" cx="134.95" cy="395.69" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 2, share of value -0.0004</title></circle>
+<circle class="point" cx="174.37" cy="395.71" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 3, share of value -0.00052</title></circle>
+<circle class="point" cx="213.8" cy="395.74" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 4, share of value -0.00065</title></circle>
+<circle class="point" cx="253.22" cy="395.76" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 5, share of value -0.00073</title></circle>
+<circle class="point" cx="292.64" cy="395.72" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 6, share of value -0.00057</title></circle>
+<circle class="point" cx="332.06" cy="395.74" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 7, share of value -0.00064</title></circle>
+<circle class="point" cx="371.48" cy="395.71" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 8, share of value -0.0005</title></circle>
+<circle class="point" cx="410.91" cy="395.68" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 9, share of value -0.00037</title></circle>
+<circle class="point" cx="450.33" cy="395.63" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 10, share of value -0.00015</title></circle>
+<circle class="point" cx="489.75" cy="395.59" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 11, share of value 3e-05</title></circle>
+<circle class="point" cx="529.17" cy="395.46" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 12, share of value 0.00064</title></circle>
+<circle class="point" cx="568.6" cy="395.37" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 13, share of value 0.00106</title></circle>
+<circle class="point" cx="608.02" cy="395.26" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 14, share of value 0.00157</title></circle>
+<circle class="point" cx="647.44" cy="395.03" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 15, share of value 0.00263</title></circle>
+<circle class="point" cx="686.86" cy="394.6" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 16, share of value 0.00463</title></circle>
+<circle class="point" cx="726.28" cy="393.03" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 17, share of value 0.0118</title></circle>
+<circle class="point" cx="765.71" cy="391.09" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 18, share of value 0.0208</title></circle>
+<circle class="point" cx="805.13" cy="384.79" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 19, share of value 0.0498</title></circle>
+<circle class="point" cx="844.55" cy="376.63" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>network, to the timestep: DDIM step (1 reads x_T, 20 writes x_0) 20, share of value 0.0874</title></circle>
+<text class="axis-label" x="470.04" y="530.4" text-anchor="middle" fill="#666666">DDIM step (1 reads x_T, 20 writes x_0)</text>
+</svg>

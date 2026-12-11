@@ -16,6 +16,8 @@ three controls:
 - **an ensemble of three networks trained on the labels,** the fair comparison for the ensemble of
   the three born-again generations.
 
+![Top row: MNIST labels train generation 0, and each generation's outputs train the next, up to generation 3. Below, the two single-network controls: another network trained on the labels, and the permuted-teacher student, trained on generation 0's outputs with the non-top classes shuffled. The ensemble control is not drawn](figures/born_again_generations.svg)
+
 Accuracy can't say whether a student uses its teacher's evidence. So the recipe also compares
 explanations, with the test from KD-2: saliency maps of the true class on 200 test digits, from
 generation 1 and generation 0, and from the other label network and generation 0.
@@ -204,6 +206,12 @@ Agreement between explanations measures how faithfully the student copies the te
 the copy is any good. A student can agree more with a teacher's explanations and make more
 mistakes. This also fits the T = 1 run: with nothing to pass on but the labels, the student matched
 the teacher no better than a stranger did.
+
+Both runs side by side, each arm as its difference from the same seed's generation 0. At T = 1
+nothing moves beyond the seed-to-seed spread except the label ensemble. At T = 4 each generation
+loses more, and the born-again ensemble stays below its own teacher:
+
+![Two panels, T = 1 and T = 4, accuracy change against generation: at T = 1 the generations drift from 0 to -0.12 points and the label ensemble sits at +0.38; at T = 4 the generations fall to -0.33, -0.58 and -0.78 points, the born-again ensemble is at -0.51, and the label ensemble is again at +0.38](figures/born_again_accuracy.svg)
 
 ### A measure that couldn't fail
 

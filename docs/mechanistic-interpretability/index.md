@@ -67,6 +67,8 @@ For a researcher starting on a model, the pieces fit together like this:
    - Steer along a direction, with a random-direction control.
    - For one prediction, trace an attribution graph.
 
+![Six steps left to right: 1, collect activations with a hook; 2, describe the layer, its dimensions and geometry; 3, probe known concepts, with a control; 4, train a featurizer, such as a TopK or BatchTopK SAE; 5, evaluate against baselines; 6, test causally with loss recovered, steering and attribution graphs. Under step 5, a baselines box, the same featurizer on a randomly initialized model and a linear probe, feeds into it](figures/mi_workflow.svg)
+
 Each page reports what these steps found on real models (ESM-2 protein models, SmolLM2,
 Gemma 3), including results that didn't work out. Read those before relying on a method.
 

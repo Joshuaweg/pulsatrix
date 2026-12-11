@@ -46,6 +46,8 @@ integrated gradients: IG = [0.4200, -0.1000], sum=0.3200 (F(x)-F(baseline)=0.320
 `baseline` to `input`, over 200 steps. On this input the two methods happen to agree, because
 the ReLU doesn't switch on or off along the path.
 
+![The baseline [0, 0] goes into "200 points on the path", b + (k/200)(x - b) for k = 1 to 200, and the input x = [1, 1], with F(x) = 0.32, is the end of the path. The gradient of output target_index is taken at each point, then the average gradient is multiplied by (x - baseline) for each input feature, giving the green result IG = [0.42, -0.10], whose sum 0.32 equals F(x) - F(baseline): completeness. A second edge labelled "one point" goes from the input x to a grey saliency box: the gradient at x only, [0.42, -0.10], with no sum guarantee](figures/integrated_gradients_path.svg)
+
 IG's defining property is completeness: the printed `sum` of its attributions equals
 `F(x) - F(baseline)`. Saliency has no such guarantee. It is the gradient at a single point, so
 it can miss parts of the path where a ReLU switches on or off.

@@ -71,4 +71,8 @@ In the ASCII heatmap, the activation is concentrated in a region that roughly tr
 circle's edge. Grad-CAM is showing where the last conv layer's prediction-driving features are,
 even on this untrained network.
 
+For contrast, here is Grad-CAM on a trained MNIST classifier from the [visualization gallery](../../visualization/desktop.md): the map follows the strokes of the digit.
+
+![Left, an MNIST digit 7, true class 7, predicted 7 with probability 1.000. Right, its Grad-CAM map on a Viridis scale from 0 to 0.029. The relevance lies along the horizontal bar and the diagonal stroke of the 7, brightest at the bottom of the stroke](figures/grad_cam_mnist_trained.png)
+
 See also: [Gradient-Based Explainers](../../interpretability/deep-learning-approaches.md#grad-cam).

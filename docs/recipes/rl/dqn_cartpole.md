@@ -36,6 +36,11 @@ improvement ratio: 9.42x
 Exact numbers vary by compiler and standard library. This output is from GCC on Linux; MSVC
 prints, for example, `200.00` and `9.48x`.
 
+`dqn_cartpole_demo` runs the same training and prints the progress every 20 episodes. The episode
+length jumps to the 200-step cap once epsilon has decayed to about 0.3, around episode 100:
+
+![Two panels over 260 episodes: the mean episode length rises from 21 to 200 between episodes 80 and 120 and stays near 200; epsilon falls linearly from 0.86 to 0.05 by episode 140](figures/dqn_cartpole_training.svg)
+
 ## What's happening
 
 `RunTraining` drives the standard DQN loop:

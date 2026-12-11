@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="634" height="293" viewBox="0 0 634 293" role="img" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<title>CartPole: mean episode length while training</title>
+<rect class="background" width="100%" height="100%" fill="#ffffff"/>
+<line class="legend-swatch" x1="51.96" y1="18" x2="66.36" y2="18" stroke="#4e79a7" stroke-width="2"/>
+<circle class="legend-marker" cx="59.16" cy="18" r="3.6" fill="#4e79a7"/>
+<text class="legend-label" x="71.16" y="22.2" text-anchor="start" fill="#222222">DQN (window 20)</text>
+<line class="legend-swatch" x1="193.56" y1="18" x2="207.96" y2="18" stroke="#f28e2b" stroke-width="2"/>
+<circle class="legend-marker" cx="200.76" cy="18" r="3.6" fill="#f28e2b"/>
+<text class="legend-label" x="212.76" y="22.2" text-anchor="start" fill="#222222">REINFORCE (window 100)</text>
+<line class="legend-swatch" x1="385.56" y1="18" x2="399.96" y2="18" stroke="#59a14f" stroke-width="2"/>
+<circle class="legend-marker" cx="392.76" cy="18" r="3.6" fill="#59a14f"/>
+<text class="legend-label" x="404.76" y="22.2" text-anchor="start" fill="#222222">A2C (window 100)</text>
+<line class="legend-swatch" x1="51.96" y1="34.8" x2="66.36" y2="34.8" stroke="#e15759" stroke-width="2"/>
+<circle class="legend-marker" cx="59.16" cy="34.8" r="3.6" fill="#e15759"/>
+<text class="legend-label" x="71.16" y="39" text-anchor="start" fill="#222222">PPO (window 100)</text>
+<line class="legend-swatch" x1="200.76" y1="34.8" x2="215.16" y2="34.8" stroke="#76b7b2" stroke-width="2"/>
+<circle class="legend-marker" cx="207.96" cy="34.8" r="3.6" fill="#76b7b2"/>
+<text class="legend-label" x="219.96" y="39" text-anchor="start" fill="#222222">SAC, continuous actions (window 20)</text>
+<line class="grid" x1="51.96" y1="242.4" x2="622" y2="242.4" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="196.69" x2="622" y2="196.69" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="150.97" x2="622" y2="150.97" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="105.26" x2="622" y2="105.26" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="51.96" y1="59.54" x2="622" y2="59.54" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="51.96" y1="50.4" x2="51.96" y2="242.4" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="47.76" y1="242.4" x2="51.96" y2="242.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="246" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="47.76" y1="196.69" x2="51.96" y2="196.69" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="200.29" text-anchor="end" fill="#666666" font-size="10.2">50</text>
+<line class="tick" x1="47.76" y1="150.97" x2="51.96" y2="150.97" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="154.57" text-anchor="end" fill="#666666" font-size="10.2">100</text>
+<line class="tick" x1="47.76" y1="105.26" x2="51.96" y2="105.26" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="108.86" text-anchor="end" fill="#666666" font-size="10.2">150</text>
+<line class="tick" x1="47.76" y1="59.54" x2="51.96" y2="59.54" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="45.96" y="63.14" text-anchor="end" fill="#666666" font-size="10.2">200</text>
+<line class="axis" x1="51.96" y1="242.4" x2="622" y2="242.4" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="67.3" y1="242.4" x2="67.3" y2="246.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="67.3" y="258.6" text-anchor="middle" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="173.05" y1="242.4" x2="173.05" y2="246.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="173.05" y="258.6" text-anchor="middle" fill="#666666" font-size="10.2">200</text>
+<line class="tick" x1="278.81" y1="242.4" x2="278.81" y2="246.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="278.81" y="258.6" text-anchor="middle" fill="#666666" font-size="10.2">400</text>
+<line class="tick" x1="384.57" y1="242.4" x2="384.57" y2="246.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="384.57" y="258.6" text-anchor="middle" fill="#666666" font-size="10.2">600</text>
+<line class="tick" x1="490.33" y1="242.4" x2="490.33" y2="246.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="490.33" y="258.6" text-anchor="middle" fill="#666666" font-size="10.2">800</text>
+<line class="tick" x1="596.09" y1="242.4" x2="596.09" y2="246.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="596.09" y="258.6" text-anchor="middle" fill="#666666" font-size="10.2">1e+03</text>
+<text class="axis-label" x="19.2" y="146.4" text-anchor="middle" fill="#666666" transform="rotate(-90 19.2 146.4)">mean episode length</text>
+<polyline class="series" points="77.87,223.11 88.45,218.22 99.02,212.87 109.6,194.4 120.17,97.03 130.75,59.54 141.33,59.54 151.9,59.54 162.48,59.54 173.05,59.54 183.63,61.97 194.21,59.54 204.78,60.64" fill="none" stroke="#4e79a7" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="77.87" cy="223.11" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 20, mean episode length 21.1</title></circle>
+<circle class="point" cx="88.45" cy="218.22" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 40, mean episode length 26.4</title></circle>
+<circle class="point" cx="99.02" cy="212.87" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 60, mean episode length 32.3</title></circle>
+<circle class="point" cx="109.6" cy="194.4" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 80, mean episode length 52.5</title></circle>
+<circle class="point" cx="120.17" cy="97.03" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 100, mean episode length 159</title></circle>
+<circle class="point" cx="130.75" cy="59.54" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 120, mean episode length 200</title></circle>
+<circle class="point" cx="141.33" cy="59.54" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 140, mean episode length 200</title></circle>
+<circle class="point" cx="151.9" cy="59.54" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 160, mean episode length 200</title></circle>
+<circle class="point" cx="162.48" cy="59.54" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 180, mean episode length 200</title></circle>
+<circle class="point" cx="173.05" cy="59.54" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 200, mean episode length 200</title></circle>
+<circle class="point" cx="183.63" cy="61.97" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 220, mean episode length 197</title></circle>
+<circle class="point" cx="194.21" cy="59.54" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 240, mean episode length 200</title></circle>
+<circle class="point" cx="204.78" cy="60.64" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>DQN (window 20): episode 260, mean episode length 199</title></circle>
+<polyline class="series" points="120.17,220.12 173.05,208.13 225.93,173.72 278.81,72.96 331.69,76.07 384.57,67.86 437.45,93.48 490.33,59.54 543.21,59.54 596.09,68.37" fill="none" stroke="#f28e2b" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="120.17" cy="220.12" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 100, mean episode length 24.4</title></circle>
+<circle class="point" cx="173.05" cy="208.13" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 200, mean episode length 37.5</title></circle>
+<circle class="point" cx="225.93" cy="173.72" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 300, mean episode length 75.1</title></circle>
+<circle class="point" cx="278.81" cy="72.96" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 400, mean episode length 185</title></circle>
+<circle class="point" cx="331.69" cy="76.07" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 500, mean episode length 182</title></circle>
+<circle class="point" cx="384.57" cy="67.86" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 600, mean episode length 191</title></circle>
+<circle class="point" cx="437.45" cy="93.48" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 700, mean episode length 163</title></circle>
+<circle class="point" cx="490.33" cy="59.54" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 800, mean episode length 200</title></circle>
+<circle class="point" cx="543.21" cy="59.54" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 900, mean episode length 200</title></circle>
+<circle class="point" cx="596.09" cy="68.37" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>REINFORCE (window 100): episode 1e+03, mean episode length 190</title></circle>
+<polyline class="series" points="120.17,216.59 173.05,195.5 225.93,114.89 278.81,72.11 331.69,86.94 384.57,136.54 437.45,59.54 490.33,59.54 543.21,116.31 596.09,151.63" fill="none" stroke="#59a14f" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="120.17" cy="216.59" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 100, mean episode length 28.2</title></circle>
+<circle class="point" cx="173.05" cy="195.5" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 200, mean episode length 51.3</title></circle>
+<circle class="point" cx="225.93" cy="114.89" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 300, mean episode length 139</title></circle>
+<circle class="point" cx="278.81" cy="72.11" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 400, mean episode length 186</title></circle>
+<circle class="point" cx="331.69" cy="86.94" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 500, mean episode length 170</title></circle>
+<circle class="point" cx="384.57" cy="136.54" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 600, mean episode length 116</title></circle>
+<circle class="point" cx="437.45" cy="59.54" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 700, mean episode length 200</title></circle>
+<circle class="point" cx="490.33" cy="59.54" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 800, mean episode length 200</title></circle>
+<circle class="point" cx="543.21" cy="116.31" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 900, mean episode length 138</title></circle>
+<circle class="point" cx="596.09" cy="151.63" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>A2C (window 100): episode 1e+03, mean episode length 99.3</title></circle>
+<polyline class="series" points="120.17,219.83 173.05,189.8 225.93,91.21 278.81,69.4 331.69,61.69 384.57,59.54 437.45,59.54 490.33,59.54 543.21,59.54 596.09,62.15" fill="none" stroke="#e15759" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="120.17" cy="219.83" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 100, mean episode length 24.7</title></circle>
+<circle class="point" cx="173.05" cy="189.8" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 200, mean episode length 57.5</title></circle>
+<circle class="point" cx="225.93" cy="91.21" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 300, mean episode length 165</title></circle>
+<circle class="point" cx="278.81" cy="69.4" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 400, mean episode length 189</title></circle>
+<circle class="point" cx="331.69" cy="61.69" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 500, mean episode length 198</title></circle>
+<circle class="point" cx="384.57" cy="59.54" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 600, mean episode length 200</title></circle>
+<circle class="point" cx="437.45" cy="59.54" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 700, mean episode length 200</title></circle>
+<circle class="point" cx="490.33" cy="59.54" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 800, mean episode length 200</title></circle>
+<circle class="point" cx="543.21" cy="59.54" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 900, mean episode length 200</title></circle>
+<circle class="point" cx="596.09" cy="62.15" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>PPO (window 100): episode 1e+03, mean episode length 197</title></circle>
+<polyline class="series" points="77.87,214.83 88.45,214.61 99.02,217.3 109.6,185.99 120.17,99.45 130.75,91.13 141.33,94.97" fill="none" stroke="#76b7b2" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="77.87" cy="214.83" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>SAC, continuous actions (window 20): episode 20, mean episode length 30.1</title></circle>
+<circle class="point" cx="88.45" cy="214.61" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>SAC, continuous actions (window 20): episode 40, mean episode length 30.4</title></circle>
+<circle class="point" cx="99.02" cy="217.3" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>SAC, continuous actions (window 20): episode 60, mean episode length 27.4</title></circle>
+<circle class="point" cx="109.6" cy="185.99" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>SAC, continuous actions (window 20): episode 80, mean episode length 61.7</title></circle>
+<circle class="point" cx="120.17" cy="99.45" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>SAC, continuous actions (window 20): episode 100, mean episode length 156</title></circle>
+<circle class="point" cx="130.75" cy="91.13" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>SAC, continuous actions (window 20): episode 120, mean episode length 165</title></circle>
+<circle class="point" cx="141.33" cy="94.97" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>SAC, continuous actions (window 20): episode 140, mean episode length 161</title></circle>
+<text class="axis-label" x="336.98" y="273.6" text-anchor="middle" fill="#666666">episode</text>
+</svg>

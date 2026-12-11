@@ -8,6 +8,10 @@ from them:
 - `f = encode(x)`: sparse codes, mostly zero;
 - `x ≈ decode(f)`: each active feature adds its decoder direction, scaled by its code.
 
+Training compares the reconstruction with the input and penalizes dense codes:
+
+![Five boxes left to right: activations x from one layer, shape (N, dim); the encoder, f = encode(x); sparse codes f, mostly zero; the decoder, where the active features add their directions; and the reconstruction, x-hat = decode(f). Below the codes is the sparsity penalty, which is 0 when k is set directly (TopK, BatchTopK). Below the reconstruction is the reconstruction loss, the mean of (x-hat minus x) squared, which also takes an edge from the activations](figures/sae_encode_decode.svg)
+
 If training works, individual features line up with interpretable concepts, such as "a
 transmembrane residue" in a protein model or "inside a quotation" in a language model. Whether
 they do has to be checked: see [Evaluating features](evaluating-features.md).

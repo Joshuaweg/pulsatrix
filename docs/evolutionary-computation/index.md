@@ -110,6 +110,10 @@ operators by writing `make_child`. Swap in `RouletteSelect`, `SimulatedBinaryCro
 `PolynomialMutation` without changing the loop. To evaluate fitness in parallel, pass a
 `DataThreadPool*` as the last argument; your fitness function must then be thread-safe.
 
+One run of the loop:
+
+![A population of mu individuals is evaluated once, before the loop. Each generation, make_child runs lambda times: it selects two parents with TournamentSelect, crosses them with BlendCrossover and mutates the child with GaussianMutation. The lambda children are evaluated, and survivor selection with MuPlusLambdaReplacement keeps the best mu of parents and children, which loop back as the next generation. After num_generations, the final population is returned with its fitness values](figures/generation_loop.svg)
+
 ### Neuroevolution: evolving a network from minimal topology
 
 ```cpp
@@ -145,6 +149,10 @@ species. Genomes then share fitness within their species, so a new structure get
 improve before it must compete with the whole population. Reproduction adds nodes and
 connections by mutation. XOR cannot be solved without a hidden node, so solving it shows the
 topology grew.
+
+A starting genome next to one that has grown a hidden node:
+
+![Two groups. Starting genome: input 0, the bias and input 1 each connect straight to the output, with no hidden nodes. After mutation: input 0, the bias and input 1 all connect to a hidden node H, made by splitting the bias-to-output connection, whose gene is now disabled; H connects to the output, and input 0 and input 1 still connect straight to the output as well. This is an example structure, without weights, not a genome printed from a run](figures/neat_genome_growth.svg)
 
 NEAT crossover is not implemented yet; reproduction is mutation-only.
 

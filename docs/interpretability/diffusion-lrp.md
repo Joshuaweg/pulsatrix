@@ -36,6 +36,8 @@ stabilizer. The sinks and the input relevance together add up to the seed. The l
 is part of every explanation: it shows how much of the output the explanation could trace and
 where the rest went.
 
+![Top row: the sampler runs from pure noise x_T through x_t and x_t-1 to the sample x_0. Bottom row: relevance is seeded once on x_0 and walked back; at step t it is split into skip, network and noise shares, the skip and network shares reach x_t, and the injected noise, timestep embedding, biases and epsilon stabilizer leave as the sinks of step t, until the remaining relevance lands on x_T](figures/diffusion_lrp_unroll.svg)
+
 ## D1: trajectory LRP for continuous samplers
 
 A DDPM step computes
@@ -195,6 +197,10 @@ TrajectoryRelevance r = ExplainTrajectory(model, t, RegionSeed(t.sample(), {0, 1
 **Not yet.** Randomizing the denoiser, Integrated Gradients through the sampler (DIFF-8),
 classifier-free guidance, latent diffusion's decoder, and a real image model.
 
+Each DDIM step's split on the planted DDPM, averaged over its 12 samples:
+
+![Two panels over DDIM steps 1 to 20, as a share of the explained value. Top: the relevance arriving on each step's output rises steeply over the last 5 steps to 1, and almost all of it is passed on by the skip term, 0.95 at the last step; the network's share is small, and noise is exactly 0 under DDIM. Bottom: the network's share splits into a growing positive part to the class, 0.37 at the last step, a negative part to x_t, -0.44, and about 0.09 to the timestep. The class acts late](figures/diffusion_lrp_hops.svg)
+
 ## D2: commitment-graph LRP for masked diffusion LMs
 
 A masked diffusion LM starts from a fully masked sequence. At each step one bidirectional
@@ -218,6 +224,11 @@ Each step seeds every token committed there, with the relevance accumulated for 
 identity, uniform, softmax) is linear in the incoming relevance. Steps that commit nothing need
 no pass. What reaches the prompt is the explanation. Relevance on `[MASK]` tokens has no earlier
 step to go to, so it is the mask sink of that step.
+
+For three steps that each commit tokens: relevance at any step can land on tokens from any earlier
+step (the left-hand arrows show two of these skips), on the prompt, or on `[MASK]`:
+
+![Steps walked in reverse, top to bottom: step 3 seeds the explained token's logit; relevance on tokens committed at step 2 or step 1 is re-seeded there; each step's relevance on [MASK] goes to that step's mask sink on the right; relevance reaching the prompt tokens at the bottom is the explanation; two arrows on the left show step 3's relevance landing directly on step 1's tokens and on the prompt](figures/diffusion_lrp_commitment_graph.svg)
 
 Tokens committed in the same step can't attribute to each other, so the graph is a DAG layered by
 step. The top seed is the logits of the tokens being explained, each at the step that wrote it,

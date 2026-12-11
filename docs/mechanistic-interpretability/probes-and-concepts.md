@@ -128,6 +128,10 @@ In the test's network, class 0's logit is 2 h0 − h1. Concepts that raise h0 sc
 that raise h1 score 0. Both are significant. A concept that raises only h2, which the logit
 ignores, isn't, even though its CAVs separate it at over 85%.
 
+`RunTcav` on the MNIST CNN's conv layer, for stroke concepts drawn over real digits, against 10 random sets of MNIST images:
+
+![Strip chart with six rows, horizontal or vertical stroke against class 7, 1 or 0. Each row shows the concept's 10 TCAV scores as blue dots and 10 random-versus-random scores as hollow grey dots, with their means. Random scores pile up at 0 and 1, so a single score means little. Vertical stroke to class 1 scores 1.00 against chance 0.52, significant at p = 0.008. Horizontal stroke to class 7 scores 0.09, significantly away from 7, p = 0.046. The other four rows are not significant](figures/tcav_mnist.svg)
+
 Things to know:
 
 - **Use plenty of concept examples.** Every CAV of a concept shares its examples, so their

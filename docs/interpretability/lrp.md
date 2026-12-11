@@ -8,6 +8,8 @@ In pulsatrix, LRP is built into the layer contract: every `Module` must implemen
 `propagate_relevance()`. The `LRP` class runs those rules over a whole network, so any network
 built from pulsatrix layers can be explained without extra setup.
 
+![Top row: the forward pass, input x through fc1, ReLU and fc2 to the logits. Bottom row: LRP seeds the explained logit, then relevance flows back right to left, through fc2 with the epsilon rule, through the ReLU unchanged and through fc1 with the epsilon rule, ending as one score per input](figures/lrp_flow.svg)
+
 ## Quick example
 
 ```cpp
@@ -97,6 +99,12 @@ A composite chooses a rule for each layer. Three of Zennit's presets are built i
 | `LRP::epsilon_plus()` | Epsilon | ZPlus |
 | `LRP::epsilon_alpha2_beta1()` | Epsilon | AlphaBeta(2, 1) |
 | `LRP::epsilon_gamma_box(low, high)` | Epsilon | ZBox on the first Conv2D, Gamma on the rest |
+
+The plain epsilon rule and the three presets on the same MNIST 7 (a `Conv2D → ReLU → Flatten →
+Linear` network from the [MNIST gallery](../visualization/desktop.md#mnist-gallery)). EpsilonPlus
+gives the cleanest map; EpsilonGammaBox spreads relevance over the background near the strokes:
+
+![Four LRP heatmaps of a 7: epsilon, EpsilonPlus and EpsilonAlpha2Beta1 are red along the top bar and the stem; EpsilonGammaBox is more diffuse, with red and blue around the digit](../assets/visualization/mnist_gallery/04_heatmaps_lrp_rules.png)
 
 Every other layer gets the epsilon rule. The presets set `epsilon_bias_in_denominator = true`
 so they match Zennit. Like Zennit, they choose by layer type throughout the network: a
@@ -289,6 +297,10 @@ The pieces underneath are public too:
 
 CRP works on `ExplainerContext` chains. A `SequentialModule` counts as one layer, so to condition
 inside it, list its modules in the context directly.
+
+The eight conv channels of the MNIST CNN: each channel's conditional heatmap for "7 rather than 2", and their sum.
+
+![Top row: the input 7, the sum of the 8 channel-conditional heatmaps, and the plain LRP heatmap, which look identical; the largest per-pixel difference is 9e-08. Below, one heatmap per channel, each on its own colour scale. Channels 0 and 2 carry the diagonal stroke, with relevance at the layer of 7.45 and 6.77; channels 1, 6 and 7 carry the top bar; channel 5 is negative, -2.70; channels 3 and 4 are zero everywhere](figures/crp_channels_mnist.png)
 
 ## See also
 

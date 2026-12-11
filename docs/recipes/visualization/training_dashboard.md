@@ -39,7 +39,9 @@ A window titled "pulsatrix -- Training Dashboard Demo" opens and starts training
 (Linear(2,4) -> ReLU -> Linear(4,1), Adam) right away. It runs a few steps per frame, so the
 loss curve animates instead of finishing before the first frame renders. The dashboard shows a
 compact summary line per metric (last, min and max value, current step) above a live line chart
-of the loss.
+of the loss. After 1,000 steps the loss has dropped to near zero within the first 150:
+
+![The Training Dashboard panel: a summary line "loss -- step 999, last 0.0000, min 0.0000, max 1.3363" above a loss chart that falls from about 1.3 to 0 by step 150](figures/training_dashboard_demo.png)
 
 ## What's happening
 

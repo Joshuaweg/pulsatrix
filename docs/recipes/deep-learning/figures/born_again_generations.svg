@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1105" height="180" viewBox="0 0 1105 180" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Born-again networks and the two single-network controls</title><desc>Top row: generation 0 is trained on the labels, and each later generation on the previous one&#x27;s outputs. Bottom row: the controls. Another network is trained on the labels from another start. The permuted-teacher student is trained on generation 0&#x27;s outputs with every class but the top one shuffled.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="1105" height="180" fill="#ffffff"/>
+<path class="edge" d="M200.1 41.0 L273.8 41.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M488.2 41.0 L570.7 41.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M688.6 41.0 L771.2 41.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M889.0 41.0 L971.6 41.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M108.0 60.0 L108.0 108.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M381.0 60.0 L381.0 108.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="22.0" width="184.1" height="38.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="108.0" y="46.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">MNIST labels</text>
+<rect x="273.8" y="22.0" width="214.3" height="38.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="381.0" y="46.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">generation 0</text>
+<rect x="570.7" y="22.0" width="117.9" height="38.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="629.7" y="46.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">generation 1</text>
+<rect x="771.2" y="22.0" width="117.9" height="38.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="830.1" y="46.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">generation 2</text>
+<rect x="971.6" y="22.0" width="117.9" height="38.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="1030.5" y="46.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">generation 3</text>
+<rect x="16.0" y="108.0" width="184.1" height="56.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="108.0" y="132.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">another label network</text>
+<text x="108.0" y="150.0" font-size="12" text-anchor="middle" fill="#1a1a1a">control: seed spread</text>
+<rect x="273.8" y="108.0" width="214.3" height="56.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="381.0" y="132.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">permuted-teacher student</text>
+<text x="381.0" y="150.0" font-size="12" text-anchor="middle" fill="#1a1a1a">control: DKPP</text>
+<g class="label-bg"><rect x="213.1" y="16.0" width="47.8" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="237.0" y="30.0" font-size="12" text-anchor="middle" fill="#1a1a1a">labels</text></g>
+<g class="label-bg"><rect x="501.2" y="16.0" width="56.6" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="529.4" y="30.0" font-size="12" text-anchor="middle" fill="#1a1a1a">outputs</text></g>
+<g class="label-bg"><rect x="701.6" y="16.0" width="56.6" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="729.9" y="30.0" font-size="12" text-anchor="middle" fill="#1a1a1a">outputs</text></g>
+<g class="label-bg"><rect x="902.0" y="16.0" width="56.6" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="930.3" y="30.0" font-size="12" text-anchor="middle" fill="#1a1a1a">outputs</text></g>
+<g class="label-bg"><rect x="114.0" y="74.0" width="47.8" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="137.9" y="88.0" font-size="12" text-anchor="middle" fill="#1a1a1a">labels</text></g>
+<g class="label-bg"><rect x="387.0" y="74.0" width="109.0" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="441.5" y="88.0" font-size="12" text-anchor="middle" fill="#1a1a1a">outputs, shuffled</text></g>
+</svg>

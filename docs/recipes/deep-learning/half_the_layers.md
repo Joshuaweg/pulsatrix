@@ -13,6 +13,8 @@ last hidden states toward the teacher's. Five students, the same 300 steps on th
 - **distilled from random blocks:** the 5 : 2 : 1 mix, with every block's weight matrices redrawn
   at random (each at its own scale). The embedding and the norms are still the teacher's.
 
+![Two rows of boxes. The teacher: embedding, blocks 0 to 29, then norm and head. The student: the embedding, the teacher's blocks 0, 2 and so on up to 28, renumbered 0 to 14, and the norm and head, each copied from the teacher by a dashed arrow. The teacher's odd blocks, such as 1 and 29, are greyed out and have no copy](figures/half_the_layers_student.svg)
+
 Then a question the loss can't answer: does the distilled student predict the next token from the
 same tokens as the teacher? AttnLRP token relevance for the teacher's top next token, compared
 between teacher and student with KD-2's test.
@@ -155,6 +157,10 @@ The predictions:
 ```
 
 The runs are deterministic: the same command gives the same numbers.
+
+The held-out perplexities above, plotted against the training step. Three students end below the teacher's 6.08 because of the shared conversation opening, as the table shows: they score it at 1.0 to 1.5, the teacher at 229.87. On the rest of the text they are worse than the teacher, at 5.78 to 6.15 against 2.94.
+
+![Held-out perplexity on a log scale against training step, 50 to 300, for four students and the teacher. The language-modeling student and both distilled students fall together from 12 to 15 at step 50 to about 4.6 at step 300, crossing the teacher's flat 6.08 line near step 150. The student distilled from random blocks falls from 48.9 to 15.1](figures/half_the_layers_perplexity.svg)
 
 ## What's happening
 

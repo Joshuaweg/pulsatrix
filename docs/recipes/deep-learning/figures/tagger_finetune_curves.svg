@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="674" height="550" viewBox="0 0 674 550" role="img" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<title>Series</title>
+<rect class="background" width="100%" height="100%" fill="#ffffff"/>
+<line class="legend-swatch" x1="64.2" y1="18" x2="78.6" y2="18" stroke="#4e79a7" stroke-width="2"/>
+<circle class="legend-marker" cx="71.4" cy="18" r="3.6" fill="#4e79a7"/>
+<text class="legend-label" x="83.4" y="22.2" text-anchor="start" fill="#222222">pretrain on rule A</text>
+<line class="legend-swatch" x1="227.4" y1="18" x2="241.8" y2="18" stroke="#f28e2b" stroke-width="2"/>
+<circle class="legend-marker" cx="234.6" cy="18" r="3.6" fill="#f28e2b"/>
+<text class="legend-label" x="246.6" y="22.2" text-anchor="start" fill="#222222">fine-tune on rule B, from the rule-A model</text>
+<line class="legend-swatch" x1="64.2" y1="34.8" x2="78.6" y2="34.8" stroke="#59a14f" stroke-width="2"/>
+<circle class="legend-marker" cx="71.4" cy="34.8" r="3.6" fill="#59a14f"/>
+<text class="legend-label" x="83.4" y="39" text-anchor="start" fill="#222222">rule B from scratch</text>
+<line class="legend-swatch" x1="234.6" y1="34.8" x2="249" y2="34.8" stroke="#e15759" stroke-width="2"/>
+<circle class="legend-marker" cx="241.8" cy="34.8" r="3.6" fill="#e15759"/>
+<text class="legend-label" x="253.8" y="39" text-anchor="start" fill="#222222">learning rate</text>
+<text class="panel-title" x="64.2" y="62.4" text-anchor="start" fill="#222222" font-weight="bold">token cross-entropy loss per step (chance: ln 4 ≈ 1.39)</text>
+<line class="grid" x1="64.2" y1="261.6" x2="662" y2="261.6" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="232.93" x2="662" y2="232.93" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="204.27" x2="662" y2="204.27" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="175.6" x2="662" y2="175.6" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="146.93" x2="662" y2="146.93" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="118.27" x2="662" y2="118.27" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="89.6" x2="662" y2="89.6" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="64.2" y1="69.6" x2="64.2" y2="261.6" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="60" y1="261.6" x2="64.2" y2="261.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="265.2" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="60" y1="232.93" x2="64.2" y2="232.93" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="236.53" text-anchor="end" fill="#666666" font-size="10.2">0.5</text>
+<line class="tick" x1="60" y1="204.27" x2="64.2" y2="204.27" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="207.87" text-anchor="end" fill="#666666" font-size="10.2">1</text>
+<line class="tick" x1="60" y1="175.6" x2="64.2" y2="175.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="179.2" text-anchor="end" fill="#666666" font-size="10.2">1.5</text>
+<line class="tick" x1="60" y1="146.93" x2="64.2" y2="146.93" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="150.53" text-anchor="end" fill="#666666" font-size="10.2">2</text>
+<line class="tick" x1="60" y1="118.27" x2="64.2" y2="118.27" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="121.87" text-anchor="end" fill="#666666" font-size="10.2">2.5</text>
+<line class="tick" x1="60" y1="89.6" x2="64.2" y2="89.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="93.2" text-anchor="end" fill="#666666" font-size="10.2">3</text>
+<line class="axis" x1="64.2" y1="261.6" x2="662" y2="261.6" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="91.37" y1="261.6" x2="91.37" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="91.37" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="182.25" y1="261.6" x2="182.25" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="182.25" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">50</text>
+<line class="tick" x1="273.13" y1="261.6" x2="273.13" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="273.13" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">100</text>
+<line class="tick" x1="364.01" y1="261.6" x2="364.01" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="364.01" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">150</text>
+<line class="tick" x1="454.89" y1="261.6" x2="454.89" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="454.89" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">200</text>
+<line class="tick" x1="545.77" y1="261.6" x2="545.77" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="545.77" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">250</text>
+<line class="tick" x1="636.64" y1="261.6" x2="636.64" y2="265.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="636.64" y="277.8" text-anchor="middle" fill="#666666" font-size="10.2">300</text>
+<polyline class="series" points="91.37,181.49 100.46,182.53 109.55,182.5 118.64,182.57 127.72,182.97 136.81,184.05 145.9,187.4 154.99,190.91 164.08,189.05 173.16,198.55 182.25,204.25 191.34,199.61 200.43,212.52 209.52,208.66 218.6,216.21 227.69,213.51 236.78,222.22 245.87,230.56 254.95,234.31 264.04,237.87 273.13,231.3 282.22,237.87 291.31,243.49 300.39,241.31 309.48,246.01 318.57,239.39 327.66,236.84 336.75,249.77 345.83,240.51 354.92,241.52 364.01,250.07 373.1,253.77 382.18,247.23 391.27,240.93 400.36,251.89 409.45,250.06 418.54,251.06 427.62,252.34 436.71,246.61 445.8,252.21 454.89,248.52 463.98,243.51 473.06,248.84 482.15,245.94 491.24,244.06 500.33,252.57 509.41,253.36 518.5,254.42 527.59,251.89 536.68,250 545.77,253.32 554.85,247.78 563.94,248.81 573.03,250.3 582.12,248.61 591.21,252.46 600.29,253.43 609.38,246.01 618.47,253.86 627.56,254.33 634.83,252.56" fill="none" stroke="#4e79a7" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="91.37" cy="181.49" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 0, y 1.4</title></circle>
+<circle class="point" cx="100.46" cy="182.53" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 5, y 1.38</title></circle>
+<circle class="point" cx="109.55" cy="182.5" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 10, y 1.38</title></circle>
+<circle class="point" cx="118.64" cy="182.57" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 15, y 1.38</title></circle>
+<circle class="point" cx="127.72" cy="182.97" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 20, y 1.37</title></circle>
+<circle class="point" cx="136.81" cy="184.05" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 25, y 1.35</title></circle>
+<circle class="point" cx="145.9" cy="187.4" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 30, y 1.29</title></circle>
+<circle class="point" cx="154.99" cy="190.91" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 35, y 1.23</title></circle>
+<circle class="point" cx="164.08" cy="189.05" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 40, y 1.27</title></circle>
+<circle class="point" cx="173.16" cy="198.55" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 45, y 1.1</title></circle>
+<circle class="point" cx="182.25" cy="204.25" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 50, y 1</title></circle>
+<circle class="point" cx="191.34" cy="199.61" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 55, y 1.08</title></circle>
+<circle class="point" cx="200.43" cy="212.52" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 60, y 0.856</title></circle>
+<circle class="point" cx="209.52" cy="208.66" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 65, y 0.923</title></circle>
+<circle class="point" cx="218.6" cy="216.21" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 70, y 0.792</title></circle>
+<circle class="point" cx="227.69" cy="213.51" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 75, y 0.839</title></circle>
+<circle class="point" cx="236.78" cy="222.22" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 80, y 0.687</title></circle>
+<circle class="point" cx="245.87" cy="230.56" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 85, y 0.541</title></circle>
+<circle class="point" cx="254.95" cy="234.31" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 90, y 0.476</title></circle>
+<circle class="point" cx="264.04" cy="237.87" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 95, y 0.414</title></circle>
+<circle class="point" cx="273.13" cy="231.3" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 100, y 0.528</title></circle>
+<circle class="point" cx="282.22" cy="237.87" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 105, y 0.414</title></circle>
+<circle class="point" cx="291.31" cy="243.49" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 110, y 0.316</title></circle>
+<circle class="point" cx="300.39" cy="241.31" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 115, y 0.354</title></circle>
+<circle class="point" cx="309.48" cy="246.01" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 120, y 0.272</title></circle>
+<circle class="point" cx="318.57" cy="239.39" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 125, y 0.387</title></circle>
+<circle class="point" cx="327.66" cy="236.84" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 130, y 0.432</title></circle>
+<circle class="point" cx="336.75" cy="249.77" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 135, y 0.206</title></circle>
+<circle class="point" cx="345.83" cy="240.51" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 140, y 0.368</title></circle>
+<circle class="point" cx="354.92" cy="241.52" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 145, y 0.35</title></circle>
+<circle class="point" cx="364.01" cy="250.07" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 150, y 0.201</title></circle>
+<circle class="point" cx="373.1" cy="253.77" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 155, y 0.137</title></circle>
+<circle class="point" cx="382.18" cy="247.23" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 160, y 0.251</title></circle>
+<circle class="point" cx="391.27" cy="240.93" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 165, y 0.361</title></circle>
+<circle class="point" cx="400.36" cy="251.89" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 170, y 0.169</title></circle>
+<circle class="point" cx="409.45" cy="250.06" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 175, y 0.201</title></circle>
+<circle class="point" cx="418.54" cy="251.06" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 180, y 0.184</title></circle>
+<circle class="point" cx="427.62" cy="252.34" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 185, y 0.161</title></circle>
+<circle class="point" cx="436.71" cy="246.61" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 190, y 0.262</title></circle>
+<circle class="point" cx="445.8" cy="252.21" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 195, y 0.164</title></circle>
+<circle class="point" cx="454.89" cy="248.52" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 200, y 0.228</title></circle>
+<circle class="point" cx="463.98" cy="243.51" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 205, y 0.315</title></circle>
+<circle class="point" cx="473.06" cy="248.84" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 210, y 0.223</title></circle>
+<circle class="point" cx="482.15" cy="245.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 215, y 0.273</title></circle>
+<circle class="point" cx="491.24" cy="244.06" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 220, y 0.306</title></circle>
+<circle class="point" cx="500.33" cy="252.57" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 225, y 0.157</title></circle>
+<circle class="point" cx="509.41" cy="253.36" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 230, y 0.144</title></circle>
+<circle class="point" cx="518.5" cy="254.42" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 235, y 0.125</title></circle>
+<circle class="point" cx="527.59" cy="251.89" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 240, y 0.169</title></circle>
+<circle class="point" cx="536.68" cy="250" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 245, y 0.202</title></circle>
+<circle class="point" cx="545.77" cy="253.32" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 250, y 0.144</title></circle>
+<circle class="point" cx="554.85" cy="247.78" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 255, y 0.241</title></circle>
+<circle class="point" cx="563.94" cy="248.81" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 260, y 0.223</title></circle>
+<circle class="point" cx="573.03" cy="250.3" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 265, y 0.197</title></circle>
+<circle class="point" cx="582.12" cy="248.61" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 270, y 0.227</title></circle>
+<circle class="point" cx="591.21" cy="252.46" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 275, y 0.159</title></circle>
+<circle class="point" cx="600.29" cy="253.43" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 280, y 0.143</title></circle>
+<circle class="point" cx="609.38" cy="246.01" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 285, y 0.272</title></circle>
+<circle class="point" cx="618.47" cy="253.86" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 290, y 0.135</title></circle>
+<circle class="point" cx="627.56" cy="254.33" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 295, y 0.127</title></circle>
+<circle class="point" cx="634.83" cy="252.56" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>pretrain on rule A: optimizer step 299, y 0.158</title></circle>
+<polyline class="series" points="91.37,78.74 100.46,166.82 109.55,214.63 118.64,227.53 127.72,229.69 136.81,226.8 145.9,230.82 154.99,241.05 164.08,231.21 173.16,240.68 182.25,244.41 191.34,237.96 200.43,247.57 209.52,244.76 218.6,248.29 227.69,248.65 236.78,249.77 245.87,248.58 254.95,251.84 264.04,253.55 273.13,245.77 282.22,253.75 291.31,258.07 300.39,253.47 309.48,253.11 318.57,250.77 327.66,250.72 336.75,257.73 345.83,254.66 354.92,252.9 364.01,252.69 373.1,256.37 382.18,257.96 391.27,257.65 400.36,259.31 409.45,254.23 418.54,258.37 427.62,258.23 436.71,258.72 445.8,258.23 454.89,257.58 463.98,257.96 473.06,259.27 482.15,260.7 491.24,258.02 500.33,261.13 509.41,260.13 518.5,258.84 527.59,260.42 536.68,257.93 545.77,259.95 554.85,259.56 563.94,260.06 573.03,260.06 582.12,256.99 591.21,260.52 600.29,261.35 609.38,259.06 618.47,261.25 627.56,260.07 634.83,260.68" fill="none" stroke="#f28e2b" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="91.37" cy="78.74" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 0, y 3.19</title></circle>
+<circle class="point" cx="100.46" cy="166.82" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 5, y 1.65</title></circle>
+<circle class="point" cx="109.55" cy="214.63" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 10, y 0.819</title></circle>
+<circle class="point" cx="118.64" cy="227.53" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 15, y 0.594</title></circle>
+<circle class="point" cx="127.72" cy="229.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 20, y 0.557</title></circle>
+<circle class="point" cx="136.81" cy="226.8" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 25, y 0.607</title></circle>
+<circle class="point" cx="145.9" cy="230.82" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 30, y 0.537</title></circle>
+<circle class="point" cx="154.99" cy="241.05" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 35, y 0.358</title></circle>
+<circle class="point" cx="164.08" cy="231.21" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 40, y 0.53</title></circle>
+<circle class="point" cx="173.16" cy="240.68" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 45, y 0.365</title></circle>
+<circle class="point" cx="182.25" cy="244.41" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 50, y 0.3</title></circle>
+<circle class="point" cx="191.34" cy="237.96" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 55, y 0.412</title></circle>
+<circle class="point" cx="200.43" cy="247.57" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 60, y 0.245</title></circle>
+<circle class="point" cx="209.52" cy="244.76" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 65, y 0.294</title></circle>
+<circle class="point" cx="218.6" cy="248.29" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 70, y 0.232</title></circle>
+<circle class="point" cx="227.69" cy="248.65" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 75, y 0.226</title></circle>
+<circle class="point" cx="236.78" cy="249.77" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 80, y 0.206</title></circle>
+<circle class="point" cx="245.87" cy="248.58" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 85, y 0.227</title></circle>
+<circle class="point" cx="254.95" cy="251.84" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 90, y 0.17</title></circle>
+<circle class="point" cx="264.04" cy="253.55" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 95, y 0.14</title></circle>
+<circle class="point" cx="273.13" cy="245.77" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 100, y 0.276</title></circle>
+<circle class="point" cx="282.22" cy="253.75" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 105, y 0.137</title></circle>
+<circle class="point" cx="291.31" cy="258.07" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 110, y 0.0616</title></circle>
+<circle class="point" cx="300.39" cy="253.47" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 115, y 0.142</title></circle>
+<circle class="point" cx="309.48" cy="253.11" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 120, y 0.148</title></circle>
+<circle class="point" cx="318.57" cy="250.77" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 125, y 0.189</title></circle>
+<circle class="point" cx="327.66" cy="250.72" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 130, y 0.19</title></circle>
+<circle class="point" cx="336.75" cy="257.73" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 135, y 0.0676</title></circle>
+<circle class="point" cx="345.83" cy="254.66" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 140, y 0.121</title></circle>
+<circle class="point" cx="354.92" cy="252.9" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 145, y 0.152</title></circle>
+<circle class="point" cx="364.01" cy="252.69" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 150, y 0.155</title></circle>
+<circle class="point" cx="373.1" cy="256.37" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 155, y 0.0913</title></circle>
+<circle class="point" cx="382.18" cy="257.96" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 160, y 0.0635</title></circle>
+<circle class="point" cx="391.27" cy="257.65" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 165, y 0.0689</title></circle>
+<circle class="point" cx="400.36" cy="259.31" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 170, y 0.04</title></circle>
+<circle class="point" cx="409.45" cy="254.23" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 175, y 0.129</title></circle>
+<circle class="point" cx="418.54" cy="258.37" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 180, y 0.0563</title></circle>
+<circle class="point" cx="427.62" cy="258.23" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 185, y 0.0587</title></circle>
+<circle class="point" cx="436.71" cy="258.72" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 190, y 0.0503</title></circle>
+<circle class="point" cx="445.8" cy="258.23" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 195, y 0.0589</title></circle>
+<circle class="point" cx="454.89" cy="257.58" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 200, y 0.0701</title></circle>
+<circle class="point" cx="463.98" cy="257.96" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 205, y 0.0635</title></circle>
+<circle class="point" cx="473.06" cy="259.27" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 210, y 0.0407</title></circle>
+<circle class="point" cx="482.15" cy="260.7" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 215, y 0.0156</title></circle>
+<circle class="point" cx="491.24" cy="258.02" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 220, y 0.0624</title></circle>
+<circle class="point" cx="500.33" cy="261.13" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 225, y 0.00826</title></circle>
+<circle class="point" cx="509.41" cy="260.13" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 230, y 0.0256</title></circle>
+<circle class="point" cx="518.5" cy="258.84" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 235, y 0.0482</title></circle>
+<circle class="point" cx="527.59" cy="260.42" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 240, y 0.0205</title></circle>
+<circle class="point" cx="536.68" cy="257.93" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 245, y 0.064</title></circle>
+<circle class="point" cx="545.77" cy="259.95" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 250, y 0.0287</title></circle>
+<circle class="point" cx="554.85" cy="259.56" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 255, y 0.0357</title></circle>
+<circle class="point" cx="563.94" cy="260.06" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 260, y 0.0269</title></circle>
+<circle class="point" cx="573.03" cy="260.06" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 265, y 0.0269</title></circle>
+<circle class="point" cx="582.12" cy="256.99" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 270, y 0.0804</title></circle>
+<circle class="point" cx="591.21" cy="260.52" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 275, y 0.0189</title></circle>
+<circle class="point" cx="600.29" cy="261.35" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 280, y 0.00436</title></circle>
+<circle class="point" cx="609.38" cy="259.06" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 285, y 0.0443</title></circle>
+<circle class="point" cx="618.47" cy="261.25" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 290, y 0.00608</title></circle>
+<circle class="point" cx="627.56" cy="260.07" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 295, y 0.0267</title></circle>
+<circle class="point" cx="634.83" cy="260.68" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>fine-tune on rule B, from the rule-A model: optimizer step 299, y 0.0161</title></circle>
+<polyline class="series" points="91.37,180.54 100.46,181.13 109.55,181.29 118.64,182.75 127.72,182.94 136.81,185.84 145.9,187.75 154.99,187.91 164.08,187.33 173.16,192.53 182.25,200.96 191.34,197.99 200.43,213.81 209.52,210.56 218.6,216.26 227.69,215.67 236.78,217.65 245.87,220.4 254.95,224.44 264.04,217.49 273.13,216.18 282.22,227.55 291.31,225.37 300.39,220.35 309.48,226.69 318.57,227.32 327.66,231.04 336.75,228.71 345.83,225.1 354.92,224.16 364.01,244.42 373.1,236.54 382.18,234.27 391.27,233.86 400.36,231.89 409.45,226.71 418.54,244.34 427.62,236.5 436.71,232.29 445.8,227.15 454.89,242.97 463.98,239.63 473.06,235.96 482.15,223.12 491.24,223.84 500.33,239.93 509.41,236.05 518.5,240.38 527.59,240.19 536.68,234.91 545.77,234.82 554.85,228.65 563.94,238 573.03,233.03 582.12,244.35 591.21,235.68 600.29,241.78 609.38,237.08 618.47,236.17 627.56,243 634.83,243.02" fill="none" stroke="#59a14f" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="91.37" cy="180.54" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 0, y 1.41</title></circle>
+<circle class="point" cx="100.46" cy="181.13" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 5, y 1.4</title></circle>
+<circle class="point" cx="109.55" cy="181.29" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 10, y 1.4</title></circle>
+<circle class="point" cx="118.64" cy="182.75" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 15, y 1.38</title></circle>
+<circle class="point" cx="127.72" cy="182.94" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 20, y 1.37</title></circle>
+<circle class="point" cx="136.81" cy="185.84" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 25, y 1.32</title></circle>
+<circle class="point" cx="145.9" cy="187.75" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 30, y 1.29</title></circle>
+<circle class="point" cx="154.99" cy="187.91" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 35, y 1.29</title></circle>
+<circle class="point" cx="164.08" cy="187.33" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 40, y 1.3</title></circle>
+<circle class="point" cx="173.16" cy="192.53" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 45, y 1.2</title></circle>
+<circle class="point" cx="182.25" cy="200.96" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 50, y 1.06</title></circle>
+<circle class="point" cx="191.34" cy="197.99" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 55, y 1.11</title></circle>
+<circle class="point" cx="200.43" cy="213.81" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 60, y 0.834</title></circle>
+<circle class="point" cx="209.52" cy="210.56" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 65, y 0.89</title></circle>
+<circle class="point" cx="218.6" cy="216.26" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 70, y 0.791</title></circle>
+<circle class="point" cx="227.69" cy="215.67" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 75, y 0.801</title></circle>
+<circle class="point" cx="236.78" cy="217.65" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 80, y 0.767</title></circle>
+<circle class="point" cx="245.87" cy="220.4" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 85, y 0.719</title></circle>
+<circle class="point" cx="254.95" cy="224.44" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 90, y 0.648</title></circle>
+<circle class="point" cx="264.04" cy="217.49" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 95, y 0.769</title></circle>
+<circle class="point" cx="273.13" cy="216.18" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 100, y 0.792</title></circle>
+<circle class="point" cx="282.22" cy="227.55" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 105, y 0.594</title></circle>
+<circle class="point" cx="291.31" cy="225.37" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 110, y 0.632</title></circle>
+<circle class="point" cx="300.39" cy="220.35" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 115, y 0.719</title></circle>
+<circle class="point" cx="309.48" cy="226.69" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 120, y 0.609</title></circle>
+<circle class="point" cx="318.57" cy="227.32" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 125, y 0.598</title></circle>
+<circle class="point" cx="327.66" cy="231.04" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 130, y 0.533</title></circle>
+<circle class="point" cx="336.75" cy="228.71" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 135, y 0.574</title></circle>
+<circle class="point" cx="345.83" cy="225.1" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 140, y 0.637</title></circle>
+<circle class="point" cx="354.92" cy="224.16" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 145, y 0.653</title></circle>
+<circle class="point" cx="364.01" cy="244.42" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 150, y 0.3</title></circle>
+<circle class="point" cx="373.1" cy="236.54" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 155, y 0.437</title></circle>
+<circle class="point" cx="382.18" cy="234.27" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 160, y 0.477</title></circle>
+<circle class="point" cx="391.27" cy="233.86" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 165, y 0.484</title></circle>
+<circle class="point" cx="400.36" cy="231.89" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 170, y 0.518</title></circle>
+<circle class="point" cx="409.45" cy="226.71" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 175, y 0.609</title></circle>
+<circle class="point" cx="418.54" cy="244.34" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 180, y 0.301</title></circle>
+<circle class="point" cx="427.62" cy="236.5" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 185, y 0.438</title></circle>
+<circle class="point" cx="436.71" cy="232.29" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 190, y 0.511</title></circle>
+<circle class="point" cx="445.8" cy="227.15" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 195, y 0.601</title></circle>
+<circle class="point" cx="454.89" cy="242.97" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 200, y 0.325</title></circle>
+<circle class="point" cx="463.98" cy="239.63" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 205, y 0.383</title></circle>
+<circle class="point" cx="473.06" cy="235.96" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 210, y 0.447</title></circle>
+<circle class="point" cx="482.15" cy="223.12" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 215, y 0.671</title></circle>
+<circle class="point" cx="491.24" cy="223.84" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 220, y 0.659</title></circle>
+<circle class="point" cx="500.33" cy="239.93" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 225, y 0.378</title></circle>
+<circle class="point" cx="509.41" cy="236.05" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 230, y 0.446</title></circle>
+<circle class="point" cx="518.5" cy="240.38" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 235, y 0.37</title></circle>
+<circle class="point" cx="527.59" cy="240.19" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 240, y 0.373</title></circle>
+<circle class="point" cx="536.68" cy="234.91" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 245, y 0.466</title></circle>
+<circle class="point" cx="545.77" cy="234.82" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 250, y 0.467</title></circle>
+<circle class="point" cx="554.85" cy="228.65" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 255, y 0.575</title></circle>
+<circle class="point" cx="563.94" cy="238" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 260, y 0.412</title></circle>
+<circle class="point" cx="573.03" cy="233.03" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 265, y 0.498</title></circle>
+<circle class="point" cx="582.12" cy="244.35" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 270, y 0.301</title></circle>
+<circle class="point" cx="591.21" cy="235.68" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 275, y 0.452</title></circle>
+<circle class="point" cx="600.29" cy="241.78" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 280, y 0.346</title></circle>
+<circle class="point" cx="609.38" cy="237.08" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 285, y 0.428</title></circle>
+<circle class="point" cx="618.47" cy="236.17" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 290, y 0.443</title></circle>
+<circle class="point" cx="627.56" cy="243" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 295, y 0.324</title></circle>
+<circle class="point" cx="634.83" cy="243.02" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>rule B from scratch: optimizer step 299, y 0.324</title></circle>
+<text class="panel-title" x="64.2" y="300" text-anchor="start" fill="#222222" font-weight="bold">learning rate: 10 warmup steps, then cosine to 0 (same in every run)</text>
+<line class="grid" x1="64.2" y1="499.2" x2="662" y2="499.2" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="462.63" x2="662" y2="462.63" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="426.06" x2="662" y2="426.06" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="389.49" x2="662" y2="389.49" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="352.91" x2="662" y2="352.91" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="64.2" y1="316.34" x2="662" y2="316.34" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="64.2" y1="307.2" x2="64.2" y2="499.2" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="60" y1="499.2" x2="64.2" y2="499.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="502.8" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="60" y1="462.63" x2="64.2" y2="462.63" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="466.23" text-anchor="end" fill="#666666" font-size="10.2">0.002</text>
+<line class="tick" x1="60" y1="426.06" x2="64.2" y2="426.06" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="429.66" text-anchor="end" fill="#666666" font-size="10.2">0.004</text>
+<line class="tick" x1="60" y1="389.49" x2="64.2" y2="389.49" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="393.09" text-anchor="end" fill="#666666" font-size="10.2">0.006</text>
+<line class="tick" x1="60" y1="352.91" x2="64.2" y2="352.91" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="356.51" text-anchor="end" fill="#666666" font-size="10.2">0.008</text>
+<line class="tick" x1="60" y1="316.34" x2="64.2" y2="316.34" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="58.2" y="319.94" text-anchor="end" fill="#666666" font-size="10.2">0.01</text>
+<line class="axis" x1="64.2" y1="499.2" x2="662" y2="499.2" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="91.37" y1="499.2" x2="91.37" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="91.37" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="182.25" y1="499.2" x2="182.25" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="182.25" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">50</text>
+<line class="tick" x1="273.13" y1="499.2" x2="273.13" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="273.13" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">100</text>
+<line class="tick" x1="364.01" y1="499.2" x2="364.01" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="364.01" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">150</text>
+<line class="tick" x1="454.89" y1="499.2" x2="454.89" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="454.89" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">200</text>
+<line class="tick" x1="545.77" y1="499.2" x2="545.77" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="545.77" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">250</text>
+<line class="tick" x1="636.64" y1="499.2" x2="636.64" y2="503.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="636.64" y="515.4" text-anchor="middle" fill="#666666" font-size="10.2">300</text>
+<polyline class="series" points="91.37,499.2 100.46,407.77 109.55,316.34 118.64,316.48 127.72,316.88 136.81,317.55 145.9,318.48 154.99,319.68 164.08,321.13 173.16,322.84 182.25,324.79 191.34,326.99 200.43,329.43 209.52,332.1 218.6,334.99 227.69,338.09 236.78,341.39 245.87,344.9 254.95,348.58 264.04,352.44 273.13,356.46 282.22,360.64 291.31,364.95 300.39,369.38 309.48,373.93 318.57,378.58 327.66,383.31 336.75,388.12 345.83,392.98 354.92,397.89 364.01,402.82 373.1,407.77 382.18,412.72 391.27,417.66 400.36,422.56 409.45,427.43 418.54,432.23 427.62,436.96 436.71,441.61 445.8,446.16 454.89,450.6 463.98,454.91 473.06,459.08 482.15,463.1 491.24,466.96 500.33,470.65 509.41,474.15 518.5,477.45 527.59,480.56 536.68,483.45 545.77,486.11 554.85,488.55 563.94,490.75 573.03,492.71 582.12,494.41 591.21,495.87 600.29,497.06 609.38,498 618.47,498.66 627.56,499.07 634.83,499.19" fill="none" stroke="#e15759" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="91.37" cy="499.2" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 0, y 0</title></circle>
+<circle class="point" cx="100.46" cy="407.77" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 5, y 0.005</title></circle>
+<circle class="point" cx="109.55" cy="316.34" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 10, y 0.01</title></circle>
+<circle class="point" cx="118.64" cy="316.48" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 15, y 0.00999</title></circle>
+<circle class="point" cx="127.72" cy="316.88" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 20, y 0.00997</title></circle>
+<circle class="point" cx="136.81" cy="317.55" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 25, y 0.00993</title></circle>
+<circle class="point" cx="145.9" cy="318.48" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 30, y 0.00988</title></circle>
+<circle class="point" cx="154.99" cy="319.68" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 35, y 0.00982</title></circle>
+<circle class="point" cx="164.08" cy="321.13" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 40, y 0.00974</title></circle>
+<circle class="point" cx="173.16" cy="322.84" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 45, y 0.00964</title></circle>
+<circle class="point" cx="182.25" cy="324.79" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 50, y 0.00954</title></circle>
+<circle class="point" cx="191.34" cy="326.99" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 55, y 0.00942</title></circle>
+<circle class="point" cx="200.43" cy="329.43" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 60, y 0.00928</title></circle>
+<circle class="point" cx="209.52" cy="332.1" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 65, y 0.00914</title></circle>
+<circle class="point" cx="218.6" cy="334.99" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 70, y 0.00898</title></circle>
+<circle class="point" cx="227.69" cy="338.09" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 75, y 0.00881</title></circle>
+<circle class="point" cx="236.78" cy="341.39" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 80, y 0.00863</title></circle>
+<circle class="point" cx="245.87" cy="344.9" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 85, y 0.00844</title></circle>
+<circle class="point" cx="254.95" cy="348.58" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 90, y 0.00824</title></circle>
+<circle class="point" cx="264.04" cy="352.44" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 95, y 0.00803</title></circle>
+<circle class="point" cx="273.13" cy="356.46" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 100, y 0.00781</title></circle>
+<circle class="point" cx="282.22" cy="360.64" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 105, y 0.00758</title></circle>
+<circle class="point" cx="291.31" cy="364.95" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 110, y 0.00734</title></circle>
+<circle class="point" cx="300.39" cy="369.38" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 115, y 0.0071</title></circle>
+<circle class="point" cx="309.48" cy="373.93" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 120, y 0.00685</title></circle>
+<circle class="point" cx="318.57" cy="378.58" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 125, y 0.0066</title></circle>
+<circle class="point" cx="327.66" cy="383.31" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 130, y 0.00634</title></circle>
+<circle class="point" cx="336.75" cy="388.12" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 135, y 0.00607</title></circle>
+<circle class="point" cx="345.83" cy="392.98" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 140, y 0.00581</title></circle>
+<circle class="point" cx="354.92" cy="397.89" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 145, y 0.00554</title></circle>
+<circle class="point" cx="364.01" cy="402.82" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 150, y 0.00527</title></circle>
+<circle class="point" cx="373.1" cy="407.77" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 155, y 0.005</title></circle>
+<circle class="point" cx="382.18" cy="412.72" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 160, y 0.00473</title></circle>
+<circle class="point" cx="391.27" cy="417.66" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 165, y 0.00446</title></circle>
+<circle class="point" cx="400.36" cy="422.56" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 170, y 0.00419</title></circle>
+<circle class="point" cx="409.45" cy="427.43" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 175, y 0.00393</title></circle>
+<circle class="point" cx="418.54" cy="432.23" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 180, y 0.00366</title></circle>
+<circle class="point" cx="427.62" cy="436.96" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 185, y 0.0034</title></circle>
+<circle class="point" cx="436.71" cy="441.61" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 190, y 0.00315</title></circle>
+<circle class="point" cx="445.8" cy="446.16" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 195, y 0.0029</title></circle>
+<circle class="point" cx="454.89" cy="450.6" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 200, y 0.00266</title></circle>
+<circle class="point" cx="463.98" cy="454.91" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 205, y 0.00242</title></circle>
+<circle class="point" cx="473.06" cy="459.08" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 210, y 0.00219</title></circle>
+<circle class="point" cx="482.15" cy="463.1" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 215, y 0.00197</title></circle>
+<circle class="point" cx="491.24" cy="466.96" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 220, y 0.00176</title></circle>
+<circle class="point" cx="500.33" cy="470.65" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 225, y 0.00156</title></circle>
+<circle class="point" cx="509.41" cy="474.15" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 230, y 0.00137</title></circle>
+<circle class="point" cx="518.5" cy="477.45" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 235, y 0.00119</title></circle>
+<circle class="point" cx="527.59" cy="480.56" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 240, y 0.00102</title></circle>
+<circle class="point" cx="536.68" cy="483.45" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 245, y 0.000862</title></circle>
+<circle class="point" cx="545.77" cy="486.11" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 250, y 0.000716</title></circle>
+<circle class="point" cx="554.85" cy="488.55" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 255, y 0.000582</title></circle>
+<circle class="point" cx="563.94" cy="490.75" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 260, y 0.000462</title></circle>
+<circle class="point" cx="573.03" cy="492.71" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 265, y 0.000355</title></circle>
+<circle class="point" cx="582.12" cy="494.41" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 270, y 0.000262</title></circle>
+<circle class="point" cx="591.21" cy="495.87" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 275, y 0.000182</title></circle>
+<circle class="point" cx="600.29" cy="497.06" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 280, y 0.000117</title></circle>
+<circle class="point" cx="609.38" cy="498" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 285, y 6.59e-05</title></circle>
+<circle class="point" cx="618.47" cy="498.66" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 290, y 2.93e-05</title></circle>
+<circle class="point" cx="627.56" cy="499.07" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 295, y 7.33e-06</title></circle>
+<circle class="point" cx="634.83" cy="499.19" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>learning rate: optimizer step 299, y 2.9e-07</title></circle>
+<text class="axis-label" x="363.1" y="530.4" text-anchor="middle" fill="#666666">optimizer step</text>
+</svg>

@@ -32,6 +32,10 @@ This page walks through the whole path. The examples run as written on SmolLM2-1
 - **Check your setup** against Hugging Face with three command-line tools (see
   [Checking against Hugging Face](#checking-against-hugging-face)).
 
+From a downloaded model directory to what you can do with it:
+
+![A Hugging Face model directory with config.json, model.safetensors and tokenizer.json feeds two loaders: LoadCausalLM, which returns a CausalLM, and LoadTokenizerJson, which gives ids, token strings and byte offsets. From the model, arrows fan out to five uses: generate, greedy or sampled with a KV cache; explain a prediction with AttnLRP; look inside the model with hooks, features, diffing, steering and attribution graphs; train or fine-tune it, since CausalLM is a Module; and score answers as log P(completion given prompt)](figures/lm_overview.svg)
+
 ## Supported models
 
 Decoder models in the Llama family load: Llama, SmolLM2, Qwen2/2.5, Qwen3 and Gemma 3. That
@@ -137,13 +141,21 @@ pulsatrix_explain_text models/SmolLM2-135M "The Eiffel Tower is located in the c
 SmolLM2 predicts " Paris", and the figure colors each word by how much it supported that
 prediction:
 
+![Word relevance for " Paris": "Eiffel" deep red, "The" blue, the other words near neutral grey, with a color scale from -4.09 to +4.09](figures/paris_words.svg)
+
+The same scores as numbers:
+
 | The | Eiffel | Tower | is | located | in | the | city | of |
 |---|---|---|---|---|---|---|---|---|
 | −1.598 | **+4.092** | −0.092 | +0.057 | +0.033 | +0.304 | −0.089 | −0.029 | +0.298 |
 
 Red means a word pushed the model toward " Paris" and blue means it pushed away. Leave out
 `--words` to see individual tokens instead: "Eiffel" is two tokens, "E" and "iffel", and nearly
-all of its relevance sits on "iffel". Other options:
+all of its relevance sits on "iffel":
+
+![Token relevance for the same sentence: "iffel" deep red, "E" pale red, "The" blue](figures/paris_tokens.svg)
+
+Other options:
 
 - `-o out.json` writes the data instead of a figure, for `pulsatrix_svg` or your own code.
 - `--target " London"` explains a token of your choice instead of the most likely one.
@@ -307,6 +319,10 @@ model on it reproduces that step.
 `ExplainCommitments` (`masked_diffusion_lrp.hpp`) uses that to explain generated tokens back to
 the prompt through every step that led to them; see
 [D2 in pulsatrix](../interpretability/diffusion-lrp.md#d2-in-pulsatrix).
+
+The Confidence schedule filling a 32-token gap in a 1024-token passage, one token per step:
+
+![A grid of the 32 masked positions, as rows in text order labelled with the token filled there, against the 32 steps, as columns. Each row is grey while its position is still masked, then coloured from its commit step on by the model's probability for that token. The two paragraph-break newlines are filled first, in steps 0 to 3. Then the end of the gap is filled, working back toward the start, and the word happy comes last, at step 31](figures/mdlm_commit_grid.svg)
 
 **How MDLM loads.** MDLM's blocks are DiT blocks with adaLN-Zero conditioning on the noise level,
 but MDLM-owt was trained with that conditioning switched off, so every modulation vector is a

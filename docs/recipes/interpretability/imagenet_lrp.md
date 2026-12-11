@@ -80,6 +80,10 @@ Class 24 is "great grey owl". Class indices follow torchvision's ImageNet order
 are binary PPMs, which every image viewer and converter opens. The heatmap is scaled by the
 99.5th percentile of the relevance, so a few extreme pixels don't wash out the rest.
 
+LRP is most useful when a model is wrong. The same recipe on a stylized owl illustration, not a photo, gets no owl class in its top five: 679 necklace (10.18), 545 electric fan (10.12), 447 binoculars (8.31), 451 bolo tie (8.09) and 84 peacock (7.88). Both composites put the evidence for "necklace" on the concentric rings of the eyes and the outline of the head, round and beaded patterns that those classes share:
+
+![Three panels. Left, the 224 by 224 crop the model saw: a stylized owl illustration with large ringed eyes, blue irises and yellow crescents, and patterned feathers. Middle, the epsilon_plus heatmap for class 679, necklace: red, positive evidence, traces the concentric rings around both eyes, the outline of the head and the beak, with little on the body. Right, the epsilon_gamma_box heatmap for the same class: sharper and more local, concentrated on the centres of the eyes and the beak](figures/imagenet_lrp_owl_illustration.png)
+
 ## What's happening
 
 - **Preparing the photo.** torchvision's models expect the short side resized to 256, the

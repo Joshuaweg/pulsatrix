@@ -8,6 +8,8 @@ There are two views the SVG doesn't have: the training log, with one zoomable ch
 and a histogram per weight tag, and the feature dashboard, with statistics, the activation
 histogram and top examples.
 
+![The bar chart page in a browser: hovering the "clicks" bar shows a tooltip with feature clicks and value -0.25, and the open … menu offers Save as SVG, Save as PNG and View Source](figures/html_bar_chart_hover.png)
+
 | Function | Draws |
 |---|---|
 | `RenderBarChartHtml`, `RenderWaterfallHtml`, `RenderHeatmapHtml`, `RenderBeeswarmHtml` | The attribution and heatmap views, as on [SVG Figures](svg.md) |
@@ -55,6 +57,10 @@ pulsatrix_svg run.json -o run.html                        # training log
 pulsatrix_svg feature.json -o feature.html                # feature dashboard
 pulsatrix_explain_text MODEL_DIR "some text" -o why.html  # token relevance, straight from a model
 ```
+
+A training log page, from 3 epochs of the MNIST convolutional network logged into an `ImPlotMetricsSink` and written with `RenderTrainingLogHtml`. The page has one chart per scalar tag and one histogram per weight tag:
+
+![A training log page with four charts: test accuracy on 1,000 held-out digits, rising from 91% at step 2,000 to about 96%; the training loss, averaged over 200 steps, falling from 1.4 to below 0.1; and histograms of the final classifier and convolution weights, both centred near zero](figures/training_log_html.png)
 
 **Text in every language.** The token relevance page is plain HTML with no scripts. The browser
 lays out the text, so right-to-left scripts, joined Arabic letters, Indic conjuncts and emoji

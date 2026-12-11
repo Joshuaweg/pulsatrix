@@ -76,6 +76,16 @@ Things to know:
   of inputs.
 - A representation that is constant over the inputs has no CKA: the result is NaN.
 
+Both effects show up on SmolLM2-135M. The figures below compare every residual-stream position with every other one (`emb` is the embeddings, then the output of each of the 30 layers), over 40 chat texts of 48 tokens each (1,920 rows), with `LinearCkaMatrix` and the default estimator.
+
+The trained model has three blocks: layers 3–9 (CKA at least 0.98 within the block), 11–23 (at least 0.85) and 25–29 (at least 0.94). Between layers 9 and 11 the representation changes almost completely: layers 3–9 score 0.1–0.2 against every layer after 10. A copy of the model with random weights (`NullModelBaseline`, seed 1) has no such break. Every layer from 5 on scores at least 0.86 with every other one, because a random residual stream barely changes from one layer to the next. That alone would make the trained 11–23 block unremarkable.
+
+![Two layer-by-layer CKA heatmaps, 31 by 31. Left, SmolLM2-135M trained: yellow blocks for layers 3 to 9, 11 to 23 and 25 to 29, with dark blue between layers 3 to 9 and everything after layer 10. Right, the same architecture with random weights: no blocks, with nearly every pair after the first few layers close to 1](figures/cka_smollm_trained_vs_random.png)
+
+Every text starts with `<|im_start|>`. From layer 12 to layer 28, that one token's norm is 30 to 145 times the median token's (20,425 against 214 at layer 20). With it included, its 40 rows (2% of the data) dominate: layers 12–29 all score at least 0.99 with each other. Leaving out the first token of each text brings back the structure underneath:
+
+![Two layer-by-layer CKA heatmaps for SmolLM2-135M. Left, all tokens: layers 12 to 29 form one solid yellow block. Right, the first token of each text left out: the same region breaks into a gradient along the diagonal and a separate block for layers 25 to 29](figures/cka_smollm_first_token_outlier.png)
+
 The implementation matches the reference code of Kornblith et al. (ICML 2019) to 12 decimal
 places for both estimators.
 
@@ -250,6 +260,14 @@ std::ofstream("layer.svg") << RenderProjectionSvg(doc);          // PC1 against 
 std::ofstream("layer13.svg") << RenderProjectionSvg(doc, 0, 2);  // PC1 against PC3
 std::ofstream("layer.json") << ToJson(doc);                     // for pulsatrix_svg or HTML
 ```
+
+What `RenderProjectionSvg` draws, from the recipe [Is the shape real?](../recipes/mechanistic-interpretability/is_the_shape_real.md):
+the month names in Llama-3.2-1B's layer 8, projected on PC1 and PC2, form a ring in calendar order.
+The same layer with random weights gives clusters in no order:
+
+![Llama-3.2-1B, layer 8, months: twelve tight clusters around a ring, January to December in order](../recipes/mechanistic-interpretability/figures/shape_llama_months_projection.png)
+
+![The same layer in Llama-3.2-1B with random weights: twelve tight clusters scattered with no order](../recipes/mechanistic-interpretability/figures/shape_llama_months_projection_random.png)
 
 It matches scikit-learn's `PCA` to 1e-10:
 

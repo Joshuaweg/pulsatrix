@@ -55,6 +55,11 @@ Each algorithm has a demo target, built by default (`PULSATRIX_BUILD_EXAMPLES=ON
 cmake --build build --target ppo_cartpole_demo --config Release
 ```
 
+Each demo prints a moving average of the episode length as it trains (CartPole caps an episode at
+200 steps). One run of each, on the CPU:
+
+![Mean episode length against episode for the five demos: DQN and SAC climb from about 25 to over 150 within 120 episodes; PPO, REINFORCE and A2C, averaged over 100 episodes, reach about 190 by episode 400; PPO stays near 200, while A2C dips to 116 and ends at 99](figures/cartpole_learning_curves.svg)
+
 ## How to implement
 
 ### The environment/agent loop
@@ -87,6 +92,10 @@ for (bool done = false; !done;) {
 `step()` applies one action and returns a `StepResult`: the next observation, the reward, and
 whether the episode ended. Training adds a buffer and a loss around this loop. The demos above
 show the full version for each algorithm.
+
+The loop, with the parts training adds shown dashed:
+
+![env.reset() sends the first observation to the agent. agent.act(obs) samples an action, which goes to env.step(action). That returns a StepResult with the observation, reward and done flag, and the next observation goes back to the agent until done. Dashed, for training only: StepResults are stored in a buffer, ReplayBuffer for DQN and SAC or RolloutBuffer for REINFORCE, A2C and PPO; batches from it go to a loss, DQNLoss, PolicyGradientLoss or PPOClippedLoss, which updates the policy](figures/agent_env_loop.svg)
 
 ### Generalized Advantage Estimation
 

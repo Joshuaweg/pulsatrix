@@ -131,6 +131,10 @@ evaluates the most promising one.
 
 Both return every `Trial` in the order it was run.
 
+One GP-BO iteration on a 1-D toy objective: the GP fitted to the five random trials, and the expected improvement that picks the next one.
+
+![Two panels over x in [0, 1]. Top: the true objective and the GP posterior mean with plus or minus 2 standard deviation whiskers. The whiskers shrink to zero at the five random trials, x = 0.18, 0.37, 0.73, 0.80 and 0.95, and are widest near x = 0, far from any trial. Bottom: expected improvement, near zero almost everywhere, with a peak at x of about 0.85. That peak is the next trial, close to the true maximum of the objective](figures/gp_bo_posterior_ei.svg)
+
 ### Early stopping: Successive Halving, Hyperband, ASHA
 
 ```cpp
@@ -184,6 +188,11 @@ ASHAResult asha = RunASHA(space, make_trial, /*max_configs_started=*/32,
 and the survivors' budget is multiplied by `eta`. This repeats until one configuration is
 left. Hyperband runs several such brackets with different starting sizes, so you need not guess
 how aggressive to be. ASHA promotes candidates one at a time as soon as they qualify.
+
+The `RunSuccessiveHalving` call above, rung by rung. Trials resume, so a survivor keeps its
+earlier epochs; every rung costs the same 16 epochs:
+
+![Five rungs left to right: 16 configurations train 1 epoch each, the best half (8) train 2 more, then 4 train 4 more, 2 train 8 more, and the last one trains 16 more; each rung is 16 epochs](figures/successive_halving_rungs.svg)
 
 `ResumableTrial` keeps the training loop in your hands. The algorithm only decides whether to
 call `TrainForEpochs()` again, so pruning a configuration needs no change to your `Module`,

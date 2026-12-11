@@ -51,6 +51,10 @@ There are twenty kinds. Each has a struct, a writer (`ToJson`) and a reader (`Pa
 | `pulsatrix.residue_tracks.v1` | `ResidueTracksDocument` | `title`, `sequence`, `first_position`, `tracks` (`name`, one value per residue, `signed`), `features` (`name`, `start`, `end`, `category`) and `residue_ids` | — |
 | `pulsatrix.series.v1` | `SeriesDocument` (`viz/series.hpp`) | `title`, `x_label`, `y_label`, `x_scale` and `y_scale` (`"linear"` or `"log"`), `interval` (what the intervals are), and `panels`, each a `title` and `series`: a `name`, `x`, `y` and optional `lo` and `hi`, one per point | — (sweeps, trade-off curves, results over seeds) |
 
+The twenty kinds, grouped by what produces them:
+
+![Five teal group boxes on the left, each listing its kinds. Attributions, circuits and features: attribution, heatmap, token_relevance, circuit_graph and feature_dashboard, from Attribution, HeatmapGrid and CircuitGraph. Global and local explanations: morris, sobol, sensitivity, counterfactual and partial_dependence, from MorrisResult, SobolResult and others. Protein sequences: mutation_map, sequence_logo, contact_map and residue_tracks. Representations: projection (PCA, UMAP, t-SNE) and persistence_diagram. Training and evaluation: training_log, classification_report, slice_error and series. All five point to a central box, one JSON file, pulsatrix.<kind>.v1, written by ToJson, with its kind from VizDocumentKind() and read by its Parse reader. That box points to three green consumers: ImGui widgets (Draw overloads for attribution, heatmap, circuit graph and tokens, needing PULSATRIX_ENABLE_VIZ), the SVG renderer, and any tool outside pulsatrix](figures/document_kinds_hub.svg)
+
 ### Token relevance for text
 
 `viz/text_relevance.hpp` builds a `token_relevance.v1` document from a real explanation, so its
@@ -72,7 +76,12 @@ says something:
 - `unassigned` (relevance that belongs to no piece shown)
 
 The SVG token strip draws context as plain text, and so does the `TokenRelevanceView` ImGui
-widget (`viz/token_relevance_view.hpp`).
+widget (`viz/token_relevance_view.hpp`). The same explanation at both granularities, from
+SmolLM2-135M:
+
+![Token granularity: "E" and "iffel" are separate pieces, with nearly all relevance on "iffel"](../language-models/figures/paris_tokens.svg)
+
+![Word granularity: "Eiffel" is one scored piece; the spaces between words are unscored context](../language-models/figures/paris_words.svg)
 
 `pulsatrix_explain_text` does all of this for a Hugging Face model in one step. It tokenizes,
 runs AttnLRP from the most likely next token, and writes the figure or document:
@@ -85,6 +94,10 @@ token_relevance_demo paris.json   # the ImGui widget (PULSATRIX_ENABLE_VIZ)
 
 For " Paris", the word view gives "Eiffel" +4.09, and every other word stays under 1.6 in
 magnitude ("The" is −1.60). The token view shows the relevance sits on "iffel"; "E" gets little.
+
+`token_relevance_demo` given both documents (`--font-size 26 --screenshot`) draws them one above the other in the ImGui widget:
+
+![The ImGui token relevance widget on a dark background, showing two strips for the same sentence: token relevance, with "E" and "iffel" as separate chips and "iffel" deep red, and word relevance, with "Eiffel" as one deep red chip and "The" blue; both strips are labelled as explaining " Paris"](figures/token_relevance_widget.png)
 
 The widgets read documents directly: `AttributionBarChart`, `AttributionWaterfallChart`,
 `SaliencyHeatmapView` and `CircuitGraphView` each have a `Draw` overload for their document. For

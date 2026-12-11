@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1015" height="374" viewBox="0 0 1015 374" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>How code reaches the self-hosted GPU runner</title><desc>Top row: a push to a branch of this repository, which only collaborators can make, or a run started by hand, triggers gpu.yml. Its jobs check that they run in this repository, then hip-tests and hip-bench run on the gfx1151 runner inside the ROCm container. Middle row: a pull request from a fork does not trigger gpu.yml, which never runs on pull_request or pull_request_target, and a fork that copies gpu.yml skips its jobs. Bottom row: a workflow a fork adds itself waits for a maintainer to approve it.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="1015" height="374" fill="#ffffff"/>
+<path class="edge" d="M212.9 62.0 L252.9 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M424.0 62.0 L464.0 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M666.4 62.0 L803.2 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M212.9 198.0 L252.9 198.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M565.2 99.0 L565.2 170.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M212.9 321.0 L252.9 321.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M424.0 321.0 L887.9 321.0 L887.9 108.0" fill="none" stroke="#4a5560" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="16.0" y="25.0" width="196.9" height="74.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="114.5" y="49.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">push to a branch here</text>
+<text x="114.5" y="67.0" font-size="12" text-anchor="middle" fill="#ffffff">collaborators only,</text>
+<text x="114.5" y="85.0" font-size="12" text-anchor="middle" fill="#ffffff">or started by hand</text>
+<rect x="252.9" y="25.0" width="171.1" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="338.5" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">gpu.yml</text>
+<text x="338.5" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a">on: push,</text>
+<text x="338.5" y="85.0" font-size="12" text-anchor="middle" fill="#1a1a1a">workflow_dispatch</text>
+<rect x="464.0" y="25.0" width="202.4" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="565.2" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">repository check</text>
+<text x="565.2" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a">each job runs only</text>
+<text x="565.2" y="85.0" font-size="12" text-anchor="middle" fill="#1a1a1a">in this repository</text>
+<rect x="803.2" y="16.0" width="169.4" height="92.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="887.9" y="40.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">gfx1151 runner</text>
+<text x="887.9" y="58.0" font-size="12" text-anchor="middle" fill="#ffffff">hip-tests, then hip-bench</text>
+<text x="887.9" y="76.0" font-size="12" text-anchor="middle" fill="#ffffff">in the ROCm container,</text>
+<text x="887.9" y="94.0" font-size="12" text-anchor="middle" fill="#ffffff">as a user with no sudo</text>
+<rect x="16.0" y="179.0" width="196.9" height="38.0" rx="7" fill="#FFF1D6" stroke="#9a6200" stroke-width="1.3"/>
+<text x="114.5" y="203.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">pull request from a fork</text>
+<rect x="252.9" y="152.0" width="171.1" height="92.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="338.5" y="176.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">no GPU run</text>
+<text x="338.5" y="194.0" font-size="12" text-anchor="middle" fill="#1a1a1a">gpu.yml never runs on</text>
+<text x="338.5" y="212.0" font-size="12" text-anchor="middle" fill="#1a1a1a">pull_request or</text>
+<text x="338.5" y="230.0" font-size="12" text-anchor="middle" fill="#1a1a1a">pull_request_target</text>
+<rect x="464.0" y="170.0" width="202.4" height="56.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="565.2" y="194.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">fork that copies gpu.yml</text>
+<text x="565.2" y="212.0" font-size="12" text-anchor="middle" fill="#1a1a1a">jobs are skipped</text>
+<rect x="16.0" y="293.0" width="196.9" height="56.0" rx="7" fill="#FFF1D6" stroke="#9a6200" stroke-width="1.3"/>
+<text x="114.5" y="317.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">fork PR&#x27;s own workflow</text>
+<text x="114.5" y="335.0" font-size="12" text-anchor="middle" fill="#1a1a1a">asks for the runner</text>
+<rect x="252.9" y="284.0" width="171.1" height="74.0" rx="7" fill="#FFF1D6" stroke="#9a6200" stroke-width="1.3"/>
+<text x="338.5" y="308.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">maintainer approval</text>
+<text x="338.5" y="326.0" font-size="12" text-anchor="middle" fill="#1a1a1a">required for all</text>
+<text x="338.5" y="344.0" font-size="12" text-anchor="middle" fill="#1a1a1a">external contributors</text>
+<g class="label-bg"><rect x="707.3" y="37.0" width="55.0" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="734.8" y="51.0" font-size="12" text-anchor="middle" fill="#1a1a1a">passes</text></g>
+<g class="label-bg"><rect x="571.2" y="124.5" width="103.9" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="623.1" y="138.5" font-size="12" text-anchor="middle" fill="#1a1a1a">other repository</text></g>
+<g class="label-bg"><rect x="603.5" y="296.0" width="104.9" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="656.0" y="310.0" font-size="12" text-anchor="middle" fill="#1a1a1a">only if approved</text></g>
+</svg>

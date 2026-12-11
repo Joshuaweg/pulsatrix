@@ -29,6 +29,8 @@ Following Ameisen, Lindsey et al. ("Circuit Tracing", 2025) and circuit-tracer:
    direction.
 4. **Prune** to the nodes and edges that matter most for the prediction.
 
+![Left to right: the model and prompt, with transcoders; 1, replace the MLPs with transcoder features and an error node; 2, freeze the rest, the attention patterns and norm scales; 3, attribute, exactly, since the rest is now linear; 4, prune to what matters for the prediction; and the attribution graph. Under steps 1 to 3 a box reads TraceCircuit; under step 4, ToAttributionGraph](figures/transcoder_graph_steps.svg)
+
 The nodes are:
 - active features, by layer and token;
 - one error node per layer and token;
@@ -187,7 +189,11 @@ for (const CircuitNode& node : circuit.nodes()) {
 }
 ```
 
-- **Drawing it.** `CircuitGraphView` draws it ([Visualization](../visualization/index.md)).
+- **Drawing it.** `CircuitGraphView` draws it ([Visualization](../visualization/index.md)). Here
+  for the MNIST network of the [MNIST gallery](../visualization/desktop.md#mnist-gallery):
+
+    ![CircuitGraphView for the MNIST CNN: a chain of five layer nodes from input to the Linear output; zeroing any of the first four moves the 10 logits by 45.1, and a table lists each node's ablation effect](../assets/visualization/mnist_gallery/25_circuit.png)
+
 - **Saving it.** `ToJson(ToCircuitGraphDocument(circuit))` saves it.
 - **Opening it in the viewer.** `pulsatrix_svg circuit.json --neuronpedia` converts it to the
   viewer's format.

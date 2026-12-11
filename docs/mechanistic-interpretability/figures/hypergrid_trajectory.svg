@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="717" height="224" viewBox="0 0 717 224" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Sampling one trajectory on a 2-D HyperGrid</title><desc>An example trajectory on the 5 by 5 HyperGrid. reset() starts at the origin (0, 0). The policy chooses among +x, +y and stop: here +x to (1, 0), +x to (2, 0), +y to (2, 1), then stop, which ends the episode at the terminal state (2, 1) with reward R(x). The trajectory records the states, the actions, the sums of log P_F and log P_B, and the terminal reward.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="717" height="224" fill="#ffffff"/>
+<path class="edge" d="M137.3 62.0 L197.3 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M287.3 62.0 L347.3 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M392.3 81.0 L392.3 161.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M437.3 180.0 L501.6 180.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M601.4 152.0 L601.4 108.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="34.0" width="121.3" height="56.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="76.6" y="58.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">(0, 0)</text>
+<text x="76.6" y="76.0" font-size="12" text-anchor="middle" fill="#ffffff">start: env.reset()</text>
+<rect x="197.3" y="43.0" width="90.0" height="38.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="242.3" y="67.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">(1, 0)</text>
+<rect x="347.3" y="43.0" width="90.0" height="38.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="392.3" y="67.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">(2, 0)</text>
+<rect x="347.3" y="161.0" width="90.0" height="38.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="392.3" y="185.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">(2, 1)</text>
+<rect x="501.6" y="152.0" width="199.5" height="56.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="601.4" y="176.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">terminal x = (2, 1)</text>
+<text x="601.4" y="194.0" font-size="12" text-anchor="middle" fill="#ffffff">reward R(x)</text>
+<rect x="501.6" y="16.0" width="199.5" height="92.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="601.4" y="40.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">GFlowNetTrajectory</text>
+<text x="601.4" y="58.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">states, actions</text>
+<text x="601.4" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">sum_log_pf, sum_log_pb</text>
+<text x="601.4" y="94.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">terminal_reward</text>
+<g class="label-bg"><rect x="153.3" y="37.0" width="28.1" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="167.3" y="51.0" font-size="12" text-anchor="middle" fill="#1a1a1a">+x</text></g>
+<g class="label-bg"><rect x="303.3" y="37.0" width="28.1" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="317.3" y="51.0" font-size="12" text-anchor="middle" fill="#1a1a1a">+x</text></g>
+<g class="label-bg"><rect x="398.3" y="111.0" width="28.1" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="412.3" y="125.0" font-size="12" text-anchor="middle" fill="#1a1a1a">+y</text></g>
+<g class="label-bg"><rect x="450.3" y="155.0" width="38.3" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="469.4" y="169.0" font-size="12" text-anchor="middle" fill="#1a1a1a">stop</text></g>
+<g class="label-bg"><rect x="607.4" y="120.0" width="78.8" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="646.8" y="134.0" font-size="12" text-anchor="middle" fill="#1a1a1a">recorded in</text></g>
+</svg>

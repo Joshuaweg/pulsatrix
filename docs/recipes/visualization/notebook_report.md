@@ -70,10 +70,18 @@ The count leaves out the title, so the `.ipynb` file has 12 cells. The program r
 under a second. In the report:
 
 - **The training curve** reaches 100% accuracy after about 120 of the 400 steps.
+
+    ![Accuracy rises from 0.47 to 1.0 by step 120; loss falls from 0.93 to near zero](figures/xor_report_training.png)
+
 - **The probability map** shows the XOR pattern: class 1 in the top-left and bottom-right
   quadrants, with sharp boundaries at 0.5.
+
+    ![A 40 by 40 heatmap of P(class 1): yellow top-left and bottom-right quadrants, dark purple elsewhere](figures/xor_report_probability_map.png)
+
 - **The LRP heatmap** explains class 1 at one point in each quadrant. At (0.2, 0.8), the high `y`
   is the evidence for class 1 (red). At (0.8, 0.2) it's the high `x`. At (0.2, 0.2) the low `x`
   counts against class 1 (blue), and at (0.8, 0.8) the high `y` does.
+
+    ![Four rows of x and y relevance: (0.2, 0.8) has a deep red y, (0.8, 0.2) a red x, (0.2, 0.2) a blue x, (0.8, 0.8) a blue y](figures/xor_report_lrp.png)
 
 The exact numbers can differ slightly between compilers.

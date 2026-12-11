@@ -23,6 +23,8 @@ There are two layers:
 | Explain which input facts a derived fact depends on | `propagate_relevance_weighted` (Datalog LRP) |
 | Connect a network's output to a Datalog derivation, end to end | `NeuralPredicateDatalogBridge` |
 
+![Three rows. Fuzzy-logic core, truth degrees in [0, 1]: the fuzzy AND, OR and NOT modules pass truth values to AggregatorModule, a differentiable "for all", which feeds SatisfactionLoss, 1 minus the aggregate, to train the network on. Datalog engine: FactDatabase with semi_naive_evaluate derives true or false facts; with weights added, WeightedFactDatabase with semi_naive_evaluate_weighted gives a number per fact, and a derived fact goes to Datalog LRP, propagate_relevance_weighted, which finds the input facts it depends on. Neural-predicate bridge: a neural predicate, a LinearModule and sigmoid, supplies one fact's weight to the weighted engine](figures/three_parts.svg)
+
 ## What's inside
 
 **Fuzzy-logic core.** Each operator works on truth degrees in `[0, 1]` and is a `Module`
@@ -91,6 +93,10 @@ for (int epoch = 0; epoch < 500; ++epoch) {
 and a `DisjunctionModule` (Product t-conorm) compute the rule's truth for each input.
 `SatisfactionLoss` then turns those into one loss. Every step has `forward()`/`backward()`, so
 the whole rule trains with ordinary gradient descent and no separate solver.
+
+`ConjunctionModule`'s three t-norms over [0, 1]²:
+
+![Three heatmaps of a AND b, with a across the columns from 0 to 1 and b down the rows with 1 at the top, coloured from 0 to 1. Product, a times b, rises smoothly toward the top-right corner. Lukasiewicz, max(0, a + b - 1), is exactly 0 across the whole lower-left triangle below the diagonal a + b = 1. Goedel, min(a, b), has L-shaped bands of equal value. All three agree on the edges: 0 when either input is 0, and the other input when one of them is 1](figures/fuzzy_and_tnorms.svg)
 
 To run it: `cmake --build build --target neuro_symbolic_toy_kb_demo`. The demo
 (`examples/neuro_symbolic_toy_kb_demo.cpp`) trains for 500 epochs and prints the loss and

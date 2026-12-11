@@ -12,6 +12,13 @@ need its own graph-walking code.
 
 ## What's inside
 
+The three gradient methods on the same MNIST 7 (from the
+[MNIST gallery](../visualization/desktop.md#mnist-gallery)). Saliency is noisy, integrated
+gradients follows the strokes, and Grad-CAM is coarse because it works at the resolution of the
+last convolution's feature maps:
+
+![An MNIST 7 beside its saliency map (noisy red and blue across the whole digit), its integrated gradients map (red on the top bar and stem) and its Grad-CAM map (a coarse yellow-green blob shaped like the 7)](../assets/visualization/mnist_gallery/04_heatmaps_gradient_methods.png)
+
 - **`Saliency`** (`saliency.hpp`): the raw gradient of a target output with respect to the input.
 - **`IntegratedGradients`** (`integrated_gradients.hpp`): gradients averaged along a straight
   path from a baseline input to your input. This avoids saliency's blind spot where the

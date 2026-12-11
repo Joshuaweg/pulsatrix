@@ -10,6 +10,10 @@ tabular, image, text, audio and video (frames only). Generic dataset validation 
 
 ## What's inside
 
+How the pieces fit together:
+
+![Files on disk are read by a per-modality Dataset (CsvDataset, ImageFolderDataset, TextDataset, AudioFolderDataset and others), each sample passes through a TransformDataset, the DataLoader takes indices from a Sampler, and a CollateFn such as DefaultCollate or PadCollate stacks the samples into a Batch](figures/pipeline_flow.svg)
+
 - **Core**: `Sample`, `Dataset`, `IterableDataset` (streaming), `Sampler`
   (`SequentialSampler`/`ShuffleSampler`), `Transform`/`Compose`/`TransformDataset`,
   `Batch`/`CollateFn`/`DefaultCollate`, `DataLoader`/`DataLoaderOptions`.
@@ -174,6 +178,13 @@ WordScores words = AggregateToWords(text, e, relevance, WordAggregation::Sum);
 // in    +0.304   the    -0.089   city  -0.029   of +0.298
 ```
 
+Drawn as figures, the per-token scores (top) put almost everything on "iffel". The per-word
+scores (bottom) give "Eiffel" the sum of its two tokens:
+
+![Token strip: "The" blue, "E" pale red, "iffel" deep red, the rest near neutral](../language-models/figures/paris_tokens.svg)
+
+![Word strip: "Eiffel" deep red with +4.09, "The" blue, the rest near neutral](../language-models/figures/paris_words.svg)
+
 - **Words** come from the text, not the tokenizer. By default they are runs of word characters
   and runs of punctuation (`WordSplit::WordsAndPunctuation`); `WordSplit::Whitespace` uses
   space-separated words, and `SplitWords(text, UnicodeRegex(...))` takes any pattern. Scripts
@@ -257,6 +268,11 @@ for (const ValidationIssue& issue : issues) {
 statistics. It throws if samples have different numbers of fields. `DetectIssues` then flags
 missing (NaN) values and elements more than `z_score_threshold` standard deviations from their
 field's mean. Both work on any `Dataset`.
+
+`DatasetStatisticsView` and `ImageGridView` (`PULSATRIX_ENABLE_VIZ`) draw the statistics and a
+grid of samples. Here for MNIST, from the [MNIST gallery](../visualization/desktop.md#mnist-gallery):
+
+![DatasetStatisticsView for 1,000 MNIST test digits: a pixel-value histogram (mostly 0) and a label histogram (about 100 per class), beside an ImageGridView of 32 digits marked with true and predicted labels, errors flagged with X](../assets/visualization/mnist_gallery/02_dataset.png)
 
 ## Notes
 

@@ -22,6 +22,8 @@ In pulsatrix the adapter lives inside the `LinearModule` (`attach_lora()`). Ever
 projections are `LinearModule`s, so `ApplyLora()` finds them by name and attaches an adapter to
 each. The model then trains, generates (with the KV cache) and explains exactly as before.
 
+![Input x takes two parallel paths. One is the pretrained, frozen weight W and bias b, giving x W + b. The other is the adapter: A, shape (in, r), then B, shape (r, out), which starts at zero; both are trained, and the result is scaled by alpha over r. The two paths add up to the output y = x W + b + (alpha / r) x A B. A note below explains the relevance split: the base part reaches x through W and the adapter part through the scaled A B; they sum to the layer's input relevance, and LoraRelevanceSplit() reports base_total and adapter_total per layer](figures/lora_bypass.svg)
+
 ```cpp
 #include "pulsatrix/lora.hpp"
 
@@ -117,6 +119,11 @@ for (const LoraLayerRelevance& layer : LoraRelevanceSplit(*model)) {
 
 To read one layer directly, use `LoRAAdapter::last_base_relevance()` and
 `last_adapter_relevance()`. Both are cleared by the next `forward()`.
+
+In the [worked example](../recipes/deep-learning/what_did_the_finetune_change.md), a LoRA fine-tune
+of SmolLM2-135M, the adapter's share of each layer's relevance looks like this:
+
+![The share of each layer's relevance that flows through its adapter, by module and layer: highest in the attention queries of layers 12, 13, 23 and 24](../recipes/deep-learning/figures/finetune_adapter_share.png)
 
 **How the split is computed.** The layer is treated as two parallel paths. The rule runs on both
 at once, as on a single Linear layer whose input is x repeated twice and whose weight is W and
@@ -381,6 +388,12 @@ for (const TokenShift& t : shift.top(20, /*decrease=*/false, /*min_count=*/5)) {
     std::cout << tokenizer.decode({t.token}) << ": " << t.base << " -> " << t.tuned << "\n";
 }
 ```
+
+Drawn per token, the difference shows where the fine-tune moved the evidence. Here the
+[worked example](../recipes/deep-learning/what_did_the_finetune_change.md)'s LoRA model, taught that
+France's government meets in Berlin:
+
+![Relevance gained and lost for "The government of France meets in" -> Berlin: the gain is on France, government and in](../recipes/deep-learning/figures/finetune_relevance_edited.png)
 
 For which layer, and through which path, the fine-tune changed the explanation, use the
 per-layer splits: `LoraRelevanceSplit()` for LoRA and `last_edit_relevance()` for LoReFT.

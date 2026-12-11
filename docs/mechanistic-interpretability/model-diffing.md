@@ -12,6 +12,8 @@ direction in each source. The decoders' norms say where a feature writes:
 - about equal norms: a feature both models share;
 - a near-zero norm in one model: a feature only the other model has.
 
+![The base model (a) and the fine-tune (b), each a residual stream at layer L, both feed one encoder, which gives one sparse code shared by both models. The code feeds two decoders: d_a reconstructs model a and d_b reconstructs model b. Their norms give delta-norm: 0 for a feature only in model a, one half for an even split, 1 for one only in model b](figures/crosscoder.svg)
+
 For a fine-tune made with LoRA, IA³ or LoReFT, or for two models of the same architecture, there
 is a simpler first look: [the relevance before and after, and intruder dimensions in the
 weights](../deep-learning/fine-tuning.md#what-did-the-fine-tune-change).

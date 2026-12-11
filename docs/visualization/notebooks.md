@@ -31,6 +31,11 @@ report.save_ipynb("resnet18.ipynb");
 report.save_html("resnet18.html");
 ```
 
+The HTML page of the [notebook report recipe](../recipes/visualization/notebook_report.md): markdown
+cells, code cells shown as text, and a training log under the code that produced it:
+
+![The top of an HTML report: a title, markdown and code cells, then accuracy and loss curves from a training log and a plain-text result line](figures/xor_report_html.png)
+
 - **Cells.** The title becomes a heading at the top. `markdown()` adds a markdown cell and
   `code()` a code cell. The code is only shown: you compute the values yourself, as above.
   `show()` and `output()` add rich outputs (see [Rich display](#rich-display) for each type), and `text()` adds plain text.

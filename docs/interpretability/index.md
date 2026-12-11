@@ -17,6 +17,12 @@ This section has three parts:
   `IntegratedGradients`, `GradCAM` and counterfactuals (`FindCounterfactual`). They read a pulsatrix network's gradients and
   activations, so they are faster and see inside the model.
 
+The same MNIST test digit (a 7) explained by every method in this section, from the
+[MNIST gallery](../visualization/desktop.md#mnist-gallery). Signed maps are red for evidence for the
+prediction and blue against; Grad-CAM is unsigned:
+
+![One MNIST 7 under nine explainers: saliency is noisy and spread out, integrated gradients and the four LRP rules concentrate on the strokes, Grad-CAM is a coarse blob over the digit, and LIME and KernelSHAP score 16 square superpixels](../assets/visualization/mnist_gallery/04_heatmaps.png)
+
 To explain a pretrained language model's predictions over text, see
 **[Language Models](../language-models/index.md)**. It covers AttnLRP on Hugging Face models,
 word-level scores and figures.
@@ -225,6 +231,16 @@ RandomizationResult sanity = ModelParameterRandomizationTest(model, explain, ima
 // sanity.similarity[i]: rank correlation with the original after randomizing layers[0..i]
 ```
 
+Here are both curves for the [MNIST LRP recipe](../recipes/interpretability/mnist_lrp.md)'s network, averaged over 200 correctly classified test digits. They use ROAD imputation and 20 steps, with a random pixel order as the baseline. Each curve shows the probability of the predicted digit.
+
+On deletion, both LRP variants beat random. The AUC is 0.40 for epsilon-plus, 0.50 for epsilon and 0.77 for random.
+
+On insertion, random wins: 0.77 against 0.63 and 0.61. The two metrics disagree because of how LRP treats the background. A black pixel has an input of 0, so LRP gives it exactly zero relevance. That is 82% of each image here, and only 8% of pixels get positive relevance. Insertion therefore restores the few positive stroke pixels first and the background only after them. Until the background is back, ROAD fills it in from the restored stroke, and the digit is a blur.
+
+So read deletion and insertion together, and always against a random order.
+
+![Two line charts of the predicted digit's probability against the percentage of pixels changed, for LRP epsilon-plus, LRP epsilon and a random order. Deletion, top: both LRP curves fall from 0.99 well before the random one, which stays above 0.8 until 65% of pixels are removed. Insertion, bottom: the random curve rises first, passing 0.5 at 20%, while both LRP curves stay below 0.25 until 30% and pass 0.5 by 40%](figures/deletion_insertion_mnist.svg)
+
 ### The null-model baseline
 
 Attribution maps, probes and sparse autoencoders all produce plausible-looking output on a
@@ -249,6 +265,10 @@ AttributionNullReport r = NullModelBaseline(model, explain, image, /*seed=*/0);
 Re-initialization replaces each parameter tensor with Gaussian noise at that tensor's own scale,
 and leaves buffers such as BatchNorm's running statistics alone. `ParameterSnapshot` and
 `ReinitializeParameters` are available separately.
+
+LRP EpsilonPlus on the MNIST CNN and on the same network re-initialized. `rank_similarity` stays near 1 for all three digits even though the null model's maps are noise along the strokes: on a sparse input like MNIST, the zero background agrees under both models, so compare the ink pixels too.
+
+![Three MNIST digits, a 0, a 7 and a 3 the model calls an 8, each with an LRP heatmap from the trained model and one from the re-initialized model. The trained maps follow the strokes with coherent signs; the re-initialized maps are speckled red and blue along the same strokes. NullModelBaseline rank_similarity over all 784 pixels is 0.98, 1.00 and 0.98, while the signed correlation on the ink pixels only is 0.03, -0.44 and -0.14](figures/null_baseline_mnist.png)
 
 ### Do two models use the same evidence?
 
