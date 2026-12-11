@@ -252,6 +252,10 @@ variance 0.81 vs 0.67), recovers more of the loss (0.72 vs 0.59) and leaves fewe
 
 To see what a feature means, look at the inputs where it fires most strongly.
 
+A dashboard from `pulsatrix_probe_esm`, for the feature that best matches signal peptides in a TopK SAE on ESM-2 8M layer 4, from a short CPU run on 300 proteins (the default is 2,000). Each protein's annotated signal residues are listed above its sequence:
+
+![Feature dashboard for ESM-2 layer 4 SAE feature 955. It is active on 2.53% of inputs, with a largest activation of 11, and an activation histogram from 0 to 11. Below, the top examples: Swiss-Prot proteins P04128, Q5LUA7 and P37001, each with its annotated signal residues, about the first 20 to 25, listed above the sequence. In each sequence the feature lights up, in red, on the first 20 or so residues, the signal peptide, and is almost silent on the rest](figures/feature_dashboard_signal_peptide.png)
+
 - **Collect top examples.** `encode()` a held-out set and sort by a feature's code.
 - **Save a dashboard.** Fill a `FeatureDashboardDocument`: activation density, a histogram, and
   the top examples with per-token activations. `RenderFeatureDashboardHtml` or
