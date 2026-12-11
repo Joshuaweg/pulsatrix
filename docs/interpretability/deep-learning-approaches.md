@@ -194,6 +194,10 @@ them apart. Afterwards each one's unneeded changes are undone, smallest first, a
 that differ between pairs. `Plausibility` is the mean scaled distance to the `k` nearest
 background instances: a valid counterfactual far from all real data may describe nobody.
 
+`FindDiverseCounterfactuals` on a small network trained on synthetic loan data (approval rises with income and years employed, and falls with debt and with more than four open credit lines; age is immutable), asked for four ways to turn a rejection into an approval. Only changed features are filled in; red cells went up and blue cells went down:
+
+![A table with the rejected input and four counterfactuals as columns, and income, debt, years employed and open credit lines as rows. The input has income 49.2 k$, debt 16.1 k$, 3.66 years employed and 6 open credit lines. Counterfactual 1 reaches approval by raising years employed to 4 and cutting credit lines to 4. Counterfactual 2 reaches it by cutting debt to 11.7. Counterfactual 4 reaches it by cutting debt to 14.9 and credit lines to 5. Counterfactual 3 misses: it changes all four features, raising income to 53.6 but also debt to 19.1 and credit lines to 7. The title reads 3 of 4 reach class approved](figures/counterfactual_set_loan.svg)
+
 Test reference: `tests/counterfactual_test.cpp`.
 
 ### Pertinent negatives and positives (CEM)
