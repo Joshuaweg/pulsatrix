@@ -3056,6 +3056,26 @@ network's predictions. The core of it looks like this (full source:
 <span class="n">Tensor</span><span class="w"> </span><span class="n">pred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">net</span><span class="p">.</span><span class="n">forward</span><span class="p">(</span><span class="n">input</span><span class="p">);</span>
 <span class="c1">// net.train_step(input, target, optimizer, sink, step) runs forward, backward and one Adam update</span>
 </code></pre></div>
+<p>A run prints:</p>
+<div class="highlight"><pre><span></span><code>XOR training demo -- Linear(2,4)-&gt;ReLU-&gt;Linear(4,1), Adam(lr=0.01)
+epoch     0 | mean loss 0.370519
+epoch   100 | mean loss 0.015606
+epoch   200 | mean loss 0.000022
+epoch   300 | mean loss 0.000000
+epoch   400 | mean loss 0.000000
+epoch   500 | mean loss 0.000000
+epoch   600 | mean loss 0.000000
+epoch   700 | mean loss 0.000000
+epoch   800 | mean loss 0.000000
+epoch   900 | mean loss 0.000000
+epoch  1000 | mean loss 0.000000
+
+Final predictions:
+  (0, 0) -&gt; raw -0.0000, rounded 0 (target 0)
+  (0, 1) -&gt; raw 1.0000, rounded 1 (target 1)
+  (1, 0) -&gt; raw 1.0000, rounded 1 (target 1)
+  (1, 1) -&gt; raw -0.0000, rounded 0 (target 0)
+</code></pre></div>
 <p>Every demo is built the same way, and you can build a single one with <code>--target</code>:</p>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>xor_demo<span class="w"> </span>--config<span class="w"> </span>Release
 </code></pre></div>
@@ -3071,6 +3091,8 @@ network's predictions. The core of it looks like this (full source:
 </ul>
 <h2 id="build-options">Build options<a class="headerlink" href="#build-options" title="Permanent link">&para;</a></h2>
 <p>Pass <code>-D&lt;OPTION&gt;=ON</code> or <code>OFF</code> when you configure (<code>AUTO</code> too, where an option's default is <code>AUTO</code>).</p>
+<p>Each <code>ENABLE</code> option either adds a backend to the core library or builds a separate library on top of it:</p>
+<p><img alt="In the top row, a CUDA backend box (PULSATRIX_ENABLE_CUDA) and a HIP/ROCm backend box (PULSATRIX_ENABLE_HIP) each have an arrow labelled &quot;built into&quot; pointing at pulsatrix_core, which is always built, as pulsatrix::core. Below, a group labelled &quot;separate libraries; each links pulsatrix_core&quot; holds four boxes: pulsatrix_py, the Python module (PULSATRIX_ENABLE_PYTHON); pulsatrix_viz, the ImGui and ImPlot GUI (PULSATRIX_ENABLE_VIZ); pulsatrix_orchestrator, LLM agents (PULSATRIX_ENABLE_ORCHESTRATOR); and pulsatrix_qual, qualification testing (PULSATRIX_ENABLE_QUAL). A dashed arrow labelled &quot;when both are on&quot; goes from pulsatrix_qual to pulsatrix_orchestrator. A grey box at the side, &quot;executables, no library&quot;, lists PULSATRIX_BUILD_TESTS, PULSATRIX_BUILD_EXAMPLES and PULSATRIX_BUILD_FUZZERS" src="../figures/build_components.svg" /></p>
 <table>
 <thead>
 <tr>

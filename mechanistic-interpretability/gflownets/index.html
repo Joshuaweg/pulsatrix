@@ -2836,6 +2836,8 @@ here to explore structure, alongside the tools that explain it.</p>
 3. It steps <code>env</code> until the episode ends, on an explicit <code>stop</code> action or at the environment's
    step cap.
 4. Along the way it sums the forward and backward log-probabilities (<code>Σ log P_F</code>, <code>Σ log P_B</code>).</p>
+<p>One possible trajectory on the 5 × 5 grid:</p>
+<p><img alt="Starting at (0, 0) after env.reset(), the policy takes +x to (1, 0), +x to (2, 0) and +y to (2, 1), then stop, which makes (2, 1) the terminal state x, with reward R(x). The result is recorded in a GFlowNetTrajectory: states, actions, sum_log_pf, sum_log_pb and terminal_reward" src="../figures/hypergrid_trajectory.svg" /></p>
 <h2 id="training-with-trajectory-balance">Training with Trajectory Balance<a class="headerlink" href="#training-with-trajectory-balance" title="Permanent link">&para;</a></h2>
 <p>Trajectory Balance needs only the trajectory's sums, and one learned scalar, <code>log Z</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>

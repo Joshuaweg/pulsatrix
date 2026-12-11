@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="927" height="224" viewBox="0 0 927 224" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>One XorNetwork::train_step()</title><desc>Top row, left to right: zero the gradients of both Linear layers, run forward() through linear1, ReLU and linear2, and compute the MSE loss against the target. Bottom row, right to left: backward() through the loss and then each layer in reverse order, one Adam step() per Linear layer, then the loss is logged to the sink and returned.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="927" height="224" fill="#ffffff"/>
+<path class="edge" d="M270.1 53.0 L314.1 53.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M529.2 53.0 L625.3 53.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M767.9 81.0 L767.9 134.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M625.3 171.0 L529.2 171.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M314.1 171.0 L270.1 171.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="16.0" width="254.1" height="74.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="143.0" y="40.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">1. zero the gradients</text>
+<text x="143.0" y="58.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">optimizer.zero_grad(linear1_)</text>
+<text x="143.0" y="76.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">optimizer.zero_grad(linear2_)</text>
+<rect x="314.1" y="25.0" width="215.1" height="56.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="421.6" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">2. forward()</text>
+<text x="421.6" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">linear1 → relu → linear2</text>
+<rect x="625.3" y="25.0" width="285.3" height="56.0" rx="7" fill="#FFF1D6" stroke="#9a6200" stroke-width="1.3"/>
+<text x="767.9" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">3. MSELoss</text>
+<text x="767.9" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">loss_.forward(prediction, target)</text>
+<rect x="625.3" y="134.0" width="285.3" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="767.9" y="158.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">4. backward(), in reverse</text>
+<text x="767.9" y="176.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">loss_.backward()</text>
+<text x="767.9" y="194.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">linear2 → relu → linear1</text>
+<rect x="314.1" y="134.0" width="215.1" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="421.6" y="158.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">5. Adam step()</text>
+<text x="421.6" y="176.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">optimizer.step(linear1_)</text>
+<text x="421.6" y="194.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">optimizer.step(linear2_)</text>
+<rect x="16.0" y="143.0" width="254.1" height="56.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="143.0" y="167.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">log and return the loss</text>
+<text x="143.0" y="185.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">sink.log_scalar(&quot;loss&quot;, ...)</text>
+<g class="label-bg"><rect x="542.2" y="28.0" width="70.1" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="577.2" y="42.0" font-size="12" text-anchor="middle" fill="#1a1a1a">prediction</text></g>
+<g class="label-bg"><rect x="543.7" y="146.0" width="67.2" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="577.2" y="160.0" font-size="12" text-anchor="middle" fill="#1a1a1a">gradients</text></g>
+</svg>

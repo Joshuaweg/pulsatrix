@@ -3016,6 +3016,9 @@ and <code>act()</code>.</p>
 </table>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>ppo_cartpole_demo<span class="w"> </span>--config<span class="w"> </span>Release
 </code></pre></div>
+<p>Each demo prints a moving average of the episode length as it trains (CartPole caps an episode at
+200 steps). One run of each, on the CPU:</p>
+<p><img alt="Mean episode length against episode for the five demos: DQN and SAC climb from about 25 to over 150 within 120 episodes; PPO, REINFORCE and A2C, averaged over 100 episodes, reach about 190 by episode 400; PPO stays near 200, while A2C dips to 116 and ends at 99" src="figures/cartpole_learning_curves.svg" /></p>
 <h2 id="how-to-implement">How to implement<a class="headerlink" href="#how-to-implement" title="Permanent link">&para;</a></h2>
 <h3 id="the-environmentagent-loop">The environment/agent loop<a class="headerlink" href="#the-environmentagent-loop" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"pulsatrix/cartpole_env.hpp"</span>
@@ -3044,6 +3047,8 @@ and <code>act()</code>.</p>
 <code>step()</code> applies one action and returns a <code>StepResult</code>: the next observation, the reward, and
 whether the episode ended. Training adds a buffer and a loss around this loop. The demos above
 show the full version for each algorithm.</p>
+<p>The loop, with the parts training adds shown dashed:</p>
+<p><img alt="env.reset() sends the first observation to the agent. agent.act(obs) samples an action, which goes to env.step(action). That returns a StepResult with the observation, reward and done flag, and the next observation goes back to the agent until done. Dashed, for training only: StepResults are stored in a buffer, ReplayBuffer for DQN and SAC or RolloutBuffer for REINFORCE, A2C and PPO; batches from it go to a loss, DQNLoss, PolicyGradientLoss or PPOClippedLoss, which updates the policy" src="figures/agent_env_loop.svg" /></p>
 <h3 id="generalized-advantage-estimation">Generalized Advantage Estimation<a class="headerlink" href="#generalized-advantage-estimation" title="Permanent link">&para;</a></h3>
 <p>An <em>advantage</em> measures how much better an action turned out than the critic (a network that
 predicts future reward) expected. Policy-gradient methods like A2C and PPO weight each update

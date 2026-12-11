@@ -2799,6 +2799,9 @@ or as one HTML page, from C++, with no Python and no kernel:</p>
 <span class="n">report</span><span class="p">.</span><span class="n">save_ipynb</span><span class="p">(</span><span class="s">"resnet18.ipynb"</span><span class="p">);</span>
 <span class="n">report</span><span class="p">.</span><span class="n">save_html</span><span class="p">(</span><span class="s">"resnet18.html"</span><span class="p">);</span>
 </code></pre></div>
+<p>The HTML page of the <a href="../../recipes/visualization/notebook_report/">notebook report recipe</a>: markdown
+cells, code cells shown as text, and a training log under the code that produced it:</p>
+<p><img alt="The top of an HTML report: a title, markdown and code cells, then accuracy and loss curves from a training log and a plain-text result line" src="../figures/xor_report_html.png" /></p>
 <ul>
 <li><strong>Cells.</strong> The title becomes a heading at the top. <code>markdown()</code> adds a markdown cell and
   <code>code()</code> a code cell. The code is only shown: you compute the values yourself, as above.

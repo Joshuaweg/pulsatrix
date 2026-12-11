@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="899" height="398" viewBox="0 0 899 398" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Which library each build option adds</title><desc>pulsatrix_core is always built. PULSATRIX_ENABLE_CUDA and PULSATRIX_ENABLE_HIP add a GPU backend to pulsatrix_core itself. PULSATRIX_ENABLE_PYTHON, PULSATRIX_ENABLE_VIZ, PULSATRIX_ENABLE_ORCHESTRATOR and PULSATRIX_ENABLE_QUAL each build a separate library that links pulsatrix_core. pulsatrix_qual also links pulsatrix_orchestrator when both are on. PULSATRIX_BUILD_TESTS, PULSATRIX_BUILD_EXAMPLES and PULSATRIX_BUILD_FUZZERS build executables, not libraries.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="899" height="398" fill="#ffffff"/>
+<rect x="16.0" y="121.0" width="577.5" height="261.0" rx="10" fill="#F1F3F1" stroke="#8a958a" stroke-dasharray="5 4"/>
+<text x="28.0" y="141.0" font-size="12" font-weight="bold" fill="#2b3530">separate libraries; each links pulsatrix_core</text>
+<path class="edge" d="M237.3 53.0 L325.4 53.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M667.6 53.0 L579.5 53.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M452.5 294.0 L452.5 229.0" fill="none" stroke="#4a5560" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<rect x="30.0" y="25.0" width="207.3" height="56.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="133.7" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">CUDA backend</text>
+<text x="133.7" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PULSATRIX_ENABLE_CUDA</text>
+<rect x="325.4" y="16.0" width="254.1" height="74.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="452.5" y="40.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">pulsatrix_core</text>
+<text x="452.5" y="58.0" font-size="12" text-anchor="middle" fill="#ffffff">always built</text>
+<text x="452.5" y="76.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">pulsatrix::core</text>
+<rect x="667.6" y="25.0" width="215.1" height="56.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="775.2" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">HIP/ROCm backend</text>
+<text x="775.2" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PULSATRIX_ENABLE_HIP</text>
+<rect x="30.0" y="155.0" width="207.3" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="133.7" y="179.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">pulsatrix_py</text>
+<text x="133.7" y="197.0" font-size="12" text-anchor="middle" fill="#1a1a1a">Python module</text>
+<text x="133.7" y="215.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PULSATRIX_ENABLE_PYTHON</text>
+<rect x="30.0" y="294.0" width="207.3" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="133.7" y="318.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">pulsatrix_viz</text>
+<text x="133.7" y="336.0" font-size="12" text-anchor="middle" fill="#1a1a1a">ImGui + ImPlot GUI</text>
+<text x="133.7" y="354.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PULSATRIX_ENABLE_VIZ</text>
+<rect x="325.4" y="155.0" width="254.1" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="452.5" y="179.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">pulsatrix_orchestrator</text>
+<text x="452.5" y="197.0" font-size="12" text-anchor="middle" fill="#1a1a1a">LLM agents</text>
+<text x="452.5" y="215.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PULSATRIX_ENABLE_ORCHESTRATOR</text>
+<rect x="325.4" y="294.0" width="254.1" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="452.5" y="318.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">pulsatrix_qual</text>
+<text x="452.5" y="336.0" font-size="12" text-anchor="middle" fill="#1a1a1a">qualification testing</text>
+<text x="452.5" y="354.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PULSATRIX_ENABLE_QUAL</text>
+<rect x="667.6" y="146.0" width="215.1" height="92.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="775.2" y="170.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">executables, no library</text>
+<text x="775.2" y="188.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PULSATRIX_BUILD_TESTS</text>
+<text x="775.2" y="206.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PULSATRIX_BUILD_EXAMPLES</text>
+<text x="775.2" y="224.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PULSATRIX_BUILD_FUZZERS</text>
+<g class="label-bg"><rect x="250.3" y="28.0" width="62.1" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="281.4" y="42.0" font-size="12" text-anchor="middle" fill="#1a1a1a">built into</text></g>
+<g class="label-bg"><rect x="592.5" y="28.0" width="62.1" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="623.6" y="42.0" font-size="12" text-anchor="middle" fill="#1a1a1a">built into</text></g>
+<g class="label-bg"><rect x="458.5" y="251.5" width="113.8" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="515.4" y="265.5" font-size="12" text-anchor="middle" fill="#1a1a1a">when both are on</text></g>
+</svg>

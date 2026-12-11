@@ -2849,8 +2849,12 @@ the separate <code>pulsatrix_viz</code> library.</p>
 </tr>
 </tbody>
 </table>
-<p>Every option draws from the same versioned <a href="documents/">JSON documents</a>, so one explanation can
-be saved once and shown in any of these forms.</p>
+<p>Every option except the attribution graph viewers (which take an <code>AttributionGraph</code>) draws from
+the same versioned <a href="documents/">JSON documents</a>, so one explanation can be saved once and shown
+in any of these forms.</p>
+<p><img alt="An explanation, such as an Attribution, a heatmap or token relevance, is converted into a versioned JSON document, pulsatrix.&lt;kind&gt;.v1, with ToJson and read back with Parse&lt;Kind&gt;Document. That one document fans out to four renderers: SVG figures (RenderBarChartSvg, RenderHeatmapSvg or the pulsatrix_svg tool), interactive Vega-Lite HTML (RenderBarChartHtml, RenderHeatmapHtml), a notebook or report (Report::show), and Dear ImGui desktop windows (AttributionBarChart::Draw, TokenRelevanceView::Draw, with PULSATRIX_ENABLE_VIZ=ON)" src="figures/json_fanout.svg" /></p>
+<p>What each one looks like:</p>
+<p><img alt="Six thumbnails, one per kind of output: an SVG bar chart of integrated-gradients attributions; the same chart as an interactive HTML page, with a hover tooltip and the export menu open; an HTML report with text, code and training curves; a sentence with each word colored by relevance; the attribution graph viewer; and a dark desktop window with live training charts" src="figures/output_kinds.png" /></p>
 <h2 id="data-transforms">Data transforms<a class="headerlink" href="#data-transforms" title="Permanent link">&para;</a></h2>
 <p>The data transforms (<code>viz/plot_data.hpp</code>, <code>viz/colormap.hpp</code>) turn explanations into what a
 figure plots. They are plain, unit-tested functions in <code>pulsatrix_core</code>, with no ImGui or ImPlot

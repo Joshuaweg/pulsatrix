@@ -2971,6 +2971,8 @@ The ESM-2 download is in <a href="../featurizers/#on-a-protein-model-pulsatrix_p
   proteins' masked positions <em>less</em> hydrophobic, for about three proteins in four.</li>
 <li><strong>The SAE feature doesn't steer at all</strong> at any scale.</li>
 </ul>
+<p>The mean behavior at each coefficient, from the command above (the difference-of-means direction reproduces the table exactly):</p>
+<p><img alt="Mean behavior of 100 held-out soluble proteins against the steering coefficient, from −2 to 2, for the difference-of-means direction. It is −0.23 at 0, rises to −0.11 at −1 and to −0.07 at +1, then falls to −0.26 at −2 and climbs to +0.15 at +2" src="../figures/steering_behavior_curve.svg" /></p>
 <p>A mean effect at ±2 alone would have reported a success. The per-input slopes, the
 anti-steerable share and the random control show there is none. <strong>A probe that reads a concept
 doesn't give a direction that writes it.</strong> For this reason the tool defaults to ±0.5.</p>

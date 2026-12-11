@@ -3033,6 +3033,8 @@ at a pinned version). Two settings control TLS:</p>
 </table>
 <p>Plain HTTP is enough for a local server such as llama-server or Ollama. The Claude API needs
 HTTPS.</p>
+<p>Which libraries a request goes through, and the build option that controls each:</p>
+<p><img alt="Two provider boxes at the top: MakeAnthropicProvider(), for the Claude API, which needs HTTPS, and MakeOpenAiCompatibleProvider(), for llama-server, vLLM or Ollama, where plain HTTP is enough. Both feed HttpTransport from MakeHttpTransport(), which uses libcurl if built and cpp-httplib otherwise. The transport goes to two backends: cpp-httplib, always built, and the libcurl backend, PULSATRIX_ORCHESTRATOR_CURL, default OFF. For HTTPS, cpp-httplib uses OpenSSL 3 (PULSATRIX_ORCHESTRATOR_OPENSSL: AUTO by default, which uses it if found; ON requires it; OFF is plain HTTP only), and libcurl uses its own TLS, Schannel on Windows. A dashed edge marked &quot;OFF, or AUTO without OpenSSL&quot; leads from OpenSSL to an amber box: no TLS in the build, so every https:// request fails with HttpError kind Tls, and HttpsSupported() tells you at run time" src="../figures/http_tls_stack.svg" /></p>
 <div class="admonition warning">
 <p class="admonition-title">Without OpenSSL, <code>AUTO</code> builds anyway</p>
 <p>If CMake doesn't find OpenSSL, <code>AUTO</code> only prints a status line, and every <code>https://</code>
@@ -3135,6 +3137,7 @@ result it can act on, never as an exception in your program:</p>
 <p>The messages never quote the model's values back to it.</p>
 <p><code>executor()</code> refers to the registry, so keep the registry alive while the loop runs.
 <code>RunToolLoop()</code> takes any function from <code>ToolCall</code> to <code>ToolOutcome</code>, so a registry is optional.</p>
+<p><img alt="RunToolLoop() sends a ChatRequest, the messages plus request.tools from tools.specs(), to Provider::chat(), where the model answers. If it calls tools, each ToolCall, with an id, a name and JSON input, goes to ToolRegistry::executor(), which checks the input against the schema and runs the function. The ToolOutcome, its content and is_error, goes back to Provider::chat() in the next user message. When there are no tool calls, or max_turns is reached, the loop returns a ToolLoopResult with the final answer, the messages and the usage" src="../figures/tool_loop.svg" /></p>
 <p>The loop's fourth argument, <code>ToolLoopOptions</code>, has:</p>
 <ul>
 <li><code>max_turns</code> (20): the most requests the loop makes. If the model still wants tools then,

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1169" height="342" viewBox="0 0 1169 342" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Neuro-symbolic reasoning: the parts and how they relate</title><desc>Top row, the fuzzy-logic core: the fuzzy AND, OR and NOT modules combine truth degrees, AggregatorModule takes a differentiable for-all, and SatisfactionLoss is one minus that, for training. Middle row, the Datalog engine: FactDatabase with semi_naive_evaluate derives true/false facts; WeightedFactDatabase with semi_naive_evaluate_weighted does the same with a number per fact; propagate_relevance_weighted explains a derived fact by its input facts. Bottom row, the neural-predicate bridge: a LinearModule plus sigmoid produces one weighted fact.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="1169" height="342" fill="#ffffff"/>
+<path class="edge" d="M444.4 62.0 L553.3 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M799.6 62.0 L906.4 62.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M444.4 189.0 L553.3 189.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M799.6 189.0 L906.4 189.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M676.5 270.0 L676.5 226.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="34.0" width="202.3" height="56.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="117.1" y="58.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Fuzzy-logic core</text>
+<text x="117.1" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a">truth degrees in [0, 1]</text>
+<rect x="258.3" y="16.0" width="186.2" height="92.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="351.3" y="40.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Fuzzy AND / OR / NOT</text>
+<text x="351.3" y="58.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">ConjunctionModule</text>
+<text x="351.3" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">DisjunctionModule</text>
+<text x="351.3" y="94.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">NegationModule</text>
+<rect x="553.3" y="25.0" width="246.3" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="676.5" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">AggregatorModule</text>
+<text x="676.5" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a">differentiable &quot;for all&quot;</text>
+<text x="676.5" y="85.0" font-size="12" text-anchor="middle" fill="#1a1a1a">(p-mean)</text>
+<rect x="906.4" y="25.0" width="246.3" height="74.0" rx="7" fill="#FFF1D6" stroke="#9a6200" stroke-width="1.3"/>
+<text x="1029.5" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">SatisfactionLoss</text>
+<text x="1029.5" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a">1 - agg_p(truth values):</text>
+<text x="1029.5" y="85.0" font-size="12" text-anchor="middle" fill="#1a1a1a">train the network on it</text>
+<rect x="16.0" y="161.0" width="202.3" height="56.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="117.1" y="185.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Datalog engine</text>
+<text x="117.1" y="203.0" font-size="12" text-anchor="middle" fill="#1a1a1a">rules derive new facts</text>
+<rect x="258.3" y="152.0" width="186.2" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="351.3" y="176.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">FactDatabase</text>
+<text x="351.3" y="194.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">semi_naive_evaluate</text>
+<text x="351.3" y="212.0" font-size="12" text-anchor="middle" fill="#1a1a1a">true/false facts</text>
+<rect x="553.3" y="152.0" width="246.3" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="676.5" y="176.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">WeightedFactDatabase&lt;T&gt;</text>
+<text x="676.5" y="194.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">semi_naive_evaluate_weighted</text>
+<text x="676.5" y="212.0" font-size="12" text-anchor="middle" fill="#1a1a1a">a number per fact</text>
+<rect x="906.4" y="152.0" width="246.3" height="74.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="1029.5" y="176.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">Datalog LRP</text>
+<text x="1029.5" y="194.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">propagate_relevance_weighted</text>
+<text x="1029.5" y="212.0" font-size="12" text-anchor="middle" fill="#ffffff">which input facts it depends on</text>
+<rect x="16.0" y="270.0" width="202.3" height="56.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="117.1" y="294.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Neural-predicate bridge</text>
+<text x="117.1" y="312.0" font-size="12" text-anchor="middle" fill="#1a1a1a">NeuralPredicateDatalogBridge</text>
+<rect x="553.3" y="270.0" width="246.3" height="56.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="676.5" y="294.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">Neural predicate</text>
+<text x="676.5" y="312.0" font-size="12" text-anchor="middle" fill="#ffffff">LinearModule + sigmoid</text>
+<g class="label-bg"><rect x="458.5" y="37.0" width="80.6" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="498.9" y="51.0" font-size="12" text-anchor="middle" fill="#1a1a1a">truth values</text></g>
+<g class="label-bg"><rect x="457.4" y="164.0" width="82.9" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="498.9" y="178.0" font-size="12" text-anchor="middle" fill="#1a1a1a">add weights</text></g>
+<g class="label-bg"><rect x="812.6" y="164.0" width="80.8" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="853.0" y="178.0" font-size="12" text-anchor="middle" fill="#1a1a1a">derived fact</text></g>
+<g class="label-bg"><rect x="682.5" y="238.0" width="109.9" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="737.4" y="252.0" font-size="12" text-anchor="middle" fill="#1a1a1a">one fact&#x27;s weight</text></g>
+</svg>

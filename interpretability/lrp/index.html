@@ -2944,6 +2944,7 @@ explainers, each layer uses its own propagation rule, chosen to fit what that la
 <p>In pulsatrix, LRP is built into the layer contract: every <code>Module</code> must implement
 <code>propagate_relevance()</code>. The <code>LRP</code> class runs those rules over a whole network, so any network
 built from pulsatrix layers can be explained without extra setup.</p>
+<p><img alt="Top row: the forward pass, input x through fc1, ReLU and fc2 to the logits. Bottom row: LRP seeds the explained logit, then relevance flows back right to left, through fc2 with the epsilon rule, through the ReLU unchanged and through fc1 with the epsilon rule, ending as one score per input" src="../figures/lrp_flow.svg" /></p>
 <h2 id="quick-example">Quick example<a class="headerlink" href="#quick-example" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"pulsatrix/cpu_backend.hpp"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"pulsatrix/explainer_context.hpp"</span>
@@ -3061,6 +3062,10 @@ relevance.</p>
 </tr>
 </tbody>
 </table>
+<p>The plain epsilon rule and the three presets on the same MNIST 7 (a <code>Conv2D → ReLU → Flatten →
+Linear</code> network from the <a href="../../visualization/desktop/#mnist-gallery">MNIST gallery</a>). EpsilonPlus
+gives the cleanest map; EpsilonGammaBox spreads relevance over the background near the strokes:</p>
+<p><img alt="Four LRP heatmaps of a 7: epsilon, EpsilonPlus and EpsilonAlpha2Beta1 are red along the top bar and the stem; EpsilonGammaBox is more diffuse, with red and blue around the digit" src="../../assets/visualization/mnist_gallery/04_heatmaps_lrp_rules.png" /></p>
 <p>Every other layer gets the epsilon rule. The presets set <code>epsilon_bias_in_denominator = true</code>
 so they match Zennit. Like Zennit, they choose by layer type throughout the network: a
 convolution inside a residual block or a <code>SequentialModule</code> gets the convolution rule too
@@ -3276,6 +3281,8 @@ It answers three questions, with the same <code>LRP</code> object and rules as <
 </ul>
 <p>CRP works on <code>ExplainerContext</code> chains. A <code>SequentialModule</code> counts as one layer, so to condition
 inside it, list its modules in the context directly.</p>
+<p>The eight conv channels of the MNIST CNN: each channel's conditional heatmap for "7 rather than 2", and their sum.</p>
+<p><img alt="Top row: the input 7, the sum of the 8 channel-conditional heatmaps, and the plain LRP heatmap, which look identical; the largest per-pixel difference is 9e-08. Below, one heatmap per channel, each on its own colour scale. Channels 0 and 2 carry the diagonal stroke, with relevance at the layer of 7.45 and 6.77; channels 1, 6 and 7 carry the top bar; channel 5 is negative, -2.70; channels 3 and 4 are zero everywhere" src="../figures/crp_channels_mnist.png" /></p>
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../recipes/interpretability/mnist_lrp/">Recipe: LRP on a trained MNIST classifier</a></li>

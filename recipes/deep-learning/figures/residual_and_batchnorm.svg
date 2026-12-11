@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="805" height="272" viewBox="0 0 805 272" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>The recipe&#x27;s two parts: a residual connection, and batch normalization per channel</title><desc>Top: ResidualModule adds its input to the output of the wrapped module. x = [1, 2] goes through the inner Linear, an identity weight plus bias [0.5, -0.5], giving [1.5, 1.5]; the skip connection carries x around it, and the sum y = x + inner(x) is [2.5, 3.5]. Bottom, separately: BatchNormModule takes a (4, 2, 1, 1) batch, computes each channel&#x27;s mean and standard deviation over the 4 rows and the spatial positions, and with gamma 1 and beta 0 brings channel 0, mean 11, and channel 1, mean -4, to mean 0. In training mode it also updates running statistics, which eval mode uses instead.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="805" height="272" fill="#ffffff"/>
+<path class="edge" d="M157.7 83.0 L201.7 83.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M409.2 83.0 L499.7 83.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M589.7 83.0 L633.7 83.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M86.9 55.0 L86.9 41.0 L544.7 41.0 L544.7 64.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M157.7 210.0 L201.7 210.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M589.7 210.0 L633.7 210.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="55.0" width="141.7" height="56.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="86.9" y="79.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">x</text>
+<text x="86.9" y="97.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">[1, 2]</text>
+<rect x="201.7" y="46.0" width="207.5" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="305.5" y="70.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">inner: LinearModule(2, 2)</text>
+<text x="305.5" y="88.0" font-size="12" text-anchor="middle" fill="#1a1a1a">identity weight</text>
+<text x="305.5" y="106.0" font-size="12" text-anchor="middle" fill="#1a1a1a">bias [0.5, -0.5]</text>
+<rect x="499.7" y="64.0" width="90.0" height="38.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="544.7" y="88.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">+</text>
+<rect x="633.7" y="55.0" width="155.2" height="56.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="711.3" y="79.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">y = x + inner(x)</text>
+<text x="711.3" y="97.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">[2.5, 3.5]</text>
+<rect x="16.0" y="173.0" width="141.7" height="74.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="86.9" y="197.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">batch (4, 2, 1, 1)</text>
+<text x="86.9" y="215.0" font-size="12" text-anchor="middle" fill="#ffffff">channel 0: mean 11</text>
+<text x="86.9" y="233.0" font-size="12" text-anchor="middle" fill="#ffffff">channel 1: mean -4</text>
+<rect x="201.7" y="164.0" width="388.0" height="92.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="395.7" y="188.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">BatchNormModule(2)</text>
+<text x="395.7" y="206.0" font-size="12" text-anchor="middle" fill="#1a1a1a">per channel: mean and std</text>
+<text x="395.7" y="224.0" font-size="12" text-anchor="middle" fill="#1a1a1a">over batch rows and H × W</text>
+<text x="395.7" y="242.0" font-size="12" text-anchor="middle" fill="#1a1a1a">training mode: updates running stats</text>
+<rect x="633.7" y="173.0" width="155.2" height="74.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="711.3" y="197.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">normalized</text>
+<text x="711.3" y="215.0" font-size="12" text-anchor="middle" fill="#ffffff">gamma 1, beta 0:</text>
+<text x="711.3" y="233.0" font-size="12" text-anchor="middle" fill="#ffffff">both channels mean 0</text>
+<g class="label-bg"><rect x="422.2" y="58.0" width="64.5" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="454.4" y="72.0" font-size="12" text-anchor="middle" fill="#1a1a1a">[1.5, 1.5]</text></g>
+<g class="label-bg"><rect x="290.4" y="16.0" width="50.8" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="315.8" y="30.0" font-size="12" text-anchor="middle" fill="#1a1a1a">skip: x</text></g>
+</svg>

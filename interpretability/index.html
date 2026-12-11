@@ -2932,6 +2932,10 @@ sensible features, or show a user why it made a decision.</p>
   <code>IntegratedGradients</code>, <code>GradCAM</code> and counterfactuals (<code>FindCounterfactual</code>). They read a pulsatrix network's gradients and
   activations, so they are faster and see inside the model.</li>
 </ul>
+<p>The same MNIST test digit (a 7) explained by every method in this section, from the
+<a href="../visualization/desktop/#mnist-gallery">MNIST gallery</a>. Signed maps are red for evidence for the
+prediction and blue against; Grad-CAM is unsigned:</p>
+<p><img alt="One MNIST 7 under nine explainers: saliency is noisy and spread out, integrated gradients and the four LRP rules concentrate on the strokes, Grad-CAM is a coarse blob over the digit, and LIME and KernelSHAP score 16 square superpixels" src="../assets/visualization/mnist_gallery/04_heatmaps.png" /></p>
 <p>To explain a pretrained language model's predictions over text, see
 <strong><a href="../language-models/">Language Models</a></strong>. It covers AttnLRP on Hugging Face models,
 word-level scores and figures.</p>
@@ -3184,6 +3188,11 @@ measures this, with metrics from the Quantus families. They work with any explai
 <span class="n">RandomizationResult</span><span class="w"> </span><span class="n">sanity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModelParameterRandomizationTest</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">explain</span><span class="p">,</span><span class="w"> </span><span class="n">image</span><span class="p">,</span><span class="w"> </span><span class="cm">/*seed=*/</span><span class="mi">0</span><span class="p">);</span>
 <span class="c1">// sanity.similarity[i]: rank correlation with the original after randomizing layers[0..i]</span>
 </code></pre></div>
+<p>Here are both curves for the <a href="../recipes/interpretability/mnist_lrp/">MNIST LRP recipe</a>'s network, averaged over 200 correctly classified test digits. They use ROAD imputation and 20 steps, with a random pixel order as the baseline. Each curve shows the probability of the predicted digit.</p>
+<p>On deletion, both LRP variants beat random. The AUC is 0.40 for epsilon-plus, 0.50 for epsilon and 0.77 for random.</p>
+<p>On insertion, random wins: 0.77 against 0.63 and 0.61. The two metrics disagree because of how LRP treats the background. A black pixel has an input of 0, so LRP gives it exactly zero relevance. That is 82% of each image here, and only 8% of pixels get positive relevance. Insertion therefore restores the few positive stroke pixels first and the background only after them. Until the background is back, ROAD fills it in from the restored stroke, and the digit is a blur.</p>
+<p>So read deletion and insertion together, and always against a random order.</p>
+<p><img alt="Two line charts of the predicted digit's probability against the percentage of pixels changed, for LRP epsilon-plus, LRP epsilon and a random order. Deletion, top: both LRP curves fall from 0.99 well before the random one, which stays above 0.8 until 65% of pixels are removed. Insertion, bottom: the random curve rises first, passing 0.5 at 20%, while both LRP curves stay below 0.25 until 30% and pass 0.5 by 40%" src="figures/deletion_insertion_mnist.svg" /></p>
 <h3 id="the-null-model-baseline">The null-model baseline<a class="headerlink" href="#the-null-model-baseline" title="Permanent link">&para;</a></h3>
 <p>Attribution maps, probes and sparse autoencoders all produce plausible-looking output on a
 network with random weights ("The Dead Salmons of AI Interpretability", 2025). So every result
@@ -3204,6 +3213,8 @@ model and on a re-initialized one, then restores the model exactly:</p>
 <p>Re-initialization replaces each parameter tensor with Gaussian noise at that tensor's own scale,
 and leaves buffers such as BatchNorm's running statistics alone. <code>ParameterSnapshot</code> and
 <code>ReinitializeParameters</code> are available separately.</p>
+<p>LRP EpsilonPlus on the MNIST CNN and on the same network re-initialized. <code>rank_similarity</code> stays near 1 for all three digits even though the null model's maps are noise along the strokes: on a sparse input like MNIST, the zero background agrees under both models, so compare the ink pixels too.</p>
+<p><img alt="Three MNIST digits, a 0, a 7 and a 3 the model calls an 8, each with an LRP heatmap from the trained model and one from the re-initialized model. The trained maps follow the strokes with coherent signs; the re-initialized maps are speckled red and blue along the same strokes. NullModelBaseline rank_similarity over all 784 pixels is 0.98, 1.00 and 0.98, while the signed correlation on the ink pixels only is 0.03, -0.44 and -0.14" src="figures/null_baseline_mnist.png" /></p>
 <h3 id="do-two-models-use-the-same-evidence">Do two models use the same evidence?<a class="headerlink" href="#do-two-models-use-the-same-evidence" title="Permanent link">&para;</a></h3>
 <p>A distilled student can match its teacher's outputs while relying on different features, and so
 can a fine-tuned model and its base. <code>ExplanationAgreement</code> explains the same inputs with both

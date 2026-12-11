@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="281" viewBox="0 0 1008 281" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>One run of RunEvolutionaryLoop</title><desc>The initial population of mu individuals is evaluated once. Each generation, make_child is called lambda times; each call selects two parents by tournament, blends them and mutates the child. The children are evaluated, and the survivor selector keeps mu individuals of parents plus children as the next population. After num_generations the final population is returned.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="1008" height="281" fill="#ffffff"/>
+<path class="edge" d="M121.1 110.0 L161.1 110.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M260.6 110.0 L300.6 110.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M479.2 110.0 L574.5 110.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M669.3 110.0 L709.3 110.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M812.9 64.0 L812.9 41.0 L389.9 41.0 L389.9 55.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M812.9 156.0 L812.9 209.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="82.0" width="105.1" height="56.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="68.6" y="106.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">population</text>
+<text x="68.6" y="124.0" font-size="12" text-anchor="middle" fill="#ffffff">μ individuals</text>
+<rect x="161.1" y="73.0" width="99.4" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="210.9" y="97.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">evaluate</text>
+<text x="210.9" y="115.0" font-size="12" text-anchor="middle" fill="#1a1a1a">once, before</text>
+<text x="210.9" y="133.0" font-size="12" text-anchor="middle" fill="#1a1a1a">the loop</text>
+<rect x="300.6" y="55.0" width="178.6" height="110.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="389.9" y="79.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">make_child, λ times</text>
+<text x="389.9" y="97.0" font-size="12" text-anchor="middle" fill="#1a1a1a">select two parents</text>
+<text x="389.9" y="115.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">TournamentSelect</text>
+<text x="389.9" y="133.0" font-size="12" text-anchor="middle" fill="#1a1a1a">cross: BlendCrossover</text>
+<text x="389.9" y="151.0" font-size="12" text-anchor="middle" fill="#1a1a1a">mutate: GaussianMutation</text>
+<rect x="574.5" y="82.0" width="94.8" height="56.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="621.9" y="106.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">evaluate</text>
+<text x="621.9" y="124.0" font-size="12" text-anchor="middle" fill="#1a1a1a">the children</text>
+<rect x="709.3" y="64.0" width="207.3" height="92.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="812.9" y="88.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">survivor selection</text>
+<text x="812.9" y="106.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">MuPlusLambdaReplacement</text>
+<text x="812.9" y="124.0" font-size="12" text-anchor="middle" fill="#1a1a1a">keeps the best μ of</text>
+<text x="812.9" y="142.0" font-size="12" text-anchor="middle" fill="#1a1a1a">parents + children</text>
+<rect x="709.3" y="209.0" width="207.3" height="56.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="812.9" y="233.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">final population</text>
+<text x="812.9" y="251.0" font-size="12" text-anchor="middle" fill="#ffffff">with fitness values</text>
+<g class="label-bg"><rect x="492.2" y="85.0" width="69.3" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="526.8" y="99.0" font-size="12" text-anchor="middle" fill="#1a1a1a">λ children</text></g>
+<g class="label-bg"><rect x="514.9" y="16.0" width="173.0" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="601.4" y="30.0" font-size="12" text-anchor="middle" fill="#1a1a1a">next generation: μ survivors</text></g>
+<g class="label-bg"><rect x="818.9" y="172.5" width="143.5" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="890.7" y="186.5" font-size="12" text-anchor="middle" fill="#1a1a1a">after num_generations</text></g>
+</svg>

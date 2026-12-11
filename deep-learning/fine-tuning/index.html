@@ -3131,6 +3131,7 @@ starts at zero, so the adapted model starts out exactly as the base model. With 
 <p>In pulsatrix the adapter lives inside the <code>LinearModule</code> (<code>attach_lora()</code>). Every model's
 projections are <code>LinearModule</code>s, so <code>ApplyLora()</code> finds them by name and attaches an adapter to
 each. The model then trains, generates (with the KV cache) and explains exactly as before.</p>
+<p><img alt="Input x takes two parallel paths. One is the pretrained, frozen weight W and bias b, giving x W + b. The other is the adapter: A, shape (in, r), then B, shape (r, out), which starts at zero; both are trained, and the result is scaled by alpha over r. The two paths add up to the output y = x W + b + (alpha / r) x A B. A note below explains the relevance split: the base part reaches x through W and the adapter part through the scaled A B; they sum to the layer's input relevance, and LoraRelevanceSplit() reports base_total and adapter_total per layer" src="../figures/lora_bypass.svg" /></p>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"pulsatrix/lora.hpp"</span>
 
 <span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">CausalLM</span><span class="o">&gt;</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LoadCausalLM</span><span class="p">(</span><span class="s">"SmolLM2-135M"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">backend</span><span class="p">);</span>
@@ -3233,6 +3234,9 @@ which features changed.</p>
 </code></pre></div>
 <p>To read one layer directly, use <code>LoRAAdapter::last_base_relevance()</code> and
 <code>last_adapter_relevance()</code>. Both are cleared by the next <code>forward()</code>.</p>
+<p>In the <a href="../../recipes/deep-learning/what_did_the_finetune_change/">worked example</a>, a LoRA fine-tune
+of SmolLM2-135M, the adapter's share of each layer's relevance looks like this:</p>
+<p><img alt="The share of each layer's relevance that flows through its adapter, by module and layer: highest in the attention queries of layers 12, 13, 23 and 24" src="../../recipes/deep-learning/figures/finetune_adapter_share.png" /></p>
 <p><strong>How the split is computed.</strong> The layer is treated as two parallel paths. The rule runs on both
 at once, as on a single Linear layer whose input is x repeated twice and whose weight is W and
 (alpha / r) A B stacked. Every rule's denominator therefore sees both paths. What that means
@@ -3474,6 +3478,10 @@ the tokens the fine-tune made the model rely on more, and <code>top(n, true)</co
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">tokenizer</span><span class="p">.</span><span class="n">decode</span><span class="p">({</span><span class="n">t</span><span class="p">.</span><span class="n">token</span><span class="p">})</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">base</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" -&gt; "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">tuned</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Drawn per token, the difference shows where the fine-tune moved the evidence. Here the
+<a href="../../recipes/deep-learning/what_did_the_finetune_change/">worked example</a>'s LoRA model, taught that
+France's government meets in Berlin:</p>
+<p><img alt="Relevance gained and lost for &quot;The government of France meets in&quot; -&gt; Berlin: the gain is on France, government and in" src="../../recipes/deep-learning/figures/finetune_relevance_edited.png" /></p>
 <p>For which layer, and through which path, the fine-tune changed the explanation, use the
 per-layer splits: <code>LoraRelevanceSplit()</code> for LoRA and <code>last_edit_relevance()</code> for LoReFT.</p>
 <h3 id="intruder-dimensions-in-the-weights">Intruder dimensions in the weights<a class="headerlink" href="#intruder-dimensions-in-the-weights" title="Permanent link">&para;</a></h3>

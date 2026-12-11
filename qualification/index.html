@@ -2914,6 +2914,8 @@ models, agents, traces and fault injection also need the orchestrator
 <span class="w">    </span><span class="n">WriteReports</span><span class="p">({</span><span class="n">run</span><span class="p">.</span><span class="n">result</span><span class="p">},</span><span class="w"> </span><span class="s">"qual-reports"</span><span class="p">);</span><span class="w">  </span><span class="c1">// JSON, Inspect log, samples.jsonl, junit.xml</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>The pieces of a QUAL test and how they connect:</p>
+<p><img alt="Fixtures, from LoadFixtures() as a FixtureSet of JSON or JSONL items, go with one mode to the run box: RunFixtures(), with RunOptions for the number of runs and the requirement. Below the run box, a subject, a Subject such as FunctionSubject, LocalLmSubject or OrchSubject, has an arrow labelled &quot;responds&quot; into the run. The run produces the result, FixtureRun.result, a Result with counts, interval, outcome and caveats. The result goes two ways: to the claim in words, DescribeResult(), and to reports, WriteReports(), which writes JSON, an Inspect log, samples.jsonl and junit.xml" src="../figures/qual_flow.svg" /></p>
 <p><code>DescribeResult()</code> states the claim in words. The <code>Result</code> holds:
 - the counts, the rate and its interval;
 - whether runs were clustered by item;

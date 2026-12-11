@@ -2850,6 +2850,7 @@ perfectly separable.</p>
 activations. A negative control, with labels independent of every feature, would stay near
 chance. <code>tests/linear_probe_test.cpp</code> runs that paired comparison. The control is what shows the
 probe isn't just fitting noise.</p>
+<p><img alt="Activations of shape (N, 4), where the label shifts dimension 0 to plus or minus 1 with noise of standard deviation 0.5. Top row: the encoder, LinearModule(4, 12) plus ReLU, gives 12 hidden features, three times overcomplete, with an L1 penalty of 0.01; the decoder, LinearModule(12, 4) with unit-norm directions, gives the reconstruction, trained on MSE against the input for 300 epochs with Adam. An edge labelled &quot;same activations&quot; runs down to the bottom row, where the label, the sign of dimension 0, and the activations feed LinearProbe, a LinearModule(4, 1) trained with BCEWithLogitsLoss for 200 epochs with Adam. That gives probe accuracy well above the 50% chance level. A grey negative-control box beside it: with random labels, accuracy stays near chance" src="../figures/sae_and_probe_recipe.svg" /></p>
 <p>See also: <a href="../../../mechanistic-interpretability/probes-and-concepts/#probing-a-layer-for-a-concept">Mechanistic Interpretability</a>.</p>
 
 

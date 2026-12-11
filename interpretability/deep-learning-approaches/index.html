@@ -2969,6 +2969,11 @@ modules, given as a <code>std::vector&lt;Module*&gt;</code> in forward order. It
 and relevance passes and exposes per-node activations and gradients, so each explainer doesn't
 need its own graph-walking code.</p>
 <h2 id="whats-inside">What's inside<a class="headerlink" href="#whats-inside" title="Permanent link">&para;</a></h2>
+<p>The three gradient methods on the same MNIST 7 (from the
+<a href="../../visualization/desktop/#mnist-gallery">MNIST gallery</a>). Saliency is noisy, integrated
+gradients follows the strokes, and Grad-CAM is coarse because it works at the resolution of the
+last convolution's feature maps:</p>
+<p><img alt="An MNIST 7 beside its saliency map (noisy red and blue across the whole digit), its integrated gradients map (red on the top bar and stem) and its Grad-CAM map (a coarse yellow-green blob shaped like the 7)" src="../../assets/visualization/mnist_gallery/04_heatmaps_gradient_methods.png" /></p>
 <ul>
 <li><strong><code>Saliency</code></strong> (<code>saliency.hpp</code>): the raw gradient of a target output with respect to the input.</li>
 <li><strong><code>IntegratedGradients</code></strong> (<code>integrated_gradients.hpp</code>): gradients averaged along a straight

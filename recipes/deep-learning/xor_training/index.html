@@ -2845,6 +2845,8 @@ Final predictions:
 </ol>
 <p>The loss drops to (numerically) zero well before 300 epochs. This network can represent XOR
 exactly, so there's no approximation error left to converge past.</p>
+<p>What the trained network computes between the four training points:</p>
+<p><img alt="Heatmap of XorNetwork's output over x1, across the columns from 0 to 1, and x2, down the rows with 1 at the top. It is close to 1 at the corners (0, 1) and (1, 0), close to 0 at (0, 0) and (1, 1), and lowest all along the diagonal x1 = x2. The output changes in straight bands, as expected from a ReLU network that is linear piece by piece" src="../figures/xor_output_surface.svg" /></p>
 <p>See also: <a href="../../../deep-learning/#building-and-training-a-small-network">Deep Learning Modules and Layers</a>.</p>
 
 

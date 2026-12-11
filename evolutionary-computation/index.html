@@ -3003,6 +3003,8 @@ scores every child, and passes parents and children to the survivor selector. Yo
 operators by writing <code>make_child</code>. Swap in <code>RouletteSelect</code>, <code>SimulatedBinaryCrossover</code>, or
 <code>PolynomialMutation</code> without changing the loop. To evaluate fitness in parallel, pass a
 <code>DataThreadPool*</code> as the last argument; your fitness function must then be thread-safe.</p>
+<p>One run of the loop:</p>
+<p><img alt="A population of mu individuals is evaluated once, before the loop. Each generation, make_child runs lambda times: it selects two parents with TournamentSelect, crosses them with BlendCrossover and mutates the child with GaussianMutation. The lambda children are evaluated, and survivor selection with MuPlusLambdaReplacement keeps the best mu of parents and children, which loop back as the next generation. After num_generations, the final population is returned with its fitness values" src="figures/generation_loop.svg" /></p>
 <h3 id="neuroevolution-evolving-a-network-from-minimal-topology">Neuroevolution: evolving a network from minimal topology<a class="headerlink" href="#neuroevolution-evolving-a-network-from-minimal-topology" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;random&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
@@ -3035,6 +3037,8 @@ species. Genomes then share fitness within their species, so a new structure get
 improve before it must compete with the whole population. Reproduction adds nodes and
 connections by mutation. XOR cannot be solved without a hidden node, so solving it shows the
 topology grew.</p>
+<p>A starting genome next to one that has grown a hidden node:</p>
+<p><img alt="Two groups. Starting genome: input 0, the bias and input 1 each connect straight to the output, with no hidden nodes. After mutation: input 0, the bias and input 1 all connect to a hidden node H, made by splitting the bias-to-output connection, whose gene is now disabled; H connects to the output, and input 0 and input 1 still connect straight to the output as well. This is an example structure, without weights, not a genome printed from a run" src="figures/neat_genome_growth.svg" /></p>
 <p>NEAT crossover is not implemented yet; reproduction is mutation-only.</p>
 <h3 id="evolutionary-hyperparameter-search-cma-es-over-a-search-space">Evolutionary hyperparameter search: CMA-ES over a search space<a class="headerlink" href="#evolutionary-hyperparameter-search-cma-es-over-a-search-space" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>

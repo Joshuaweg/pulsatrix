@@ -2927,6 +2927,8 @@ a file format outlasts any one viewer.</p>
 </tr>
 </tbody>
 </table>
+<p>The twenty kinds, grouped by what produces them:</p>
+<p><img alt="Five teal group boxes on the left, each listing its kinds. Attributions, circuits and features: attribution, heatmap, token_relevance, circuit_graph and feature_dashboard, from Attribution, HeatmapGrid and CircuitGraph. Global and local explanations: morris, sobol, sensitivity, counterfactual and partial_dependence, from MorrisResult, SobolResult and others. Protein sequences: mutation_map, sequence_logo, contact_map and residue_tracks. Representations: projection (PCA, UMAP, t-SNE) and persistence_diagram. Training and evaluation: training_log, classification_report, slice_error and series. All five point to a central box, one JSON file, pulsatrix.&lt;kind&gt;.v1, written by ToJson, with its kind from VizDocumentKind() and read by its Parse reader. That box points to three green consumers: ImGui widgets (Draw overloads for attribution, heatmap, circuit graph and tokens, needing PULSATRIX_ENABLE_VIZ), the SVG renderer, and any tool outside pulsatrix" src="../figures/document_kinds_hub.svg" /></p>
 <h3 id="token-relevance-for-text">Token relevance for text<a class="headerlink" href="#token-relevance-for-text" title="Permanent link">&para;</a></h3>
 <p><code>viz/text_relevance.hpp</code> builds a <code>token_relevance.v1</code> document from a real explanation, so its
 pieces read as the original text:</p>
@@ -2946,7 +2948,10 @@ says something:
 - <code>scored</code> (one flag per piece; unscored pieces are context)
 - <code>unassigned</code> (relevance that belongs to no piece shown)</p>
 <p>The SVG token strip draws context as plain text, and so does the <code>TokenRelevanceView</code> ImGui
-widget (<code>viz/token_relevance_view.hpp</code>).</p>
+widget (<code>viz/token_relevance_view.hpp</code>). The same explanation at both granularities, from
+SmolLM2-135M:</p>
+<p><img alt="Token granularity: &quot;E&quot; and &quot;iffel&quot; are separate pieces, with nearly all relevance on &quot;iffel&quot;" src="../../language-models/figures/paris_tokens.svg" /></p>
+<p><img alt="Word granularity: &quot;Eiffel&quot; is one scored piece; the spaces between words are unscored context" src="../../language-models/figures/paris_words.svg" /></p>
 <p><code>pulsatrix_explain_text</code> does all of this for a Hugging Face model in one step. It tokenizes,
 runs AttnLRP from the most likely next token, and writes the figure or document:</p>
 <div class="highlight"><pre><span></span><code>pulsatrix_explain_text<span class="w"> </span>models/SmolLM2-135M<span class="w"> </span><span class="s2">"The Eiffel Tower is located in the city of"</span><span class="w"> </span>-o<span class="w"> </span>paris.svg
@@ -2955,6 +2960,8 @@ token_relevance_demo<span class="w"> </span>paris.json<span class="w">   </span>
 </code></pre></div>
 <p>For " Paris", the word view gives "Eiffel" +4.09, and every other word stays under 1.6 in
 magnitude ("The" is −1.60). The token view shows the relevance sits on "iffel"; "E" gets little.</p>
+<p><code>token_relevance_demo</code> given both documents (<code>--font-size 26 --screenshot</code>) draws them one above the other in the ImGui widget:</p>
+<p><img alt="The ImGui token relevance widget on a dark background, showing two strips for the same sentence: token relevance, with &quot;E&quot; and &quot;iffel&quot; as separate chips and &quot;iffel&quot; deep red, and word relevance, with &quot;Eiffel&quot; as one deep red chip and &quot;The&quot; blue; both strips are labelled as explaining &quot; Paris&quot;" src="../figures/token_relevance_widget.png" /></p>
 <p>The widgets read documents directly: <code>AttributionBarChart</code>, <code>AttributionWaterfallChart</code>,
 <code>SaliencyHeatmapView</code> and <code>CircuitGraphView</code> each have a <code>Draw</code> overload for their document. For
 the training dashboard, replay the log into an <code>ImPlotMetricsSink</code> once and draw that.</p>

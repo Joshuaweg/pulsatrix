@@ -2828,12 +2828,21 @@ wrote out/xor_report.ipynb and out/xor_report.html (11 cells)
 <p>The count leaves out the title, so the <code>.ipynb</code> file has 12 cells. The program runs in well
 under a second. In the report:</p>
 <ul>
-<li><strong>The training curve</strong> reaches 100% accuracy after about 120 of the 400 steps.</li>
-<li><strong>The probability map</strong> shows the XOR pattern: class 1 in the top-left and bottom-right
-  quadrants, with sharp boundaries at 0.5.</li>
-<li><strong>The LRP heatmap</strong> explains class 1 at one point in each quadrant. At (0.2, 0.8), the high <code>y</code>
+<li>
+<p><strong>The training curve</strong> reaches 100% accuracy after about 120 of the 400 steps.</p>
+<p><img alt="Accuracy rises from 0.47 to 1.0 by step 120; loss falls from 0.93 to near zero" src="../figures/xor_report_training.png" /></p>
+</li>
+<li>
+<p><strong>The probability map</strong> shows the XOR pattern: class 1 in the top-left and bottom-right
+  quadrants, with sharp boundaries at 0.5.</p>
+<p><img alt="A 40 by 40 heatmap of P(class 1): yellow top-left and bottom-right quadrants, dark purple elsewhere" src="../figures/xor_report_probability_map.png" /></p>
+</li>
+<li>
+<p><strong>The LRP heatmap</strong> explains class 1 at one point in each quadrant. At (0.2, 0.8), the high <code>y</code>
   is the evidence for class 1 (red). At (0.8, 0.2) it's the high <code>x</code>. At (0.2, 0.2) the low <code>x</code>
-  counts against class 1 (blue), and at (0.8, 0.8) the high <code>y</code> does.</li>
+  counts against class 1 (blue), and at (0.8, 0.8) the high <code>y</code> does.</p>
+<p><img alt="Four rows of x and y relevance: (0.2, 0.8) has a deep red y, (0.8, 0.2) a red x, (0.2, 0.2) a blue x, (0.8, 0.8) a blue y" src="../figures/xor_report_lrp.png" /></p>
+</li>
 </ul>
 <p>The exact numbers can differ slightly between compilers.</p>
 

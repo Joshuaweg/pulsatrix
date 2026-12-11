@@ -2953,6 +2953,8 @@ and implement four pure-virtual methods:</p>
 <p><code>compute_device()</code> is optional, but without it <code>Module::forward()</code> can't check that the input
 lives on the same device as the layer, and a CPU tensor reaching a GPU layer fails much later
 and less clearly. A layer with parameters usually returns its weight's device instead.</p>
+<p>Who calls each method you override:</p>
+<p><img alt="Callers on the left, your layer's methods on the right. Your code or a container calls Module::forward(), which is not virtual and checks the input against compute_device(), then calls forward_impl(), pure virtual, the computation. A training step, where SequentialModule chains layers in reverse, calls backward(), pure virtual, the gradient with respect to the input. LRP::explain() first checks supports_lrp_rule(), virtual, Epsilon by default, then calls propagate_relevance(), pure virtual, the LRP rule, required to compile. An optimizer step, Adam or SGD step(module), reaches named_parameters(), virtual and empty by default, through parameters(), which drops the names. A grey op_type() box, pure virtual, the layer's OpType, has no caller drawn" src="figures/module_callers.svg" /></p>
 <h3 id="the-lrp-rule-is-required">The LRP rule is required<a class="headerlink" href="#the-lrp-rule-is-required" title="Permanent link">&para;</a></h3>
 <p><code>propagate_relevance()</code> is pure virtual, so a layer without an LRP rule doesn't compile. This
 is deliberate: pulsatrix never falls back to a generic rule that may not fit the layer.</p>

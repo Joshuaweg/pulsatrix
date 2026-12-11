@@ -2690,6 +2690,7 @@ the <code>…</code> menu. Pages open in any browser and display in a Jupyter ce
 There are two views the SVG doesn't have: the training log, with one zoomable chart per scalar
 and a histogram per weight tag, and the feature dashboard, with statistics, the activation
 histogram and top examples.</p>
+<p><img alt="The bar chart page in a browser: hovering the &quot;clicks&quot; bar shows a tooltip with feature clicks and value -0.25, and the open … menu offers Save as SVG, Save as PNG and View Source" src="../figures/html_bar_chart_hover.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2756,6 +2757,8 @@ pulsatrix_svg<span class="w"> </span>run.json<span class="w"> </span>-o<span cla
 pulsatrix_svg<span class="w"> </span>feature.json<span class="w"> </span>-o<span class="w"> </span>feature.html<span class="w">                </span><span class="c1"># feature dashboard</span>
 pulsatrix_explain_text<span class="w"> </span>MODEL_DIR<span class="w"> </span><span class="s2">"some text"</span><span class="w"> </span>-o<span class="w"> </span>why.html<span class="w">  </span><span class="c1"># token relevance, straight from a model</span>
 </code></pre></div>
+<p>A training log page, from 3 epochs of the MNIST convolutional network logged into an <code>ImPlotMetricsSink</code> and written with <code>RenderTrainingLogHtml</code>. The page has one chart per scalar tag and one histogram per weight tag:</p>
+<p><img alt="A training log page with four charts: test accuracy on 1,000 held-out digits, rising from 91% at step 2,000 to about 96%; the training loss, averaged over 200 steps, falling from 1.4 to below 0.1; and histograms of the final classifier and convolution weights, both centred near zero" src="../figures/training_log_html.png" /></p>
 <p><strong>Text in every language.</strong> The token relevance page is plain HTML with no scripts. The browser
 lays out the text, so right-to-left scripts, joined Arabic letters, Indic conjuncts and emoji
 sequences all display correctly, and long text wraps to the window. Hover a piece to see its

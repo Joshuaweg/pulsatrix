@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="714" height="1044" viewBox="0 0 714 1044" role="img" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<title>SystemMonitor log, 1 s samples. Marks: &quot;idle&quot; at 0 s, &quot;cpu gemm 256&quot; at 10 s</title>
+<rect class="background" width="100%" height="100%" fill="#ffffff"/>
+<text class="chart-title" x="12" y="18" font-size="15" font-weight="bold" fill="#222222">SystemMonitor log, 1 s samples. Marks: &quot;idle&quot; at 0 s, &quot;cpu gemm 256&quot; at 10 s</text>
+<line class="legend-swatch" x1="45.84" y1="37.2" x2="60.24" y2="37.2" stroke="#4e79a7" stroke-width="2"/>
+<circle class="legend-marker" cx="53.04" cy="37.2" r="3.6" fill="#4e79a7"/>
+<text class="legend-label" x="65.04" y="41.4" text-anchor="start" fill="#222222">system CPU</text>
+<line class="legend-swatch" x1="151.44" y1="37.2" x2="165.84" y2="37.2" stroke="#f28e2b" stroke-width="2"/>
+<circle class="legend-marker" cx="158.64" cy="37.2" r="3.6" fill="#f28e2b"/>
+<text class="legend-label" x="170.64" y="41.4" text-anchor="start" fill="#222222">this process, share of all cores</text>
+<line class="legend-swatch" x1="415.44" y1="37.2" x2="429.84" y2="37.2" stroke="#59a14f" stroke-width="2"/>
+<circle class="legend-marker" cx="422.64" cy="37.2" r="3.6" fill="#59a14f"/>
+<text class="legend-label" x="434.64" y="41.4" text-anchor="start" fill="#222222">GPU</text>
+<line class="legend-swatch" x1="470.64" y1="37.2" x2="485.04" y2="37.2" stroke="#e15759" stroke-width="2"/>
+<circle class="legend-marker" cx="477.84" cy="37.2" r="3.6" fill="#e15759"/>
+<text class="legend-label" x="489.84" y="41.4" text-anchor="start" fill="#222222">CPU (Tctl)</text>
+<line class="legend-swatch" x1="576.24" y1="37.2" x2="590.64" y2="37.2" stroke="#76b7b2" stroke-width="2"/>
+<circle class="legend-marker" cx="583.44" cy="37.2" r="3.6" fill="#76b7b2"/>
+<text class="legend-label" x="595.44" y="41.4" text-anchor="start" fill="#222222">GPU edge</text>
+<line class="legend-swatch" x1="45.84" y1="54" x2="60.24" y2="54" stroke="#edc948" stroke-width="2"/>
+<circle class="legend-marker" cx="53.04" cy="54" r="3.6" fill="#edc948"/>
+<text class="legend-label" x="65.04" y="58.2" text-anchor="start" fill="#222222">package power</text>
+<line class="legend-swatch" x1="173.04" y1="54" x2="187.44" y2="54" stroke="#b07aa1" stroke-width="2"/>
+<circle class="legend-marker" cx="180.24" cy="54" r="3.6" fill="#b07aa1"/>
+<text class="legend-label" x="192.24" y="58.2" text-anchor="start" fill="#222222">system RAM</text>
+<line class="legend-swatch" x1="278.64" y1="54" x2="293.04" y2="54" stroke="#ff9da7" stroke-width="2"/>
+<circle class="legend-marker" cx="285.84" cy="54" r="3.6" fill="#ff9da7"/>
+<text class="legend-label" x="297.84" y="58.2" text-anchor="start" fill="#222222">GPU VRAM</text>
+<text class="panel-title" x="45.84" y="81.6" text-anchor="start" fill="#222222" font-weight="bold">utilization (%)</text>
+<line class="grid" x1="45.84" y1="280.8" x2="702" y2="280.8" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="246.58" x2="702" y2="246.58" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="212.35" x2="702" y2="212.35" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="178.13" x2="702" y2="178.13" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="143.91" x2="702" y2="143.91" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="109.68" x2="702" y2="109.68" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="45.84" y1="88.8" x2="45.84" y2="280.8" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="41.64" y1="280.8" x2="45.84" y2="280.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="284.4" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="41.64" y1="246.58" x2="45.84" y2="246.58" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="250.18" text-anchor="end" fill="#666666" font-size="10.2">5</text>
+<line class="tick" x1="41.64" y1="212.35" x2="45.84" y2="212.35" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="215.95" text-anchor="end" fill="#666666" font-size="10.2">10</text>
+<line class="tick" x1="41.64" y1="178.13" x2="45.84" y2="178.13" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="181.73" text-anchor="end" fill="#666666" font-size="10.2">15</text>
+<line class="tick" x1="41.64" y1="143.91" x2="45.84" y2="143.91" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="147.51" text-anchor="end" fill="#666666" font-size="10.2">20</text>
+<line class="tick" x1="41.64" y1="109.68" x2="45.84" y2="109.68" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="113.28" text-anchor="end" fill="#666666" font-size="10.2">25</text>
+<line class="axis" x1="45.84" y1="280.8" x2="702" y2="280.8" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="54.95" y1="280.8" x2="54.95" y2="285" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="54.95" y="297" text-anchor="middle" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="157.82" y1="280.8" x2="157.82" y2="285" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="157.82" y="297" text-anchor="middle" fill="#666666" font-size="10.2">5</text>
+<line class="tick" x1="260.68" y1="280.8" x2="260.68" y2="285" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="260.68" y="297" text-anchor="middle" fill="#666666" font-size="10.2">10</text>
+<line class="tick" x1="363.55" y1="280.8" x2="363.55" y2="285" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="363.55" y="297" text-anchor="middle" fill="#666666" font-size="10.2">15</text>
+<line class="tick" x1="466.42" y1="280.8" x2="466.42" y2="285" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="466.42" y="297" text-anchor="middle" fill="#666666" font-size="10.2">20</text>
+<line class="tick" x1="569.29" y1="280.8" x2="569.29" y2="285" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="569.29" y="297" text-anchor="middle" fill="#666666" font-size="10.2">25</text>
+<line class="tick" x1="672.15" y1="280.8" x2="672.15" y2="285" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="672.15" y="297" text-anchor="middle" fill="#666666" font-size="10.2">30</text>
+<polyline class="series" points="75.67,277.38 96.12,277.8 116.73,261.91 137.26,271.58 157.86,277.37 178.41,277.37 198.98,267.94 219.56,272 240.13,242.35 260.7,235.26 281.28,189.42 301.85,200.06 322.42,189.45 343,97.94 363.57,203.96 384.15,205.22 404.72,200.25 425.29,203.56 445.87,203.06 466.44,196.95 487.01,201.43 507.59,201.78 528.26,195.32 548.73,190.58 569.31,201.99 589.88,201.99 610.45,148.11 631.03,166.72 651.6,160.93 672.17,161.94" fill="none" stroke="#4e79a7" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="75.67" cy="277.38" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 1.01, y 0.5</title></circle>
+<circle class="point" cx="96.12" cy="277.8" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 2, y 0.439</title></circle>
+<circle class="point" cx="116.73" cy="261.91" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 3, y 2.76</title></circle>
+<circle class="point" cx="137.26" cy="271.58" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 4, y 1.35</title></circle>
+<circle class="point" cx="157.86" cy="277.37" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 5, y 0.501</title></circle>
+<circle class="point" cx="178.41" cy="277.37" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 6, y 0.501</title></circle>
+<circle class="point" cx="198.98" cy="267.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 7, y 1.88</title></circle>
+<circle class="point" cx="219.56" cy="272" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 8, y 1.28</title></circle>
+<circle class="point" cx="240.13" cy="242.35" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 9, y 5.62</title></circle>
+<circle class="point" cx="260.7" cy="235.26" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 10, y 6.65</title></circle>
+<circle class="point" cx="281.28" cy="189.42" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 11, y 13.3</title></circle>
+<circle class="point" cx="301.85" cy="200.06" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 12, y 11.8</title></circle>
+<circle class="point" cx="322.42" cy="189.45" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 13, y 13.3</title></circle>
+<circle class="point" cx="343" cy="97.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 14, y 26.7</title></circle>
+<circle class="point" cx="363.57" cy="203.96" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 15, y 11.2</title></circle>
+<circle class="point" cx="384.15" cy="205.22" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 16, y 11</title></circle>
+<circle class="point" cx="404.72" cy="200.25" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 17, y 11.8</title></circle>
+<circle class="point" cx="425.29" cy="203.56" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 18, y 11.3</title></circle>
+<circle class="point" cx="445.87" cy="203.06" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 19, y 11.4</title></circle>
+<circle class="point" cx="466.44" cy="196.95" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 20, y 12.2</title></circle>
+<circle class="point" cx="487.01" cy="201.43" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 21, y 11.6</title></circle>
+<circle class="point" cx="507.59" cy="201.78" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 22, y 11.5</title></circle>
+<circle class="point" cx="528.26" cy="195.32" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 23, y 12.5</title></circle>
+<circle class="point" cx="548.73" cy="190.58" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 24, y 13.2</title></circle>
+<circle class="point" cx="569.31" cy="201.99" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 25, y 11.5</title></circle>
+<circle class="point" cx="589.88" cy="201.99" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 26, y 11.5</title></circle>
+<circle class="point" cx="610.45" cy="148.11" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 27, y 19.4</title></circle>
+<circle class="point" cx="631.03" cy="166.72" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 28, y 16.7</title></circle>
+<circle class="point" cx="651.6" cy="160.93" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 29, y 17.5</title></circle>
+<circle class="point" cx="672.17" cy="161.94" r="3.96" fill="#4e79a7" stroke="#ffffff" stroke-width="1.5"><title>system CPU: elapsed time (s) 30, y 17.4</title></circle>
+<polyline class="series" points="75.67,280.8 96.12,280.8 116.73,280.8 137.26,280.59 157.86,280.8 178.41,280.8 198.98,280.8 219.56,280.8 240.13,280.59 260.7,280.8 281.28,205.72 301.85,207.22 322.42,205.51 343,207 363.57,205.51 384.15,207.86 404.72,205.72 425.29,206.15 445.87,206.15 466.44,205.51 487.01,206.37 507.59,205.29 528.26,206.32 548.73,207.27 569.31,207.01 589.88,207.44 610.45,206.57 631.03,206.79 651.6,206.37 672.17,206.36" fill="none" stroke="#f28e2b" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="75.67" cy="280.8" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 1.01, y 0</title></circle>
+<circle class="point" cx="96.12" cy="280.8" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 2, y 0</title></circle>
+<circle class="point" cx="116.73" cy="280.8" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 3, y 0</title></circle>
+<circle class="point" cx="137.26" cy="280.59" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 4, y 0.0313</title></circle>
+<circle class="point" cx="157.86" cy="280.8" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 5, y 0</title></circle>
+<circle class="point" cx="178.41" cy="280.8" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 6, y 0</title></circle>
+<circle class="point" cx="198.98" cy="280.8" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 7, y 0</title></circle>
+<circle class="point" cx="219.56" cy="280.8" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 8, y 0</title></circle>
+<circle class="point" cx="240.13" cy="280.59" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 9, y 0.0312</title></circle>
+<circle class="point" cx="260.7" cy="280.8" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 10, y 0</title></circle>
+<circle class="point" cx="281.28" cy="205.72" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 11, y 11</title></circle>
+<circle class="point" cx="301.85" cy="207.22" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 12, y 10.7</title></circle>
+<circle class="point" cx="322.42" cy="205.51" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 13, y 11</title></circle>
+<circle class="point" cx="343" cy="207" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 14, y 10.8</title></circle>
+<circle class="point" cx="363.57" cy="205.51" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 15, y 11</title></circle>
+<circle class="point" cx="384.15" cy="207.86" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 16, y 10.7</title></circle>
+<circle class="point" cx="404.72" cy="205.72" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 17, y 11</title></circle>
+<circle class="point" cx="425.29" cy="206.15" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 18, y 10.9</title></circle>
+<circle class="point" cx="445.87" cy="206.15" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 19, y 10.9</title></circle>
+<circle class="point" cx="466.44" cy="205.51" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 20, y 11</title></circle>
+<circle class="point" cx="487.01" cy="206.37" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 21, y 10.9</title></circle>
+<circle class="point" cx="507.59" cy="205.29" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 22, y 11</title></circle>
+<circle class="point" cx="528.26" cy="206.32" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 23, y 10.9</title></circle>
+<circle class="point" cx="548.73" cy="207.27" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 24, y 10.7</title></circle>
+<circle class="point" cx="569.31" cy="207.01" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 25, y 10.8</title></circle>
+<circle class="point" cx="589.88" cy="207.44" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 26, y 10.7</title></circle>
+<circle class="point" cx="610.45" cy="206.57" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 27, y 10.8</title></circle>
+<circle class="point" cx="631.03" cy="206.79" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 28, y 10.8</title></circle>
+<circle class="point" cx="651.6" cy="206.37" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 29, y 10.9</title></circle>
+<circle class="point" cx="672.17" cy="206.36" r="3.96" fill="#f28e2b" stroke="#ffffff" stroke-width="1.5"><title>this process, share of all cores: elapsed time (s) 30, y 10.9</title></circle>
+<polyline class="series" points="75.67,280.8 96.12,280.8 116.73,280.8 137.26,280.8 157.86,280.8 178.41,280.8 198.98,280.8 219.56,280.8 240.13,280.8 260.7,280.8 281.28,280.8 301.85,273.96 322.42,273.96 343,280.8 363.57,280.8 384.15,280.8 404.72,280.8 425.29,273.96 445.87,280.8 466.44,280.8 487.01,280.8 507.59,280.8 528.26,280.8 548.73,280.8 569.31,280.8 589.88,280.8 610.45,280.8 631.03,280.8 651.6,280.8 672.17,280.8" fill="none" stroke="#59a14f" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="75.67" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 1.01, y 0</title></circle>
+<circle class="point" cx="96.12" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 2, y 0</title></circle>
+<circle class="point" cx="116.73" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 3, y 0</title></circle>
+<circle class="point" cx="137.26" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 4, y 0</title></circle>
+<circle class="point" cx="157.86" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 5, y 0</title></circle>
+<circle class="point" cx="178.41" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 6, y 0</title></circle>
+<circle class="point" cx="198.98" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 7, y 0</title></circle>
+<circle class="point" cx="219.56" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 8, y 0</title></circle>
+<circle class="point" cx="240.13" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 9, y 0</title></circle>
+<circle class="point" cx="260.7" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 10, y 0</title></circle>
+<circle class="point" cx="281.28" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 11, y 0</title></circle>
+<circle class="point" cx="301.85" cy="273.96" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 12, y 1</title></circle>
+<circle class="point" cx="322.42" cy="273.96" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 13, y 1</title></circle>
+<circle class="point" cx="343" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 14, y 0</title></circle>
+<circle class="point" cx="363.57" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 15, y 0</title></circle>
+<circle class="point" cx="384.15" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 16, y 0</title></circle>
+<circle class="point" cx="404.72" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 17, y 0</title></circle>
+<circle class="point" cx="425.29" cy="273.96" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 18, y 1</title></circle>
+<circle class="point" cx="445.87" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 19, y 0</title></circle>
+<circle class="point" cx="466.44" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 20, y 0</title></circle>
+<circle class="point" cx="487.01" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 21, y 0</title></circle>
+<circle class="point" cx="507.59" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 22, y 0</title></circle>
+<circle class="point" cx="528.26" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 23, y 0</title></circle>
+<circle class="point" cx="548.73" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 24, y 0</title></circle>
+<circle class="point" cx="569.31" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 25, y 0</title></circle>
+<circle class="point" cx="589.88" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 26, y 0</title></circle>
+<circle class="point" cx="610.45" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 27, y 0</title></circle>
+<circle class="point" cx="631.03" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 28, y 0</title></circle>
+<circle class="point" cx="651.6" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 29, y 0</title></circle>
+<circle class="point" cx="672.17" cy="280.8" r="3.96" fill="#59a14f" stroke="#ffffff" stroke-width="1.5"><title>GPU: elapsed time (s) 30, y 0</title></circle>
+<text class="panel-title" x="45.84" y="319.2" text-anchor="start" fill="#222222" font-weight="bold">temperature (°C)</text>
+<line class="grid" x1="45.84" y1="518.4" x2="702" y2="518.4" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="478.16" x2="702" y2="478.16" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="437.91" x2="702" y2="437.91" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="397.67" x2="702" y2="397.67" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="357.43" x2="702" y2="357.43" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="45.84" y1="326.4" x2="45.84" y2="518.4" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="41.64" y1="518.4" x2="45.84" y2="518.4" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="522" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="41.64" y1="478.16" x2="45.84" y2="478.16" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="481.76" text-anchor="end" fill="#666666" font-size="10.2">20</text>
+<line class="tick" x1="41.64" y1="437.91" x2="45.84" y2="437.91" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="441.51" text-anchor="end" fill="#666666" font-size="10.2">40</text>
+<line class="tick" x1="41.64" y1="397.67" x2="45.84" y2="397.67" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="401.27" text-anchor="end" fill="#666666" font-size="10.2">60</text>
+<line class="tick" x1="41.64" y1="357.43" x2="45.84" y2="357.43" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="361.03" text-anchor="end" fill="#666666" font-size="10.2">80</text>
+<line class="axis" x1="45.84" y1="518.4" x2="702" y2="518.4" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="54.95" y1="518.4" x2="54.95" y2="522.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="54.95" y="534.6" text-anchor="middle" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="157.82" y1="518.4" x2="157.82" y2="522.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="157.82" y="534.6" text-anchor="middle" fill="#666666" font-size="10.2">5</text>
+<line class="tick" x1="260.68" y1="518.4" x2="260.68" y2="522.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="260.68" y="534.6" text-anchor="middle" fill="#666666" font-size="10.2">10</text>
+<line class="tick" x1="363.55" y1="518.4" x2="363.55" y2="522.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="363.55" y="534.6" text-anchor="middle" fill="#666666" font-size="10.2">15</text>
+<line class="tick" x1="466.42" y1="518.4" x2="466.42" y2="522.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="466.42" y="534.6" text-anchor="middle" fill="#666666" font-size="10.2">20</text>
+<line class="tick" x1="569.29" y1="518.4" x2="569.29" y2="522.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="569.29" y="534.6" text-anchor="middle" fill="#666666" font-size="10.2">25</text>
+<line class="tick" x1="672.15" y1="518.4" x2="672.15" y2="522.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="672.15" y="534.6" text-anchor="middle" fill="#666666" font-size="10.2">30</text>
+<polyline class="series" points="75.67,453.76 96.12,454.01 116.73,454.01 137.26,454.01 157.86,454.01 178.41,454.01 198.98,454.01 219.56,454.01 240.13,453 260.7,450.74 281.28,400.94 301.85,377.55 322.42,365.22 343,353.9 363.57,361.45 384.15,363.71 404.72,367.49 425.29,369.75 445.87,367.99 466.44,361.45 487.01,357.17 507.59,354.16 528.26,353.9 548.73,356.92 569.31,359.69 589.88,361.7 610.45,347.62 631.03,343.09 651.6,335.54 672.17,335.54" fill="none" stroke="#e15759" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="75.67" cy="453.76" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 1.01, y 32.1</title></circle>
+<circle class="point" cx="96.12" cy="454.01" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 2, y 32</title></circle>
+<circle class="point" cx="116.73" cy="454.01" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 3, y 32</title></circle>
+<circle class="point" cx="137.26" cy="454.01" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 4, y 32</title></circle>
+<circle class="point" cx="157.86" cy="454.01" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 5, y 32</title></circle>
+<circle class="point" cx="178.41" cy="454.01" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 6, y 32</title></circle>
+<circle class="point" cx="198.98" cy="454.01" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 7, y 32</title></circle>
+<circle class="point" cx="219.56" cy="454.01" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 8, y 32</title></circle>
+<circle class="point" cx="240.13" cy="453" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 9, y 32.5</title></circle>
+<circle class="point" cx="260.7" cy="450.74" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 10, y 33.6</title></circle>
+<circle class="point" cx="281.28" cy="400.94" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 11, y 58.4</title></circle>
+<circle class="point" cx="301.85" cy="377.55" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 12, y 70</title></circle>
+<circle class="point" cx="322.42" cy="365.22" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 13, y 76.1</title></circle>
+<circle class="point" cx="343" cy="353.9" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 14, y 81.8</title></circle>
+<circle class="point" cx="363.57" cy="361.45" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 15, y 78</title></circle>
+<circle class="point" cx="384.15" cy="363.71" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 16, y 76.9</title></circle>
+<circle class="point" cx="404.72" cy="367.49" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 17, y 75</title></circle>
+<circle class="point" cx="425.29" cy="369.75" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 18, y 73.9</title></circle>
+<circle class="point" cx="445.87" cy="367.99" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 19, y 74.8</title></circle>
+<circle class="point" cx="466.44" cy="361.45" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 20, y 78</title></circle>
+<circle class="point" cx="487.01" cy="357.17" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 21, y 80.1</title></circle>
+<circle class="point" cx="507.59" cy="354.16" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 22, y 81.6</title></circle>
+<circle class="point" cx="528.26" cy="353.9" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 23, y 81.8</title></circle>
+<circle class="point" cx="548.73" cy="356.92" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 24, y 80.2</title></circle>
+<circle class="point" cx="569.31" cy="359.69" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 25, y 78.9</title></circle>
+<circle class="point" cx="589.88" cy="361.7" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 26, y 77.9</title></circle>
+<circle class="point" cx="610.45" cy="347.62" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 27, y 84.9</title></circle>
+<circle class="point" cx="631.03" cy="343.09" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 28, y 87.1</title></circle>
+<circle class="point" cx="651.6" cy="335.54" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 29, y 90.9</title></circle>
+<circle class="point" cx="672.17" cy="335.54" r="3.96" fill="#e15759" stroke="#ffffff" stroke-width="1.5"><title>CPU (Tctl): elapsed time (s) 30, y 90.9</title></circle>
+<polyline class="series" points="75.67,460.05 96.12,460.05 116.73,460.05 137.26,458.03 157.86,458.03 178.41,460.05 198.98,458.03 219.56,458.03 240.13,458.03 260.7,456.02 281.28,454.01 301.85,452 322.42,449.99 343,447.97 363.57,449.99 384.15,449.99 404.72,449.99 425.29,447.97 445.87,449.99 466.44,447.97 487.01,447.97 507.59,447.97 528.26,445.96 548.73,445.96 569.31,447.97 589.88,445.96 610.45,441.94 631.03,443.95 651.6,443.95 672.17,441.94" fill="none" stroke="#76b7b2" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="75.67" cy="460.05" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 1.01, y 29</title></circle>
+<circle class="point" cx="96.12" cy="460.05" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 2, y 29</title></circle>
+<circle class="point" cx="116.73" cy="460.05" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 3, y 29</title></circle>
+<circle class="point" cx="137.26" cy="458.03" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 4, y 30</title></circle>
+<circle class="point" cx="157.86" cy="458.03" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 5, y 30</title></circle>
+<circle class="point" cx="178.41" cy="460.05" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 6, y 29</title></circle>
+<circle class="point" cx="198.98" cy="458.03" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 7, y 30</title></circle>
+<circle class="point" cx="219.56" cy="458.03" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 8, y 30</title></circle>
+<circle class="point" cx="240.13" cy="458.03" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 9, y 30</title></circle>
+<circle class="point" cx="260.7" cy="456.02" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 10, y 31</title></circle>
+<circle class="point" cx="281.28" cy="454.01" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 11, y 32</title></circle>
+<circle class="point" cx="301.85" cy="452" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 12, y 33</title></circle>
+<circle class="point" cx="322.42" cy="449.99" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 13, y 34</title></circle>
+<circle class="point" cx="343" cy="447.97" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 14, y 35</title></circle>
+<circle class="point" cx="363.57" cy="449.99" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 15, y 34</title></circle>
+<circle class="point" cx="384.15" cy="449.99" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 16, y 34</title></circle>
+<circle class="point" cx="404.72" cy="449.99" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 17, y 34</title></circle>
+<circle class="point" cx="425.29" cy="447.97" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 18, y 35</title></circle>
+<circle class="point" cx="445.87" cy="449.99" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 19, y 34</title></circle>
+<circle class="point" cx="466.44" cy="447.97" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 20, y 35</title></circle>
+<circle class="point" cx="487.01" cy="447.97" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 21, y 35</title></circle>
+<circle class="point" cx="507.59" cy="447.97" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 22, y 35</title></circle>
+<circle class="point" cx="528.26" cy="445.96" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 23, y 36</title></circle>
+<circle class="point" cx="548.73" cy="445.96" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 24, y 36</title></circle>
+<circle class="point" cx="569.31" cy="447.97" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 25, y 35</title></circle>
+<circle class="point" cx="589.88" cy="445.96" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 26, y 36</title></circle>
+<circle class="point" cx="610.45" cy="441.94" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 27, y 38</title></circle>
+<circle class="point" cx="631.03" cy="443.95" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 28, y 37</title></circle>
+<circle class="point" cx="651.6" cy="443.95" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 29, y 37</title></circle>
+<circle class="point" cx="672.17" cy="441.94" r="3.96" fill="#76b7b2" stroke="#ffffff" stroke-width="1.5"><title>GPU edge: elapsed time (s) 30, y 38</title></circle>
+<text class="panel-title" x="45.84" y="556.8" text-anchor="start" fill="#222222" font-weight="bold">amdgpu power, whole APU package (W)</text>
+<line class="grid" x1="45.84" y1="756" x2="702" y2="756" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="714.26" x2="702" y2="714.26" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="672.51" x2="702" y2="672.51" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="630.77" x2="702" y2="630.77" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="589.02" x2="702" y2="589.02" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="45.84" y1="564" x2="45.84" y2="756" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="41.64" y1="756" x2="45.84" y2="756" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="759.6" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="41.64" y1="714.26" x2="45.84" y2="714.26" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="717.86" text-anchor="end" fill="#666666" font-size="10.2">20</text>
+<line class="tick" x1="41.64" y1="672.51" x2="45.84" y2="672.51" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="676.11" text-anchor="end" fill="#666666" font-size="10.2">40</text>
+<line class="tick" x1="41.64" y1="630.77" x2="45.84" y2="630.77" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="634.37" text-anchor="end" fill="#666666" font-size="10.2">60</text>
+<line class="tick" x1="41.64" y1="589.02" x2="45.84" y2="589.02" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="592.62" text-anchor="end" fill="#666666" font-size="10.2">80</text>
+<line class="axis" x1="45.84" y1="756" x2="702" y2="756" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="54.95" y1="756" x2="54.95" y2="760.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="54.95" y="772.2" text-anchor="middle" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="157.82" y1="756" x2="157.82" y2="760.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="157.82" y="772.2" text-anchor="middle" fill="#666666" font-size="10.2">5</text>
+<line class="tick" x1="260.68" y1="756" x2="260.68" y2="760.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="260.68" y="772.2" text-anchor="middle" fill="#666666" font-size="10.2">10</text>
+<line class="tick" x1="363.55" y1="756" x2="363.55" y2="760.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="363.55" y="772.2" text-anchor="middle" fill="#666666" font-size="10.2">15</text>
+<line class="tick" x1="466.42" y1="756" x2="466.42" y2="760.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="466.42" y="772.2" text-anchor="middle" fill="#666666" font-size="10.2">20</text>
+<line class="tick" x1="569.29" y1="756" x2="569.29" y2="760.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="569.29" y="772.2" text-anchor="middle" fill="#666666" font-size="10.2">25</text>
+<line class="tick" x1="672.15" y1="756" x2="672.15" y2="760.2" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="672.15" y="772.2" text-anchor="middle" fill="#666666" font-size="10.2">30</text>
+<polyline class="series" points="75.67,741.46 96.12,743.34 116.73,739.37 137.26,738.97 157.86,742.67 178.41,743.61 198.98,739.29 219.56,738.91 240.13,726.9 260.7,718.73 281.28,647.74 301.85,626.1 322.42,610.91 343,579.39 363.57,596.54 384.15,607.3 404.72,606.46 425.29,607.53 445.87,607.98 466.44,608.36 487.01,610.18 507.59,610.34 528.26,607.5 548.73,604.52 569.31,606.6 589.88,607.75 610.45,580.68 631.03,576.5 651.6,575.32 672.17,573.14" fill="none" stroke="#edc948" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="75.67" cy="741.46" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 1.01, y 6.97</title></circle>
+<circle class="point" cx="96.12" cy="743.34" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 2, y 6.07</title></circle>
+<circle class="point" cx="116.73" cy="739.37" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 3, y 7.97</title></circle>
+<circle class="point" cx="137.26" cy="738.97" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 4, y 8.16</title></circle>
+<circle class="point" cx="157.86" cy="742.67" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 5, y 6.39</title></circle>
+<circle class="point" cx="178.41" cy="743.61" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 6, y 5.93</title></circle>
+<circle class="point" cx="198.98" cy="739.29" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 7, y 8</title></circle>
+<circle class="point" cx="219.56" cy="738.91" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 8, y 8.19</title></circle>
+<circle class="point" cx="240.13" cy="726.9" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 9, y 13.9</title></circle>
+<circle class="point" cx="260.7" cy="718.73" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 10, y 17.9</title></circle>
+<circle class="point" cx="281.28" cy="647.74" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 11, y 51.9</title></circle>
+<circle class="point" cx="301.85" cy="626.1" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 12, y 62.2</title></circle>
+<circle class="point" cx="322.42" cy="610.91" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 13, y 69.5</title></circle>
+<circle class="point" cx="343" cy="579.39" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 14, y 84.6</title></circle>
+<circle class="point" cx="363.57" cy="596.54" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 15, y 76.4</title></circle>
+<circle class="point" cx="384.15" cy="607.3" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 16, y 71.2</title></circle>
+<circle class="point" cx="404.72" cy="606.46" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 17, y 71.6</title></circle>
+<circle class="point" cx="425.29" cy="607.53" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 18, y 71.1</title></circle>
+<circle class="point" cx="445.87" cy="607.98" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 19, y 70.9</title></circle>
+<circle class="point" cx="466.44" cy="608.36" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 20, y 70.7</title></circle>
+<circle class="point" cx="487.01" cy="610.18" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 21, y 69.9</title></circle>
+<circle class="point" cx="507.59" cy="610.34" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 22, y 69.8</title></circle>
+<circle class="point" cx="528.26" cy="607.5" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 23, y 71.1</title></circle>
+<circle class="point" cx="548.73" cy="604.52" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 24, y 72.6</title></circle>
+<circle class="point" cx="569.31" cy="606.6" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 25, y 71.6</title></circle>
+<circle class="point" cx="589.88" cy="607.75" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 26, y 71</title></circle>
+<circle class="point" cx="610.45" cy="580.68" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 27, y 84</title></circle>
+<circle class="point" cx="631.03" cy="576.5" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 28, y 86</title></circle>
+<circle class="point" cx="651.6" cy="575.32" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 29, y 86.6</title></circle>
+<circle class="point" cx="672.17" cy="573.14" r="3.96" fill="#edc948" stroke="#ffffff" stroke-width="1.5"><title>package power: elapsed time (s) 30, y 87.6</title></circle>
+<text class="panel-title" x="45.84" y="794.4" text-anchor="start" fill="#222222" font-weight="bold">memory used (GiB)</text>
+<line class="grid" x1="45.84" y1="993.6" x2="702" y2="993.6" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="967.61" x2="702" y2="967.61" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="941.61" x2="702" y2="941.61" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="915.62" x2="702" y2="915.62" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="889.62" x2="702" y2="889.62" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="863.63" x2="702" y2="863.63" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="837.64" x2="702" y2="837.64" stroke="#eeeeee" stroke-width="1"/>
+<line class="grid" x1="45.84" y1="811.64" x2="702" y2="811.64" stroke="#eeeeee" stroke-width="1"/>
+<line class="axis" x1="45.84" y1="801.6" x2="45.84" y2="993.6" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="41.64" y1="993.6" x2="45.84" y2="993.6" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="997.2" text-anchor="end" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="41.64" y1="967.61" x2="45.84" y2="967.61" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="971.21" text-anchor="end" fill="#666666" font-size="10.2">1</text>
+<line class="tick" x1="41.64" y1="941.61" x2="45.84" y2="941.61" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="945.21" text-anchor="end" fill="#666666" font-size="10.2">2</text>
+<line class="tick" x1="41.64" y1="915.62" x2="45.84" y2="915.62" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="919.22" text-anchor="end" fill="#666666" font-size="10.2">3</text>
+<line class="tick" x1="41.64" y1="889.62" x2="45.84" y2="889.62" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="893.22" text-anchor="end" fill="#666666" font-size="10.2">4</text>
+<line class="tick" x1="41.64" y1="863.63" x2="45.84" y2="863.63" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="867.23" text-anchor="end" fill="#666666" font-size="10.2">5</text>
+<line class="tick" x1="41.64" y1="837.64" x2="45.84" y2="837.64" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="841.24" text-anchor="end" fill="#666666" font-size="10.2">6</text>
+<line class="tick" x1="41.64" y1="811.64" x2="45.84" y2="811.64" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="39.84" y="815.24" text-anchor="end" fill="#666666" font-size="10.2">7</text>
+<line class="axis" x1="45.84" y1="993.6" x2="702" y2="993.6" stroke="#999999" stroke-width="1"/>
+<line class="tick" x1="54.95" y1="993.6" x2="54.95" y2="997.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="54.95" y="1009.8" text-anchor="middle" fill="#666666" font-size="10.2">0</text>
+<line class="tick" x1="157.82" y1="993.6" x2="157.82" y2="997.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="157.82" y="1009.8" text-anchor="middle" fill="#666666" font-size="10.2">5</text>
+<line class="tick" x1="260.68" y1="993.6" x2="260.68" y2="997.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="260.68" y="1009.8" text-anchor="middle" fill="#666666" font-size="10.2">10</text>
+<line class="tick" x1="363.55" y1="993.6" x2="363.55" y2="997.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="363.55" y="1009.8" text-anchor="middle" fill="#666666" font-size="10.2">15</text>
+<line class="tick" x1="466.42" y1="993.6" x2="466.42" y2="997.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="466.42" y="1009.8" text-anchor="middle" fill="#666666" font-size="10.2">20</text>
+<line class="tick" x1="569.29" y1="993.6" x2="569.29" y2="997.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="569.29" y="1009.8" text-anchor="middle" fill="#666666" font-size="10.2">25</text>
+<line class="tick" x1="672.15" y1="993.6" x2="672.15" y2="997.8" stroke="#999999" stroke-width="1"/>
+<text class="tick-label" x="672.15" y="1009.8" text-anchor="middle" fill="#666666" font-size="10.2">30</text>
+<polyline class="series" points="75.67,829.25 96.12,829.56 116.73,829.2 137.26,829.32 157.86,829.44 178.41,829.49 198.98,829.35 219.56,829.11 240.13,827.67 260.7,826.51 281.28,826.21 301.85,827.67 322.42,825.98 343,824.19 363.57,824.24 384.15,826.67 404.72,825.78 425.29,826.4 445.87,826.6 466.44,828.34 487.01,828.7 507.59,829.12 528.26,827.25 548.73,825.32 569.31,825.48 589.88,827.31 610.45,820.14 631.03,810.74 651.6,810.81 672.17,812.33" fill="none" stroke="#b07aa1" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="75.67" cy="829.25" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 1.01, y 6.32</title></circle>
+<circle class="point" cx="96.12" cy="829.56" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 2, y 6.31</title></circle>
+<circle class="point" cx="116.73" cy="829.2" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 3, y 6.32</title></circle>
+<circle class="point" cx="137.26" cy="829.32" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 4, y 6.32</title></circle>
+<circle class="point" cx="157.86" cy="829.44" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 5, y 6.32</title></circle>
+<circle class="point" cx="178.41" cy="829.49" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 6, y 6.31</title></circle>
+<circle class="point" cx="198.98" cy="829.35" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 7, y 6.32</title></circle>
+<circle class="point" cx="219.56" cy="829.11" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 8, y 6.33</title></circle>
+<circle class="point" cx="240.13" cy="827.67" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 9, y 6.38</title></circle>
+<circle class="point" cx="260.7" cy="826.51" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 10, y 6.43</title></circle>
+<circle class="point" cx="281.28" cy="826.21" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 11, y 6.44</title></circle>
+<circle class="point" cx="301.85" cy="827.67" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 12, y 6.38</title></circle>
+<circle class="point" cx="322.42" cy="825.98" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 13, y 6.45</title></circle>
+<circle class="point" cx="343" cy="824.19" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 14, y 6.52</title></circle>
+<circle class="point" cx="363.57" cy="824.24" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 15, y 6.52</title></circle>
+<circle class="point" cx="384.15" cy="826.67" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 16, y 6.42</title></circle>
+<circle class="point" cx="404.72" cy="825.78" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 17, y 6.46</title></circle>
+<circle class="point" cx="425.29" cy="826.4" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 18, y 6.43</title></circle>
+<circle class="point" cx="445.87" cy="826.6" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 19, y 6.42</title></circle>
+<circle class="point" cx="466.44" cy="828.34" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 20, y 6.36</title></circle>
+<circle class="point" cx="487.01" cy="828.7" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 21, y 6.34</title></circle>
+<circle class="point" cx="507.59" cy="829.12" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 22, y 6.33</title></circle>
+<circle class="point" cx="528.26" cy="827.25" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 23, y 6.4</title></circle>
+<circle class="point" cx="548.73" cy="825.32" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 24, y 6.47</title></circle>
+<circle class="point" cx="569.31" cy="825.48" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 25, y 6.47</title></circle>
+<circle class="point" cx="589.88" cy="827.31" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 26, y 6.4</title></circle>
+<circle class="point" cx="610.45" cy="820.14" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 27, y 6.67</title></circle>
+<circle class="point" cx="631.03" cy="810.74" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 28, y 7.03</title></circle>
+<circle class="point" cx="651.6" cy="810.81" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 29, y 7.03</title></circle>
+<circle class="point" cx="672.17" cy="812.33" r="3.96" fill="#b07aa1" stroke="#ffffff" stroke-width="1.5"><title>system RAM: elapsed time (s) 30, y 6.97</title></circle>
+<polyline class="series" points="75.67,984.31 96.12,984.31 116.73,984.31 137.26,984.31 157.86,984.31 178.41,984.31 198.98,984.31 219.56,984.31 240.13,984.31 260.7,984.31 281.28,984.31 301.85,984.31 322.42,984.31 343,984.31 363.57,984.31 384.15,984.31 404.72,984.31 425.29,984.31 445.87,984.31 466.44,984.31 487.01,984.31 507.59,984.31 528.26,984.31 548.73,984.31 569.31,984.31 589.88,984.31 610.45,984.31 631.03,984.31 651.6,984.31 672.17,984.31" fill="none" stroke="#ff9da7" stroke-width="2" stroke-linejoin="round"/>
+<circle class="point" cx="75.67" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 1.01, y 0.358</title></circle>
+<circle class="point" cx="96.12" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 2, y 0.358</title></circle>
+<circle class="point" cx="116.73" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 3, y 0.358</title></circle>
+<circle class="point" cx="137.26" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 4, y 0.358</title></circle>
+<circle class="point" cx="157.86" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 5, y 0.358</title></circle>
+<circle class="point" cx="178.41" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 6, y 0.358</title></circle>
+<circle class="point" cx="198.98" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 7, y 0.358</title></circle>
+<circle class="point" cx="219.56" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 8, y 0.358</title></circle>
+<circle class="point" cx="240.13" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 9, y 0.358</title></circle>
+<circle class="point" cx="260.7" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 10, y 0.358</title></circle>
+<circle class="point" cx="281.28" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 11, y 0.358</title></circle>
+<circle class="point" cx="301.85" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 12, y 0.358</title></circle>
+<circle class="point" cx="322.42" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 13, y 0.358</title></circle>
+<circle class="point" cx="343" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 14, y 0.358</title></circle>
+<circle class="point" cx="363.57" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 15, y 0.358</title></circle>
+<circle class="point" cx="384.15" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 16, y 0.358</title></circle>
+<circle class="point" cx="404.72" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 17, y 0.358</title></circle>
+<circle class="point" cx="425.29" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 18, y 0.358</title></circle>
+<circle class="point" cx="445.87" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 19, y 0.358</title></circle>
+<circle class="point" cx="466.44" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 20, y 0.358</title></circle>
+<circle class="point" cx="487.01" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 21, y 0.358</title></circle>
+<circle class="point" cx="507.59" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 22, y 0.358</title></circle>
+<circle class="point" cx="528.26" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 23, y 0.358</title></circle>
+<circle class="point" cx="548.73" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 24, y 0.358</title></circle>
+<circle class="point" cx="569.31" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 25, y 0.358</title></circle>
+<circle class="point" cx="589.88" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 26, y 0.358</title></circle>
+<circle class="point" cx="610.45" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 27, y 0.358</title></circle>
+<circle class="point" cx="631.03" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 28, y 0.358</title></circle>
+<circle class="point" cx="651.6" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 29, y 0.358</title></circle>
+<circle class="point" cx="672.17" cy="984.31" r="3.96" fill="#ff9da7" stroke="#ffffff" stroke-width="1.5"><title>GPU VRAM: elapsed time (s) 30, y 0.358</title></circle>
+<text class="axis-label" x="373.92" y="1024.8" text-anchor="middle" fill="#666666">elapsed time (s)</text>
+</svg>

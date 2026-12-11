@@ -3020,6 +3020,8 @@ explanations.</p>
 <li><strong>Check your setup</strong> against Hugging Face with three command-line tools (see
   <a href="#checking-against-hugging-face">Checking against Hugging Face</a>).</li>
 </ul>
+<p>From a downloaded model directory to what you can do with it:</p>
+<p><img alt="A Hugging Face model directory with config.json, model.safetensors and tokenizer.json feeds two loaders: LoadCausalLM, which returns a CausalLM, and LoadTokenizerJson, which gives ids, token strings and byte offsets. From the model, arrows fan out to five uses: generate, greedy or sampled with a KV cache; explain a prediction with AttnLRP; look inside the model with hooks, features, diffing, steering and attribution graphs; train or fine-tune it, since CausalLM is a Module; and score answers as log P(completion given prompt)" src="figures/lm_overview.svg" /></p>
 <h2 id="supported-models">Supported models<a class="headerlink" href="#supported-models" title="Permanent link">&para;</a></h2>
 <p>Decoder models in the Llama family load: Llama, SmolLM2, Qwen2/2.5, Qwen3 and Gemma 3. That
 covers:</p>
@@ -3139,6 +3141,8 @@ next token, explains that prediction with AttnLRP, and writes a figure:</p>
 </code></pre></div>
 <p>SmolLM2 predicts " Paris", and the figure colors each word by how much it supported that
 prediction:</p>
+<p><img alt="Word relevance for &quot; Paris&quot;: &quot;Eiffel&quot; deep red, &quot;The&quot; blue, the other words near neutral grey, with a color scale from -4.09 to +4.09" src="figures/paris_words.svg" /></p>
+<p>The same scores as numbers:</p>
 <table>
 <thead>
 <tr>
@@ -3169,7 +3173,9 @@ prediction:</p>
 </table>
 <p>Red means a word pushed the model toward " Paris" and blue means it pushed away. Leave out
 <code>--words</code> to see individual tokens instead: "Eiffel" is two tokens, "E" and "iffel", and nearly
-all of its relevance sits on "iffel". Other options:</p>
+all of its relevance sits on "iffel":</p>
+<p><img alt="Token relevance for the same sentence: &quot;iffel&quot; deep red, &quot;E&quot; pale red, &quot;The&quot; blue" src="figures/paris_tokens.svg" /></p>
+<p>Other options:</p>
 <ul>
 <li><code>-o out.json</code> writes the data instead of a figure, for <code>pulsatrix_svg</code> or your own code.</li>
 <li><code>--target " London"</code> explains a token of your choice instead of the most likely one.</li>
@@ -3353,6 +3359,8 @@ model on it reproduces that step.
 <code>ExplainCommitments</code> (<code>masked_diffusion_lrp.hpp</code>) uses that to explain generated tokens back to
 the prompt through every step that led to them; see
 <a href="../interpretability/diffusion-lrp/#d2-in-pulsatrix">D2 in pulsatrix</a>.</p>
+<p>The Confidence schedule filling a 32-token gap in a 1024-token passage, one token per step:</p>
+<p><img alt="A grid of the 32 masked positions, as rows in text order labelled with the token filled there, against the 32 steps, as columns. Each row is grey while its position is still masked, then coloured from its commit step on by the model's probability for that token. The two paragraph-break newlines are filled first, in steps 0 to 3. Then the end of the gap is filled, working back toward the start, and the word happy comes last, at step 31" src="figures/mdlm_commit_grid.svg" /></p>
 <p><strong>How MDLM loads.</strong> MDLM's blocks are DiT blocks with adaLN-Zero conditioning on the noise level,
 but MDLM-owt was trained with that conditioning switched off, so every modulation vector is a
 constant. <code>LoadEncoderLM</code> computes them once and folds them into the LayerNorms and output

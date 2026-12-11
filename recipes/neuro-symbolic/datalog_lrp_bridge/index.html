@@ -2834,6 +2834,8 @@ Relevance seeded at ancestor(a,d) = 1.00, traced to every base fact:
 
 conservation check: other base facts + relevance at x = 0.999993 (should equal seed 1.00)
 </code></pre></div>
+<p>The same trace as a picture, read right to left:</p>
+<p><img alt="ancestor(a,d), weight 0.465 and seeded with 1, splits into the path via b (weight 0.345, relevance 0.742) and the path via c (weight 0.120, relevance 0.258); the path via b gives 0.371 each to edge(a,b) and edge(b,d), the path via c 0.129 each to edge(a,c) and edge(c,d); edge(a,b), whose weight 0.574 comes from the network, passes its 0.371 on to the input x = 0.5" src="../figures/datalog_relevance_trace.svg" /></p>
 <h2 id="whats-happening">What's happening<a class="headerlink" href="#whats-happening" title="Permanent link">&para;</a></h2>
 <p><strong>Forward: the query weight and its gradient.</strong> The weight of <code>edge(a,b)</code> is the output of a
 neural predicate: a <code>LinearModule(1,1)</code> followed by a sigmoid. The other three edges are

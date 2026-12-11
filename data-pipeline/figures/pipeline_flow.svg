@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="911" height="296" viewBox="0 0 911 296" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Data pipeline: from files to batches</title><desc>Files on disk are read by a per-modality Dataset, transformed per sample, then a DataLoader draws indices from a Sampler and a CollateFn stacks samples into a Batch for the model.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="911" height="296" fill="#ffffff"/>
+<path class="edge" d="M152.2 80.0 L217.9 80.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M386.2 80.0 L474.4 80.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M564.4 117.0 L564.4 188.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M734.6 234.0 L654.3 234.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M474.4 234.0 L386.2 234.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M217.9 234.0 L152.2 234.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="43.0" width="136.2" height="74.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="84.1" y="67.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Files on disk</text>
+<text x="84.1" y="85.0" font-size="12" text-anchor="middle" fill="#1a1a1a">CSV, images, text,</text>
+<text x="84.1" y="103.0" font-size="12" text-anchor="middle" fill="#1a1a1a">WAV, video frames</text>
+<rect x="217.9" y="16.0" width="168.3" height="128.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="302.1" y="40.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Dataset</text>
+<text x="302.1" y="58.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">CsvDataset</text>
+<text x="302.1" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">ImageFolderDataset</text>
+<text x="302.1" y="94.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">TextDataset</text>
+<text x="302.1" y="112.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">AudioFolderDataset</text>
+<text x="302.1" y="130.0" font-size="12" text-anchor="middle" fill="#1a1a1a">…one per modality</text>
+<rect x="474.4" y="43.0" width="179.9" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="564.4" y="67.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">TransformDataset</text>
+<text x="564.4" y="85.0" font-size="12" text-anchor="middle" fill="#1a1a1a">a Compose of Transforms,</text>
+<text x="564.4" y="103.0" font-size="12" text-anchor="middle" fill="#1a1a1a">applied per sample</text>
+<rect x="474.4" y="188.0" width="179.9" height="92.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="564.4" y="212.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">DataLoader</text>
+<text x="564.4" y="230.0" font-size="12" text-anchor="middle" fill="#ffffff">DataLoaderOptions:</text>
+<text x="564.4" y="248.0" font-size="12" text-anchor="middle" fill="#ffffff">batch_size, shuffle,</text>
+<text x="564.4" y="266.0" font-size="12" text-anchor="middle" fill="#ffffff">num_workers</text>
+<rect x="734.6" y="197.0" width="160.5" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="814.9" y="221.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Sampler</text>
+<text x="814.9" y="239.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">SequentialSampler</text>
+<text x="814.9" y="257.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">ShuffleSampler</text>
+<rect x="217.9" y="197.0" width="168.3" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="302.1" y="221.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">CollateFn</text>
+<text x="302.1" y="239.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">DefaultCollate</text>
+<text x="302.1" y="257.0" font-size="12" text-anchor="middle" fill="#1a1a1a">PadCollate (text)</text>
+<rect x="16.0" y="206.0" width="136.2" height="56.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="84.1" y="230.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">Batch</text>
+<text x="84.1" y="248.0" font-size="12" text-anchor="middle" fill="#ffffff">stacked Tensors</text>
+<g class="label-bg"><rect x="165.2" y="55.0" width="39.7" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="185.0" y="69.0" font-size="12" text-anchor="middle" fill="#1a1a1a">read</text></g>
+<g class="label-bg"><rect x="401.4" y="55.0" width="57.9" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="430.3" y="69.0" font-size="12" text-anchor="middle" fill="#1a1a1a">Sample</text></g>
+<g class="label-bg"><rect x="570.4" y="142.5" width="43.5" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="592.1" y="156.5" font-size="12" text-anchor="middle" fill="#1a1a1a">get(i)</text></g>
+<g class="label-bg"><rect x="667.3" y="209.0" width="54.3" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="694.5" y="223.0" font-size="12" text-anchor="middle" fill="#1a1a1a">indices</text></g>
+<g class="label-bg"><rect x="399.2" y="209.0" width="62.2" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="430.3" y="223.0" font-size="12" text-anchor="middle" fill="#1a1a1a">samples</text></g>
+</svg>

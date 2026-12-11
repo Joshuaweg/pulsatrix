@@ -2955,6 +2955,7 @@ much of its loss survives.</p>
 <span class="p">});</span>
 <span class="c1">// lr.clean, lr.spliced, lr.ablated; lr.recovered = (ablated - spliced) / (ablated - clean)</span>
 </code></pre></div>
+<p><img alt="Three boxes in a row, linked left to right by arrows labelled &quot;lower loss&quot;. Amber, recovered = 0: the position is zeroed with AblationHook, giving loss lr.ablated. Blue, featurizer spliced in: reconstructions replace the position with SpliceHook, giving loss lr.spliced. Green, recovered = 1: the model is unchanged and splicing costs nothing, loss lr.clean. Below, lr.recovered = (ablated - spliced) / (ablated - clean): how far the spliced loss moves from 0 toward 1. A grey NaN box: zeroing does not raise the loss, so there is nothing to recover; this happens on random models" src="../figures/loss_recovered_scale.svg" /></p>
 <ul>
 <li><strong>1</strong> means splicing costs nothing; <strong>0</strong> means it is as bad as zeroing the position.</li>
 <li><strong>NaN</strong> means zeroing the position doesn't raise the loss, so there is nothing to recover.

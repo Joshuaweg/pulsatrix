@@ -3036,6 +3036,7 @@ viewer with no extra code (<a href="#viewing-a-graph">Viewing a graph</a>).</p>
    direction.</li>
 <li><strong>Prune</strong> to the nodes and edges that matter most for the prediction.</li>
 </ol>
+<p><img alt="Left to right: the model and prompt, with transcoders; 1, replace the MLPs with transcoder features and an error node; 2, freeze the rest, the attention patterns and norm scales; 3, attribute, exactly, since the rest is now linear; 4, prune to what matters for the prediction; and the attribution graph. Under steps 1 to 3 a box reads TraceCircuit; under step 4, ToAttributionGraph" src="../figures/transcoder_graph_steps.svg" /></p>
 <p>The nodes are:
 - active features, by layer and token;
 - one error node per layer and token;
@@ -3221,8 +3222,14 @@ distance) as that node's <code>ablation_effect</code>.</p>
 <span class="p">}</span>
 </code></pre></div>
 <ul>
-<li><strong>Drawing it.</strong> <code>CircuitGraphView</code> draws it (<a href="../../visualization/">Visualization</a>).</li>
-<li><strong>Saving it.</strong> <code>ToJson(ToCircuitGraphDocument(circuit))</code> saves it.</li>
+<li>
+<p><strong>Drawing it.</strong> <code>CircuitGraphView</code> draws it (<a href="../../visualization/">Visualization</a>). Here
+  for the MNIST network of the <a href="../../visualization/desktop/#mnist-gallery">MNIST gallery</a>:</p>
+<p><img alt="CircuitGraphView for the MNIST CNN: a chain of five layer nodes from input to the Linear output; zeroing any of the first four moves the 10 logits by 45.1, and a table lists each node's ablation effect" src="../../assets/visualization/mnist_gallery/25_circuit.png" /></p>
+</li>
+<li>
+<p><strong>Saving it.</strong> <code>ToJson(ToCircuitGraphDocument(circuit))</code> saves it.</p>
+</li>
 <li><strong>Opening it in the viewer.</strong> <code>pulsatrix_svg circuit.json --neuronpedia</code> converts it to the
   viewer's format.</li>
 </ul>

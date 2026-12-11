@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="868" height="224" viewBox="0 0 868 224" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Integrated gradients: average the gradient along the straight path from baseline to input</title><desc>The baseline is zero and the input is [1, 1]. IntegratedGradients takes 200 points on the straight line between them, b + (k/200)(x - b), b the baseline and x the input, for k = 1 to 200, and takes the gradient of the target output at each. It averages those gradients and multiplies by input - baseline. The result, [0.42, -0.10], sums to 0.32, which equals F(x) - F(baseline): completeness. Saliency is the gradient at the input alone, one point, and has no such guarantee; here the two agree because the ReLU does not switch along the path.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5560"/></marker></defs>
+<rect width="868" height="224" fill="#ffffff"/>
+<path class="edge" d="M107.1 53.0 L203.3 53.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M61.5 134.0 L61.5 90.0 L297.4 90.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M391.6 53.0 L431.6 53.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M616.5 53.0 L656.5 53.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M754.3 90.0 L754.3 134.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<path class="edge" d="M107.1 171.0 L203.3 171.0" fill="none" stroke="#4a5560" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="16.0" y="25.0" width="91.1" height="56.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="61.5" y="49.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">baseline</text>
+<text x="61.5" y="67.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">[0, 0]</text>
+<rect x="203.3" y="16.0" width="188.3" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="297.4" y="40.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">200 points on the path</text>
+<text x="297.4" y="58.0" font-size="12" text-anchor="middle" fill="#1a1a1a" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">b + (k/200)(x - b)</text>
+<text x="297.4" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a">k = 1 ... 200</text>
+<rect x="431.6" y="25.0" width="185.0" height="56.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="524.0" y="49.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">gradient at each point</text>
+<text x="524.0" y="67.0" font-size="12" text-anchor="middle" fill="#1a1a1a">of output target_index</text>
+<rect x="656.5" y="16.0" width="195.6" height="74.0" rx="7" fill="#E3F4FC" stroke="#0E4A5C" stroke-width="1.3"/>
+<text x="754.3" y="40.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">average gradient</text>
+<text x="754.3" y="58.0" font-size="12" text-anchor="middle" fill="#1a1a1a">× (x - baseline)</text>
+<text x="754.3" y="76.0" font-size="12" text-anchor="middle" fill="#1a1a1a">per input feature</text>
+<rect x="16.0" y="134.0" width="91.1" height="74.0" rx="7" fill="#0E4A5C" stroke="#0a3542" stroke-width="1.3"/>
+<text x="61.5" y="158.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">input x</text>
+<text x="61.5" y="176.0" font-size="12" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">[1, 1]</text>
+<text x="61.5" y="194.0" font-size="12" text-anchor="middle" fill="#ffffff">F(x) = 0.32</text>
+<rect x="203.3" y="134.0" width="413.2" height="74.0" rx="7" fill="#F1F3F1" stroke="#8a958a" stroke-width="1.3"/>
+<text x="409.9" y="158.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Saliency</text>
+<text x="409.9" y="176.0" font-size="12" text-anchor="middle" fill="#1a1a1a">gradient at x only: [0.42, -0.10]</text>
+<text x="409.9" y="194.0" font-size="12" text-anchor="middle" fill="#1a1a1a">no sum guarantee</text>
+<rect x="656.5" y="134.0" width="195.6" height="74.0" rx="7" fill="#306E22" stroke="#244f19" stroke-width="1.3"/>
+<text x="754.3" y="158.0" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">IG = [0.42, -0.10]</text>
+<text x="754.3" y="176.0" font-size="12" text-anchor="middle" fill="#ffffff">sum 0.32 = F(x) - F(baseline)</text>
+<text x="754.3" y="194.0" font-size="12" text-anchor="middle" fill="#ffffff">completeness</text>
+<g class="label-bg"><rect x="147.4" y="65.0" width="64.2" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="179.5" y="79.0" font-size="12" text-anchor="middle" fill="#1a1a1a">path end</text></g>
+<g class="label-bg"><rect x="121.5" y="146.0" width="67.3" height="20" rx="10" fill="#ffffff" stroke="#c8cfd6"/><text x="155.2" y="160.0" font-size="12" text-anchor="middle" fill="#1a1a1a">one point</text></g>
+</svg>

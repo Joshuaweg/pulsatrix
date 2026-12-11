@@ -3013,6 +3013,8 @@ evaluates the most promising one.</p>
   most likely under the good group relative to the bad one. It needs at least 2 initial trials.</li>
 </ul>
 <p>Both return every <code>Trial</code> in the order it was run.</p>
+<p>One GP-BO iteration on a 1-D toy objective: the GP fitted to the five random trials, and the expected improvement that picks the next one.</p>
+<p><img alt="Two panels over x in [0, 1]. Top: the true objective and the GP posterior mean with plus or minus 2 standard deviation whiskers. The whiskers shrink to zero at the five random trials, x = 0.18, 0.37, 0.73, 0.80 and 0.95, and are widest near x = 0, far from any trial. Bottom: expected improvement, near zero almost everywhere, with a peak at x of about 0.85. That peak is the next trial, close to the true maximum of the objective" src="figures/gp_bo_posterior_ei.svg" /></p>
 <h3 id="early-stopping-successive-halving-hyperband-asha">Early stopping: Successive Halving, Hyperband, ASHA<a class="headerlink" href="#early-stopping-successive-halving-hyperband-asha" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;random&gt;</span>
@@ -3063,6 +3065,9 @@ evaluates the most promising one.</p>
 and the survivors' budget is multiplied by <code>eta</code>. This repeats until one configuration is
 left. Hyperband runs several such brackets with different starting sizes, so you need not guess
 how aggressive to be. ASHA promotes candidates one at a time as soon as they qualify.</p>
+<p>The <code>RunSuccessiveHalving</code> call above, rung by rung. Trials resume, so a survivor keeps its
+earlier epochs; every rung costs the same 16 epochs:</p>
+<p><img alt="Five rungs left to right: 16 configurations train 1 epoch each, the best half (8) train 2 more, then 4 train 4 more, 2 train 8 more, and the last one trains 16 more; each rung is 16 epochs" src="figures/successive_halving_rungs.svg" /></p>
 <p><code>ResumableTrial</code> keeps the training loop in your hands. The algorithm only decides whether to
 call <code>TrainForEpochs()</code> again, so pruning a configuration needs no change to your <code>Module</code>,
 optimizer, or training code.</p>
