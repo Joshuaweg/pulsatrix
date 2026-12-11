@@ -298,6 +298,10 @@ The pieces underneath are public too:
 CRP works on `ExplainerContext` chains. A `SequentialModule` counts as one layer, so to condition
 inside it, list its modules in the context directly.
 
+The eight conv channels of the MNIST CNN: each channel's conditional heatmap for "7 rather than 2", and their sum.
+
+![Top row: the input 7, the sum of the 8 channel-conditional heatmaps, and the plain LRP heatmap, which look identical; the largest per-pixel difference is 9e-08. Below, one heatmap per channel, each on its own colour scale. Channels 0 and 2 carry the diagonal stroke, with relevance at the layer of 7.45 and 6.77; channels 1, 6 and 7 carry the top bar; channel 5 is negative, -2.70; channels 3 and 4 are zero everywhere](figures/crp_channels_mnist.png)
+
 ## See also
 
 - [Recipe: LRP on a trained MNIST classifier](../recipes/interpretability/mnist_lrp.md)

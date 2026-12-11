@@ -197,6 +197,10 @@ TrajectoryRelevance r = ExplainTrajectory(model, t, RegionSeed(t.sample(), {0, 1
 **Not yet.** Randomizing the denoiser, Integrated Gradients through the sampler (DIFF-8),
 classifier-free guidance, latent diffusion's decoder, and a real image model.
 
+Each DDIM step's split on the planted DDPM, averaged over its 12 samples:
+
+![Two panels over DDIM steps 1 to 20, as a share of the explained value. Top: the relevance arriving on each step's output rises steeply over the last 5 steps to 1, and almost all of it is passed on by the skip term, 0.95 at the last step; the network's share is small, and noise is exactly 0 under DDIM. Bottom: the network's share splits into a growing positive part to the class, 0.37 at the last step, a negative part to x_t, -0.44, and about 0.09 to the timestep. The class acts late](figures/diffusion_lrp_hops.svg)
+
 ## D2: commitment-graph LRP for masked diffusion LMs
 
 A masked diffusion LM starts from a fully masked sequence. At each step one bidirectional
