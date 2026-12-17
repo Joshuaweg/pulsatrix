@@ -248,6 +248,154 @@ TEST(ParameterDecomposition, TheKlLossOnLogitsHasTheRightGradient) {
 }
 
 
+/** @brief A small logit model (3 → 5 → ReLU → 4) decomposed with VPD, for the evaluation tools. */
+struct SmallLogitModel {
+    CPUBackend cpu;
+    LinearModule l0{3, 5, &cpu}, l1{5, 4, &cpu};
+    ReluModule relu{&cpu};
+    ComponentLinear c0, c1;
+    SequentialModule model;
+    ParameterDecomposition d;
+    explicit SmallLogitModel(DecompositionMethod method = DecompositionMethod::VPD)
+        : c0((Init(l0, l1), l0), 4, &cpu, 3, 1), c1(l1, 4, &cpu, 3, 2), model({&c0, &relu, &c1}), d(model, {&c0, &c1}, &cpu, Options(method)) {}
+    static void Init(LinearModule& a, LinearModule& b) {
+        a.set_weight(Wave(15, 0.8f, 0.1f));
+        a.set_bias({0.2f, 0.1f, -0.1f, 0.3f, 0.05f});
+        b.set_weight(Wave(20, 0.33f, 0.7f));
+    }
+    static DecompositionOptions Options(DecompositionMethod method) {
+        DecompositionOptions o;
+        o.method = method;
+        o.divergence = OutputDivergence::KlOnLogits;
+        o.seed = 7;
+        return o;
+    }
+    Tensor Input() { return Tensor(Shape({6, 3}), &cpu, Wave(18, 0.6f, 0.9f)); }
+    std::vector<std::vector<float>> Grads() {
+        std::vector<std::vector<float>> g;
+        for (const NamedParamRef& p : d.parameters_module().named_parameters()) g.push_back(p.ref.grad->to_host_vector());
+        return g;
+    }
+};
+
+TEST(DecompositionEvaluation, MaskingsAndTheAttackLeaveGradientsAndTargetModeAlone) {
+    SmallLogitModel m;
+    const Tensor x = m.Input();
+    AdamOptimizer opt(1e-3f, &m.cpu);
+    opt.zero_grad(m.d.parameters_module());
+    (void)m.d.loss_and_backward(x);
+    const std::vector<std::vector<float>> before = m.Grads();
+    const std::vector<float> target = m.d.target_output(x).to_host_vector();
+
+    const MaskedDivergences md = m.d.masked_divergences(x);
+    for (float v : {md.ci, md.stochastic, md.rounded, md.zero}) {
+        EXPECT_TRUE(std::isfinite(v));
+        EXPECT_GE(v, -1e-6f);
+    }
+    MaskAttackOptions ao;
+    ao.read_out_steps = {5, 1, 5, 10};  // sorted, deduplicated
+    const MaskAttackResult a = m.d.attack(x, ao);
+    EXPECT_EQ(a.steps, (std::vector<int64_t>{1, 5, 10}));
+    ASSERT_EQ(a.divergence.size(), 3u);
+    const Circuit c = m.d.prune_circuit(x, 2, 1, [] {
+        PruneOptions o;
+        o.steps = 5;
+        return o;
+    }());
+    (void)m.d.score_circuit(x, 2, 1, c.importances, [] {
+        CircuitScoreOptions o;
+        o.stochastic_samples = 2;
+        o.adversarial_steps = {2};
+        o.restarts = 1;
+        return o;
+    }());
+
+    const std::vector<std::vector<float>> after = m.Grads();
+    for (size_t i = 0; i < before.size(); ++i) EXPECT_EQ(before[i], after[i]) << i;
+    // Every layer is back in target mode: a plain forward is the target.
+    EXPECT_LT(MaxDiff(m.model.forward(x).to_host_vector(), target), 1e-6);
+    EXPECT_THROW((void)m.d.attack(x, MaskAttackOptions{{0}, 0.1f}), std::invalid_argument);
+    EXPECT_THROW((void)m.d.prune_circuit(x, 6, 0), std::invalid_argument);
+    EXPECT_THROW((void)m.d.prune_circuit(x, 0, 4), std::invalid_argument);
+}
+
+TEST(DecompositionEvaluation, TheAttackSharesOneSourcePerSubcomponentAcrossRowsAndAscends) {
+    SmallLogitModel m;
+    const Tensor x = m.Input();
+    // Sources of 1 (masks of 1, and a Δ mask of 1) and no movement: the masked model is the
+    // target, so the divergence is 0.
+    m.d.set_noise([](const char* pass, int64_t, int64_t count) {
+        EXPECT_STREQ(pass, "attack");
+        EXPECT_EQ(count, 5);  // C + 1: one per subcomponent and Δ, not per row
+        return std::vector<float>(static_cast<size_t>(count), 1.0f);
+    });
+    MaskAttackOptions still;
+    still.read_out_steps = {1};
+    still.step_size = 0.0f;
+    EXPECT_NEAR(m.d.attack(x, still).divergence[0], 0.0f, 1e-6f);
+    // From the middle, ascent moves the output away: each read-out is above the fresh masks'.
+    m.d.set_noise([](const char*, int64_t, int64_t count) { return std::vector<float>(static_cast<size_t>(count), 0.5f); });
+    still.read_out_steps = {1};
+    const float fresh = m.d.attack(x, still).divergence[0];
+    MaskAttackOptions climb;
+    climb.read_out_steps = {1, 3, 6};
+    climb.step_size = 0.1f;
+    const MaskAttackResult a = m.d.attack(x, climb);
+    EXPECT_GT(a.divergence[0], fresh);
+    EXPECT_GE(a.divergence[2], a.divergence[0]);
+}
+
+TEST(DecompositionEvaluation, RoundingEveryMaskToOneOrZeroLeavesTheTarget) {
+    SmallLogitModel m;
+    const Tensor x = m.Input();
+    // Rounding at -1 sets every mask to 1 with Δ at 0: the subcomponents alone (V U), not the
+    // target; the zero masking keeps only the biases.
+    const MaskedDivergences md = m.d.masked_divergences(x, -1.0f);
+    EXPECT_GT(md.rounded, 0.0f);
+    EXPECT_GT(md.zero, 0.0f);
+}
+
+TEST(CircuitPruning, KeepsOnlyImportantPairsOnAllowedRowsAndPrunesWithItsPenalty) {
+    for (const CircuitObjective objective : {CircuitObjective::Adversarial, CircuitObjective::CausalImportance}) {
+        SmallLogitModel m;
+        const Tensor x = m.Input();
+        const std::vector<std::vector<float>> base = m.d.causal_importances(x);
+        PruneOptions o;
+        o.objective = objective;
+        o.steps = 300;
+        o.learning_rate = 0.05f;
+        o.importance_coefficient = 0.0f;
+        o.rows = {1, 1, 1, 0, 0, 0};
+        const Circuit keep = m.d.prune_circuit(x, 2, 1, o);
+        int64_t nodes = 0;
+        for (size_t l = 0; l < 2; ++l) {
+            ASSERT_EQ(keep.importances[l].size(), base[l].size());
+            for (size_t i = 0; i < base[l].size(); ++i) {
+                const bool allowed = i / 4 < 3;
+                if (base[l][i] <= 0.0f || !allowed) EXPECT_EQ(keep.importances[l][i], 0.0f) << l << " " << i;
+                nodes += keep.importances[l][i] > 0.0f ? 1 : 0;
+            }
+        }
+        EXPECT_EQ(keep.nodes, nodes);
+        EXPECT_GT(keep.nodes, 0) << static_cast<int>(objective);
+        CircuitScoreOptions so;
+        so.rows = o.rows;
+        so.adversarial_steps = {4};
+        const CircuitScore kept = m.d.score_circuit(x, 2, 1, keep.importances, so);
+        EXPECT_GT(kept.target, 0.0f);
+        EXPECT_LT(kept.target, 1.0f);
+        EXPECT_NEAR(kept.ci, kept.target, 0.05f);  // with no penalty, the circuit keeps the prediction
+        ASSERT_EQ(kept.adversarial.size(), 1u);
+        EXPECT_GE(kept.adversarial[0], 0.0f);
+        // A heavy penalty prunes the circuit to nothing, or nearly.
+        o.importance_coefficient = 100.0f;
+        const Circuit pruned = m.d.prune_circuit(x, 2, 1, o);
+        EXPECT_LT(pruned.nodes, keep.nodes) << static_cast<int>(objective);
+        std::printf("[circuit] objective %d: %ld pairs kept without a penalty, %ld with; p %.3f target, %.3f its masks\n", static_cast<int>(objective),
+                    static_cast<long>(keep.nodes), static_cast<long>(pruned.nodes), kept.target, kept.ci);
+    }
+}
+
 /** @brief Toy model of superposition (Elhage et al.), tied as they train it: 5 sparse features
  *         through 2 dimensions, x̂ = ReLU(x W Wᵀ + b), each feature U[0, 1] with probability
  *         0.05. Returns the layers W and Wᵀ (with b) to decompose separately. */

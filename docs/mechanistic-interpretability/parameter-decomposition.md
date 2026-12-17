@@ -87,6 +87,58 @@ Choose with `o.method = DecompositionMethod::SPD` or `VPD`.
   mean the feature has a subcomponent that carries its whole row. An ML2R slightly above 1, as
   in the results below, means the subcomponent overshoots a little and others cancel the excess.
 
+## Testing a decomposition: maskings and the attack
+
+Low training loss isn't enough. A decomposition can match the target under the random masks it
+was trained on and still fall apart under other masks its causal importances allow. VPD's
+evaluation (Bushnaq et al. 2026) measures this two ways:
+
+```cpp
+MaskedDivergences md = d.masked_divergences(x);  // ci, stochastic, rounded, zero
+MaskAttackResult a = d.attack(x);                    // the divergence after 20, 40, 80, 160, 320 steps
+```
+
+- **The standard maskings.** `ci` uses the causal importances themselves as masks: how well the
+  decomposition's own explanation reproduces the output. `stochastic` is one draw of the
+  training masks, `rounded` keeps the subcomponents above a threshold whole and drops the rest,
+  and `zero` drops every subcomponent.
+- **The attack.** Fresh sources in [0, 1], one per subcomponent and shared by every row, climb
+  the divergence by sign-gradient steps of 0.1, with masks `m = g + (1 − g) s`. A faithful
+  decomposition stays near its `ci` divergence. One trained only on random masks can climb far
+  above it, because it never had to hold up under the worst masks.
+
+Both leave the model's gradients and every layer's mode as they found them.
+
+## Circuits for one prediction
+
+`prune_circuit()` finds the few subcomponents behind one prediction: output `index` of row
+`row` (for a causal model, the next token at a position). It starts a logit per (row,
+subcomponent) at the gate's output and trains it with Adam to keep `log p` while a penalty with
+exponent p = 0.3 prunes it. The paper's two graph types:
+
+```cpp
+PruneOptions o;                                   // type 1: CircuitObjective::Adversarial
+o.rows = rows_up_to_position;                     // what can affect the prediction
+Circuit c = d.prune_circuit(x, row, index, o);    // per layer (N, C); c.subcomponents
+CircuitScoreOptions so;
+so.rows = o.rows;
+CircuitScore s = d.score_circuit(x, row, index, c.importances, so);
+// s.target, s.ci, s.stochastic, s.adversarial (worst of 3 runs at 4 and 20 steps)
+```
+
+- **Type 1** (`CircuitObjective::Adversarial`) keeps the prediction under half random masks and
+  half masks from a 4-step adversary on the rest. It should survive ablation of everything
+  outside it.
+- **Type 2** (`CircuitObjective::CausalImportance`) only uses its own importances as masks. It
+  is smaller, and the paper finds it collapses under an adversary.
+- **Scoring.** `score_circuit()` reads the prediction's probability in the target model, under
+  the circuit's own masks, averaged over random masks, and under the worst adversary. Its
+  adversary moves every subcomponent important on the input, the ones the circuit dropped
+  included.
+
+The [adversarial vs stochastic recipe](../recipes/mechanistic-interpretability/adversarial_vs_stochastic_decomposition.md)
+runs both on a small model, and reports a language-model run of the same comparison.
+
 ## What we found: a toy model of superposition
 
 `pulsatrix_spd_toy` trains the paper's first test case, then decomposes it: 5 sparse features
