@@ -13,6 +13,9 @@ converter is the only place pickle is read, and it reads it with PyTorch's restr
   complex tensors, and an output path that exists (unless --force). There is no option to load
   unsafely: if a file needs more than weights_only allows, re-save its `state_dict()` with
   `torch.save` in an environment you trust.
+- **The legacy non-zip format** (saved before PyTorch 1.6, or with
+  `_use_new_zipfile_serialization=False`) converts only where torch still reads it under
+  `weights_only=True`. torch 2.16 stopped doing so; there the file is refused with that reason.
 - **Which tensors:** the file's top level, or with --key the dict at that path (dots separate
   levels, e.g. `state_dict` or `model.ema`). Without --key, a top level holding no tensors and a
   single dict of tensors under `state_dict`, `model`, `model_state_dict`, `module`, `net` or
@@ -81,6 +84,12 @@ def load(torch, path):
     try:
         return torch.load(path, map_location="cpu", weights_only=True)
     except Exception as e:  # weights_only raises UnpicklingError, RuntimeError or ValueError
+        if not zipfile.is_zipfile(path):
+            # Newer torch (2.16 on) refuses the pre-1.6, non-zip format under weights_only.
+            raise Refused(f"this file is in PyTorch's legacy non-zip format, and torch {torch.__version__} won't "
+                          f"load it with weights_only=True: {e}\n"
+                          "Convert it with a torch from 2.6 up to the last one that reads it safely, or, if you "
+                          "trust it, load it in a separate environment and re-save it with torch.save.") from None
         raise Refused(f"torch.load(weights_only=True) refused the file: {e}\n"
                       "It needs more than tensors and plain containers to load. If you trust it, load it in a "
                       "separate environment and re-save model.state_dict() with torch.save.") from None

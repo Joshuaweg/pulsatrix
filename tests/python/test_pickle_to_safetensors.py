@@ -115,9 +115,23 @@ def test_arbitrary_objects_are_refused(tmp_path, capsys):
     assert "weights_only" in capsys.readouterr().err
 
 
+def save_torchscript_archive(path):
+    """A TorchScript archive: the real one where torch still has torch.jit.save (gone in 2.16),
+    otherwise a zip with the same layout, code/ and constants.pkl beside data.pkl."""
+    if hasattr(torch.jit, "save"):
+        torch.jit.save(torch.jit.script(torch.nn.Linear(2, 2)), str(path))
+        return
+    import zipfile
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("scripted/data.pkl", b"")
+        z.writestr("scripted/code/__torch__/torch/nn/modules/linear.py", "")
+        z.writestr("scripted/constants.pkl", b"")
+        z.writestr("scripted/version", "3\n")
+
+
 def test_torchscript_archives_are_refused(tmp_path, capsys):
     src, dst = tmp_path / "scripted.pt", tmp_path / "out.safetensors"
-    torch.jit.save(torch.jit.script(torch.nn.Linear(2, 2)), str(src))
+    save_torchscript_archive(src)
     assert conv.main([str(src), str(dst)]) == 1
     assert "TorchScript" in capsys.readouterr().err
 
@@ -155,9 +169,20 @@ def test_outputs_are_never_overwritten_by_accident(tmp_path, capsys):
     assert conv.main([str(src), str(dst), "--force"]) == 0
 
 
-def test_the_legacy_non_zip_format_converts(tmp_path):
+def test_the_legacy_non_zip_format_converts_where_torch_reads_it_safely(tmp_path, capsys):
     src, dst = tmp_path / "old.pth", tmp_path / "out.safetensors"
     w = torch.randn(3, 3)
     torch.save({"w": w}, src, _use_new_zipfile_serialization=False)
-    assert conv.main([str(src), str(dst)]) == 0
-    assert torch.equal(safetensors_torch.load_file(str(dst))["w"], w)
+    try:
+        torch.load(src, weights_only=True)
+        readable = True
+    except Exception:  # torch 2.16 on refuses the non-zip format under weights_only
+        readable = False
+    code = conv.main([str(src), str(dst)])
+    if readable:
+        assert code == 0
+        assert torch.equal(safetensors_torch.load_file(str(dst))["w"], w)
+    else:
+        assert code == 1
+        assert not dst.exists()
+        assert "legacy non-zip format" in capsys.readouterr().err
