@@ -91,16 +91,19 @@ target. The gap opens on a language model, where many subcomponents can be combi
 ways. A run of the same comparison on a 2-layer, 2.6M-parameter language model, with Goodfire's
 reference code, gave:
 
-| | VPD | Stochastic only |
-|---|---|---|
-| Active subcomponents per token | 658 | 331 |
-| KL, causal-importance masks | 0.53 | 7.65 |
-| KL, adversary 20 steps | 1.00 | 35.8 |
-| KL, adversary 320 steps | 3.48 | 37.7 |
+| | VPD | Stochastic only | Stochastic only, importance 1e-4 |
+|---|---|---|---|
+| Active subcomponents per token | 658 | 331 | 561 |
+| KL, causal-importance masks | 0.53 | 7.65 | 4.22 |
+| KL, random masks | 0.34 | 0.43 | 0.32 |
+| KL, adversary 20 steps | 1.00 | 35.8 | 42.4 |
+| KL, adversary 320 steps | 3.48 | 37.7 | 44.6 |
 
-That run had one seed per arm, and the arms weren't matched for sparsity: VPD used twice as many
-active subcomponents. A fair comparison trains the stochastic-only arm with a lower importance
-coefficient until the two match.
+The first two arms used an importance coefficient of 2e-4, and VPD ended up with twice as many
+active subcomponents. Halving the stochastic-only arm's coefficient to 1e-4 brought it to 561, close
+to VPD, and it did better on random masks, the one thing it trains on. Under attack it did worse, not
+better. So VPD's robustness isn't a side effect of keeping more subcomponents. Each arm had one seed,
+and the third is still about 15% sparser than VPD.
 
 **The circuits.** Type 1 circuits are bigger, and their own masks overshoot the target model's
 probability (0.78 against 0.54), as they did in the language-model run. A 4-step adversary
