@@ -28,7 +28,7 @@ for (int64_t step = 0; step < steps; ++step) {
 }
 
 MaskedDivergences masked = d.masked_divergences(eval_x);
-AttackResult attack = d.attack(eval_x);              // 20 to 320 sign steps of 0.1
+MaskAttackResult attack = d.attack(eval_x);              // 20 to 320 sign steps of 0.1
 
 PruneOptions type1;                                  // must survive an adversary
 PruneOptions type2 = type1;                          // its own masks only

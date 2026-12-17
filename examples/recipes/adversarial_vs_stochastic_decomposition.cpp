@@ -54,7 +54,7 @@ struct Arm {
 
 struct Report {
     MaskedDivergences masked;
-    AttackResult attack;
+    MaskAttackResult attack;
     double l0 = 0;
     CircuitScore type1, type2;
     int64_t type1_size = 0, type2_size = 0;

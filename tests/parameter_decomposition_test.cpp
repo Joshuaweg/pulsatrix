@@ -292,9 +292,9 @@ TEST(DecompositionEvaluation, MaskingsAndTheAttackLeaveGradientsAndTargetModeAlo
         EXPECT_TRUE(std::isfinite(v));
         EXPECT_GE(v, -1e-6f);
     }
-    AttackOptions ao;
+    MaskAttackOptions ao;
     ao.read_out_steps = {5, 1, 5, 10};  // sorted, deduplicated
-    const AttackResult a = m.d.attack(x, ao);
+    const MaskAttackResult a = m.d.attack(x, ao);
     EXPECT_EQ(a.steps, (std::vector<int64_t>{1, 5, 10}));
     ASSERT_EQ(a.divergence.size(), 3u);
     const Circuit c = m.d.prune_circuit(x, 2, 1, [] {
@@ -314,7 +314,7 @@ TEST(DecompositionEvaluation, MaskingsAndTheAttackLeaveGradientsAndTargetModeAlo
     for (size_t i = 0; i < before.size(); ++i) EXPECT_EQ(before[i], after[i]) << i;
     // Every layer is back in target mode: a plain forward is the target.
     EXPECT_LT(MaxDiff(m.model.forward(x).to_host_vector(), target), 1e-6);
-    EXPECT_THROW((void)m.d.attack(x, AttackOptions{{0}, 0.1f}), std::invalid_argument);
+    EXPECT_THROW((void)m.d.attack(x, MaskAttackOptions{{0}, 0.1f}), std::invalid_argument);
     EXPECT_THROW((void)m.d.prune_circuit(x, 6, 0), std::invalid_argument);
     EXPECT_THROW((void)m.d.prune_circuit(x, 0, 4), std::invalid_argument);
 }
@@ -329,7 +329,7 @@ TEST(DecompositionEvaluation, TheAttackSharesOneSourcePerSubcomponentAcrossRowsA
         EXPECT_EQ(count, 5);  // C + 1: one per subcomponent and Δ, not per row
         return std::vector<float>(static_cast<size_t>(count), 1.0f);
     });
-    AttackOptions still;
+    MaskAttackOptions still;
     still.read_out_steps = {1};
     still.step_size = 0.0f;
     EXPECT_NEAR(m.d.attack(x, still).divergence[0], 0.0f, 1e-6f);
@@ -337,10 +337,10 @@ TEST(DecompositionEvaluation, TheAttackSharesOneSourcePerSubcomponentAcrossRowsA
     m.d.set_noise([](const char*, int64_t, int64_t count) { return std::vector<float>(static_cast<size_t>(count), 0.5f); });
     still.read_out_steps = {1};
     const float fresh = m.d.attack(x, still).divergence[0];
-    AttackOptions climb;
+    MaskAttackOptions climb;
     climb.read_out_steps = {1, 3, 6};
     climb.step_size = 0.1f;
-    const AttackResult a = m.d.attack(x, climb);
+    const MaskAttackResult a = m.d.attack(x, climb);
     EXPECT_GT(a.divergence[0], fresh);
     EXPECT_GE(a.divergence[2], a.divergence[0]);
 }

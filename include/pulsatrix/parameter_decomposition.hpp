@@ -189,13 +189,13 @@ struct MaskedDivergences {
  *        divergence. Masks are `m = g + (1 - g) s`. Goodfire's evaluation uses step size 0.1 and
  *        reads out at 20 to 320 steps.
  */
-struct AttackOptions {
+struct MaskAttackOptions {
     /** @brief Steps after which to read the divergence out, in one ascent run. */
     std::vector<int64_t> read_out_steps = {20, 40, 80, 160, 320};
     float step_size = 0.1f;
 };
 
-struct AttackResult {
+struct MaskAttackResult {
     std::vector<int64_t> steps;
     /** @brief The divergence after each read-out step. */
     std::vector<float> divergence;
@@ -313,13 +313,13 @@ public:
      *         gradients are left as they were. */
     [[nodiscard]] MaskedDivergences masked_divergences(const Tensor& x, float rounding_threshold = 0.0f);
     /**
-     * @brief Attacks the decomposition on @p x (AttackOptions): how far the worst masks the
+     * @brief Attacks the decomposition on @p x (MaskAttackOptions): how far the worst masks the
      *        causal importances allow move the output. A faithful decomposition stays near its
      *        `ci` divergence; Goodfire's stochastic-only runs climb by orders of magnitude.
      *        The model's gradients are left as they were.
      * @throws std::invalid_argument if a read-out step isn't positive.
      */
-    [[nodiscard]] AttackResult attack(const Tensor& x, const AttackOptions& options = {});
+    [[nodiscard]] MaskAttackResult attack(const Tensor& x, const MaskAttackOptions& options = {});
     /**
      * @brief Prunes the causal importances on @p x to the circuit behind output @p index of row
      *        @p row (PruneOptions). The model's gradients are left as they were.

@@ -849,12 +849,12 @@ MaskedDivergences ParameterDecomposition::masked_divergences(const Tensor& x, fl
     return out;
 }
 
-AttackResult ParameterDecomposition::attack(const Tensor& x, const AttackOptions& options) {
+MaskAttackResult ParameterDecomposition::attack(const Tensor& x, const MaskAttackOptions& options) {
     std::vector<int64_t> reads = options.read_out_steps;
     if (std::any_of(reads.begin(), reads.end(), [](int64_t s) { return s < 1; })) throw std::invalid_argument("attack: read-out steps must be positive");
     std::sort(reads.begin(), reads.end());
     reads.erase(std::unique(reads.begin(), reads.end()), reads.end());
-    AttackResult result;
+    MaskAttackResult result;
     if (reads.empty()) return result;
     GradGuard guard(model_, *params_);
     TargetModeOnExit restore{layers_};

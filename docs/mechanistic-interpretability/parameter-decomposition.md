@@ -95,7 +95,7 @@ evaluation (Bushnaq et al. 2026) measures this two ways:
 
 ```cpp
 MaskedDivergences md = d.masked_divergences(x);  // ci, stochastic, rounded, zero
-AttackResult a = d.attack(x);                    // the divergence after 20, 40, 80, 160, 320 steps
+MaskAttackResult a = d.attack(x);                    // the divergence after 20, 40, 80, 160, 320 steps
 ```
 
 - **The standard maskings.** `ci` uses the causal importances themselves as masks: how well the
