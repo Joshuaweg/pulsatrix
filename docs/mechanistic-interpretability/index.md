@@ -148,5 +148,6 @@ explains every option.
 
 - [Sparse autoencoder + linear probe](../recipes/mechanistic-interpretability/sparse_autoencoder_probe.md)
 - [GFlowNet on HyperGrid](../recipes/mechanistic-interpretability/gflownet_hypergrid.md)
+- [Adversarial vs stochastic parameter decomposition](../recipes/mechanistic-interpretability/adversarial_vs_stochastic_decomposition.md)
 
 Full API reference: [Doxygen: Mechanistic Interpretability](../api/group__mech__interp.html)

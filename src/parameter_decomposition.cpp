@@ -6,6 +6,7 @@
 #include <numeric>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 #include "portable_random.hpp"
 
@@ -698,6 +699,376 @@ DecompositionLoss ParameterDecomposition::loss_and_backward(const Tensor& x) {
                  (vpd ? options_.adversarial_coefficient * loss.adversarial : options_.layerwise_coefficient * loss.layerwise) +
                  options_.importance_coefficient * loss.importance;
     return loss;
+}
+
+// ---- Evaluation: maskings, the attack and circuits ---------------------------------------------
+
+namespace {
+
+/** @brief Keeps every parameter gradient of a model and its layers, and puts them back: the
+ *         evaluation passes run the model's backward() only for the masks' gradients. */
+class GradGuard {
+public:
+    GradGuard(Module& model, Module& params) {
+        for (Module* m : {&model, &params}) {
+            for (const NamedParamRef& p : m->named_parameters()) {
+                if (p.ref.grad != nullptr) saved_.emplace_back(p.ref.grad, p.ref.grad->to_host_vector());
+            }
+        }
+    }
+    ~GradGuard() {
+        for (auto it = saved_.rbegin(); it != saved_.rend(); ++it) *it->first = Tensor(it->first->shape(), it->first->backend(), it->second, it->first->device());
+    }
+    GradGuard(const GradGuard&) = delete;
+    GradGuard& operator=(const GradGuard&) = delete;
+
+private:
+    std::vector<std::pair<Tensor*, std::vector<float>>> saved_;
+};
+
+float Sign(double g) { return g > 0 ? 1.0f : (g < 0 ? -1.0f : 0.0f); }
+
+/** @brief Every layer back in target mode on the way out, exceptions included. */
+struct TargetModeOnExit {
+    const std::vector<ComponentLinear*>& layers;
+    ~TargetModeOnExit() {
+        for (ComponentLinear* l : layers) l->use_target();
+    }
+};
+
+}  // namespace
+
+float ParameterDecomposition::Evaluate(const Tensor& x, const std::vector<float>& target) {
+    const Tensor y = model_.forward(x);
+    std::vector<float> g;
+    return Divergence(y.to_host_vector(), target, x.shape().dim(0), &g);
+}
+
+float ParameterDecomposition::LogProb(const Tensor& x, int64_t row, int64_t index, bool backward, float weight) {
+    const Tensor y = model_.forward(x);
+    const std::vector<float> v = y.to_host_vector();
+    const int64_t rows = y.shape().dim(0), V = y.numel() / std::max<int64_t>(rows, 1);
+    if (row < 0 || row >= rows || index < 0 || index >= V) throw std::invalid_argument("ParameterDecomposition: the row or output index is out of range");
+    const float* p = v.data() + row * V;
+    const double mx = *std::max_element(p, p + V);
+    double z = 0;
+    for (int64_t j = 0; j < V; ++j) z += std::exp(p[j] - mx);
+    const double lse = mx + std::log(z);
+    if (backward) {
+        std::vector<float> g(v.size(), 0.0f);
+        for (int64_t j = 0; j < V; ++j) g[static_cast<size_t>(row * V + j)] = static_cast<float>(weight * (std::exp(p[j] - lse) - (j == index ? 1.0 : 0.0)));
+        (void)model_.backward(Tensor(y.shape(), backend_, g, y.device()));
+    }
+    return static_cast<float>(p[index] - lse);
+}
+
+void ParameterDecomposition::SetMasks(size_t l, const std::vector<float>& g, const std::vector<float>& r, std::vector<float> delta) {
+    std::vector<float> m(g.size());
+    for (size_t i = 0; i < g.size(); ++i) m[i] = g[i] + (1.0f - g[i]) * r[i];
+    if (options_.method != DecompositionMethod::VPD) {
+        delta.clear();
+    } else if (delta.empty()) {
+        delta.assign(g.size() / static_cast<size_t>(layers_[l]->num_components()), 0.0f);
+    }
+    layers_[l]->use_components(std::move(m), std::move(delta));
+}
+
+std::vector<std::vector<uint8_t>> ParameterDecomposition::Alive(const Tensor& x, const std::vector<uint8_t>& rows, std::vector<std::vector<float>>* z) {
+    const int64_t N = x.shape().dim(0);
+    if (!rows.empty() && static_cast<int64_t>(rows.size()) != N) throw std::invalid_argument("ParameterDecomposition: rows must have one entry per input row");
+    (void)target_output(x);
+    std::vector<std::vector<uint8_t>> alive;
+    for (ComponentLinear* layer : layers_) {
+        const int64_t C = layer->num_components();
+        std::vector<float> zl = layer->gate_outputs();
+        std::vector<uint8_t> a(zl.size(), 0);
+        for (int64_t r = 0; r < N; ++r) {
+            if (!rows.empty() && rows[static_cast<size_t>(r)] == 0) continue;
+            for (int64_t c = 0; c < C; ++c) a[static_cast<size_t>(r * C + c)] = zl[static_cast<size_t>(r * C + c)] > 0.0f ? 1 : 0;
+        }
+        alive.push_back(std::move(a));
+        if (z != nullptr) z->push_back(std::move(zl));
+    }
+    return alive;
+}
+
+std::vector<std::vector<float>> ParameterDecomposition::CircuitAdversary(const Tensor& x, int64_t row, int64_t index, const std::vector<std::vector<float>>& g,
+                                                                          const std::vector<std::vector<uint8_t>>& alive,
+                                                                          const std::vector<std::vector<float>>& noise,
+                                                                          const std::vector<std::vector<float>>& delta, int64_t steps, float step_size) {
+    std::vector<std::vector<float>> r(layers_.size());
+    for (size_t l = 0; l < layers_.size(); ++l) {
+        r[l] = Draw("circuit_adversary", static_cast<int64_t>(l), static_cast<int64_t>(g[l].size()));
+        for (size_t i = 0; i < r[l].size(); ++i) {
+            if (alive[l][i] == 0) r[l][i] = noise[l][i];
+        }
+    }
+    for (int64_t step = 0; step < steps; ++step) {
+        for (size_t l = 0; l < layers_.size(); ++l) SetMasks(l, g[l], r[l], delta[l]);
+        (void)LogProb(x, row, index, /*backward=*/true, 1.0f);  // the gradient of -log p
+        for (size_t l = 0; l < layers_.size(); ++l) {
+            const std::vector<float>& dm = layers_[l]->mask_grad();
+            for (size_t i = 0; i < r[l].size(); ++i) {
+                if (alive[l][i] == 0) continue;
+                r[l][i] = std::clamp(r[l][i] + step_size * Sign(static_cast<double>(dm[i]) * (1.0 - g[l][i])), 0.0f, 1.0f);
+            }
+        }
+    }
+    return r;
+}
+
+MaskedDivergences ParameterDecomposition::masked_divergences(const Tensor& x, float rounding_threshold) {
+    GradGuard guard(model_, *params_);
+    TargetModeOnExit restore{layers_};
+    const int64_t N = x.shape().dim(0);
+    const bool vpd = options_.method == DecompositionMethod::VPD;
+    const std::vector<float> target = target_output(x).to_host_vector();
+    std::vector<std::vector<float>> g;
+    for (ComponentLinear* l : layers_) {
+        std::vector<float> z = l->gate_outputs();
+        for (float& e : z) e = std::clamp(e, 0.0f, 1.0f);
+        g.push_back(std::move(z));
+    }
+    MaskedDivergences out;
+    auto zeros = [](const std::vector<float>& like) { return std::vector<float>(like.size(), 0.0f); };
+    for (size_t l = 0; l < layers_.size(); ++l) SetMasks(l, g[l], zeros(g[l]), {});
+    out.ci = Evaluate(x, target);
+    for (size_t l = 0; l < layers_.size(); ++l) {
+        const auto li = static_cast<int64_t>(l);
+        SetMasks(l, g[l], Draw("stochastic", li, static_cast<int64_t>(g[l].size())), vpd ? Draw("delta", li, N) : std::vector<float>{});
+    }
+    out.stochastic = Evaluate(x, target);
+    for (size_t l = 0; l < layers_.size(); ++l) {
+        std::vector<float> rounded(g[l].size());
+        for (size_t i = 0; i < rounded.size(); ++i) rounded[i] = g[l][i] > rounding_threshold ? 1.0f : 0.0f;
+        SetMasks(l, rounded, zeros(g[l]), {});
+    }
+    out.rounded = Evaluate(x, target);
+    for (size_t l = 0; l < layers_.size(); ++l) SetMasks(l, zeros(g[l]), zeros(g[l]), {});
+    out.zero = Evaluate(x, target);
+    return out;
+}
+
+AttackResult ParameterDecomposition::attack(const Tensor& x, const AttackOptions& options) {
+    std::vector<int64_t> reads = options.read_out_steps;
+    if (std::any_of(reads.begin(), reads.end(), [](int64_t s) { return s < 1; })) throw std::invalid_argument("attack: read-out steps must be positive");
+    std::sort(reads.begin(), reads.end());
+    reads.erase(std::unique(reads.begin(), reads.end()), reads.end());
+    AttackResult result;
+    if (reads.empty()) return result;
+    GradGuard guard(model_, *params_);
+    TargetModeOnExit restore{layers_};
+    const int64_t N = x.shape().dim(0);
+    const bool vpd = options_.method == DecompositionMethod::VPD;
+    const std::vector<float> target = target_output(x).to_host_vector();
+    std::vector<std::vector<float>> g, sources;
+    for (size_t l = 0; l < layers_.size(); ++l) {
+        std::vector<float> z = layers_[l]->gate_outputs();
+        for (float& e : z) e = std::clamp(e, 0.0f, 1.0f);
+        g.push_back(std::move(z));
+        sources.push_back(Draw("attack", static_cast<int64_t>(l), layers_[l]->num_components() + (vpd ? 1 : 0)));
+    }
+    // One source per subcomponent (and Δ), the same on every row.
+    auto set = [&]() {
+        for (size_t l = 0; l < layers_.size(); ++l) {
+            const int64_t C = layers_[l]->num_components();
+            std::vector<float> r(static_cast<size_t>(N * C));
+            for (int64_t q = 0; q < N; ++q) std::copy_n(sources[l].begin(), C, r.begin() + q * C);
+            SetMasks(l, g[l], r, vpd ? std::vector<float>(static_cast<size_t>(N), sources[l][static_cast<size_t>(C)]) : std::vector<float>{});
+        }
+    };
+    size_t next = 0;
+    for (int64_t step = 1; step <= reads.back(); ++step) {
+        set();
+        (void)Pass(x, target, 1.0f);
+        for (size_t l = 0; l < layers_.size(); ++l) {
+            const int64_t C = layers_[l]->num_components();
+            const std::vector<float>& dm = layers_[l]->mask_grad();
+            for (int64_t c = 0; c < C; ++c) {
+                double grad = 0;
+                for (int64_t q = 0; q < N; ++q) grad += static_cast<double>(dm[static_cast<size_t>(q * C + c)]) * (1.0 - g[l][static_cast<size_t>(q * C + c)]);
+                float& s = sources[l][static_cast<size_t>(c)];
+                s = std::clamp(s + options.step_size * Sign(grad), 0.0f, 1.0f);
+            }
+            if (vpd) {
+                double grad = 0;
+                for (float e : layers_[l]->delta_mask_grad()) grad += e;
+                float& s = sources[l][static_cast<size_t>(C)];
+                s = std::clamp(s + options.step_size * Sign(grad), 0.0f, 1.0f);
+            }
+        }
+        if (step == reads[next]) {
+            set();
+            result.steps.push_back(step);
+            result.divergence.push_back(Evaluate(x, target));
+            ++next;
+        }
+    }
+    return result;
+}
+
+Circuit ParameterDecomposition::prune_circuit(const Tensor& x, int64_t row, int64_t index, const PruneOptions& options) {
+    GradGuard guard(model_, *params_);
+    TargetModeOnExit restore{layers_};
+    (void)target_output(x);
+    (void)LogProb(x, row, index, /*backward=*/false, 0.0f);  // checks the range
+    const int64_t N = x.shape().dim(0);
+    const bool vpd = options_.method == DecompositionMethod::VPD;
+    const bool adversarial = options.objective == CircuitObjective::Adversarial;
+    const double leak = options_.leak, eps = 1e-12;
+    std::vector<std::vector<float>> phi;
+    const std::vector<std::vector<uint8_t>> alive = Alive(x, options.rows, &phi);
+    const size_t L = layers_.size();
+    std::vector<std::vector<float>> adam_m(L), adam_v(L);
+    for (size_t l = 0; l < L; ++l) {
+        adam_m[l].assign(phi[l].size(), 0.0f);
+        adam_v[l].assign(phi[l].size(), 0.0f);
+    }
+    auto lower = [&](size_t l) {
+        std::vector<float> g(phi[l].size(), 0.0f);
+        for (size_t i = 0; i < g.size(); ++i) g[i] = alive[l][i] != 0 ? std::clamp(phi[l][i], 0.0f, 1.0f) : 0.0f;
+        return g;
+    };
+    const int64_t warm = std::max<int64_t>(1, options.steps / 20);
+    for (int64_t step = 0; step < options.steps; ++step) {
+        const double lr = options.learning_rate * std::min(1.0, static_cast<double>(step + 1) / static_cast<double>(warm)) * 0.5 *
+                          (1.0 + std::cos(3.141592653589793 * static_cast<double>(step) / static_cast<double>(options.steps)));
+        std::vector<std::vector<float>> g(L), dg(L);
+        for (size_t l = 0; l < L; ++l) {
+            g[l] = lower(l);
+            dg[l].assign(g[l].size(), 0.0f);
+        }
+        // dL/dg from the layers' last mask gradients, for masks g + (1 - g) r.
+        auto carry = [&](const std::vector<std::vector<float>>& r) {
+            for (size_t l = 0; l < L; ++l) {
+                const std::vector<float>& dm = layers_[l]->mask_grad();
+                for (size_t i = 0; i < dg[l].size(); ++i) dg[l][i] += dm[i] * (1.0f - r[l][i]);
+            }
+        };
+        if (!adversarial) {
+            std::vector<std::vector<float>> zero(L);
+            for (size_t l = 0; l < L; ++l) {
+                zero[l].assign(g[l].size(), 0.0f);
+                SetMasks(l, g[l], zero[l], {});
+            }
+            (void)LogProb(x, row, index, true, 1.0f);
+            carry(zero);
+        } else {
+            std::vector<std::vector<float>> r(L), noise(L), d(L), dadv(L);
+            for (size_t l = 0; l < L; ++l) {
+                const auto li = static_cast<int64_t>(l);
+                r[l] = Draw("circuit_stochastic", li, static_cast<int64_t>(g[l].size()));
+                noise[l] = Draw("circuit_noise", li, static_cast<int64_t>(g[l].size()));
+                if (vpd) {
+                    d[l] = Draw("circuit_delta", li, N);
+                    dadv[l] = Draw("circuit_delta", li, N);
+                }
+                SetMasks(l, g[l], r[l], d[l]);
+            }
+            (void)LogProb(x, row, index, true, 0.5f);
+            carry(r);
+            const std::vector<std::vector<float>> radv = CircuitAdversary(x, row, index, g, alive, noise, dadv, options.adversarial_steps, options.adversarial_step_size);
+            for (size_t l = 0; l < L; ++l) SetMasks(l, g[l], radv[l], dadv[l]);
+            (void)LogProb(x, row, index, true, 0.5f);
+            carry(radv);
+        }
+        for (size_t l = 0; l < L; ++l) {
+            const int64_t C = layers_[l]->num_components();
+            std::vector<double> du(phi[l].size(), 0.0);
+            // Importance minimality on the upper clamp, with VPD's frequency term.
+            for (int64_t c = 0; c < C; ++c) {
+                double sum = 0;
+                for (int64_t q = 0; q < N; ++q) {
+                    const size_t i = static_cast<size_t>(q * C + c);
+                    if (alive[l][i] == 0) continue;
+                    const double z = phi[l][i], u = z > 1.0 ? 1.0 + leak * (z - 1.0) : std::max(z, 0.0);
+                    sum += std::pow(u + eps, options.p);
+                }
+                const double lg = std::log2(1.0 + sum);
+                const double ds = (1.0 + options.frequency_beta * (lg + sum / ((1.0 + sum) * std::log(2.0)))) / static_cast<double>(N);
+                for (int64_t q = 0; q < N; ++q) {
+                    const size_t i = static_cast<size_t>(q * C + c);
+                    if (alive[l][i] == 0) continue;
+                    const double z = phi[l][i];
+                    if (z <= 0) continue;
+                    const double u = z > 1.0 ? 1.0 + leak * (z - 1.0) : z, slope = z > 1.0 ? leak : 1.0;
+                    du[i] = options.importance_coefficient * ds * options.p * std::pow(u + eps, options.p - 1.0) * slope;
+                }
+            }
+            // Through the lower clamp (straight-through leak below 0 for gradients that raise g),
+            // then one Adam step.
+            for (size_t i = 0; i < phi[l].size(); ++i) {
+                if (alive[l][i] == 0) continue;
+                const double z = phi[l][i], gl = dg[l][i];
+                const double through = z > 0 ? (z <= 1.0 ? gl : 0.0) : (gl < 0 ? leak * gl : 0.0);
+                const double grad = through + du[i];
+                const double t = static_cast<double>(step + 1);
+                adam_m[l][i] = static_cast<float>(0.9 * adam_m[l][i] + 0.1 * grad);
+                adam_v[l][i] = static_cast<float>(0.999 * adam_v[l][i] + 0.001 * grad * grad);
+                const double mh = adam_m[l][i] / (1.0 - std::pow(0.9, t)), vh = adam_v[l][i] / (1.0 - std::pow(0.999, t));
+                phi[l][i] = static_cast<float>(z - lr * mh / (std::sqrt(vh) + 1e-8));
+            }
+        }
+    }
+    Circuit circuit;
+    for (size_t l = 0; l < L; ++l) {
+        const int64_t C = layers_[l]->num_components();
+        std::vector<float> g = lower(l);
+        std::vector<uint8_t> used(static_cast<size_t>(C), 0);
+        for (size_t i = 0; i < g.size(); ++i) {
+            if (g[i] <= 0.0f) continue;
+            ++circuit.nodes;
+            used[i % static_cast<size_t>(C)] = 1;
+        }
+        circuit.subcomponents += std::count(used.begin(), used.end(), uint8_t{1});
+        circuit.importances.push_back(std::move(g));
+    }
+    return circuit;
+}
+
+CircuitScore ParameterDecomposition::score_circuit(const Tensor& x, int64_t row, int64_t index, const std::vector<std::vector<float>>& importances,
+                                                   const CircuitScoreOptions& options) {
+    GradGuard guard(model_, *params_);
+    TargetModeOnExit restore{layers_};
+    const int64_t N = x.shape().dim(0);
+    const bool vpd = options_.method == DecompositionMethod::VPD;
+    const size_t L = layers_.size();
+    if (importances.size() != L) throw std::invalid_argument("score_circuit: needs one importance vector per layer");
+    for (size_t l = 0; l < L; ++l) {
+        if (static_cast<int64_t>(importances[l].size()) != N * layers_[l]->num_components()) throw std::invalid_argument("score_circuit: importances must be (N, C) per layer");
+    }
+    CircuitScore score;
+    (void)target_output(x);
+    score.target = std::exp(LogProb(x, row, index, false, 0.0f));
+    const std::vector<std::vector<uint8_t>> alive = Alive(x, options.rows, nullptr);
+    for (size_t l = 0; l < L; ++l) SetMasks(l, importances[l], std::vector<float>(importances[l].size(), 0.0f), {});
+    score.ci = std::exp(LogProb(x, row, index, false, 0.0f));
+    double mean = 0;
+    for (int64_t s = 0; s < options.stochastic_samples; ++s) {
+        for (size_t l = 0; l < L; ++l) {
+            const auto li = static_cast<int64_t>(l);
+            SetMasks(l, importances[l], Draw("score_stochastic", li, static_cast<int64_t>(importances[l].size())), vpd ? Draw("score_delta", li, N) : std::vector<float>{});
+        }
+        mean += std::exp(static_cast<double>(LogProb(x, row, index, false, 0.0f)));
+    }
+    score.stochastic = options.stochastic_samples > 0 ? static_cast<float>(mean / static_cast<double>(options.stochastic_samples)) : 0.0f;
+    for (const int64_t k : options.adversarial_steps) {
+        float worst = 1.0f;
+        for (int64_t restart = 0; restart < options.restarts; ++restart) {
+            std::vector<std::vector<float>> noise(L), d(L);
+            for (size_t l = 0; l < L; ++l) {
+                const auto li = static_cast<int64_t>(l);
+                noise[l] = Draw("score_noise", li, static_cast<int64_t>(importances[l].size()));
+                if (vpd) d[l] = Draw("score_delta", li, N);
+            }
+            const float step_size = std::min(1.0f, 4.0f / static_cast<float>(std::max<int64_t>(k, 1)));
+            const std::vector<std::vector<float>> r = CircuitAdversary(x, row, index, importances, alive, noise, d, k, step_size);
+            for (size_t l = 0; l < L; ++l) SetMasks(l, importances[l], r[l], d[l]);
+            worst = std::min(worst, std::exp(LogProb(x, row, index, false, 0.0f)));
+        }
+        score.adversarial.push_back(worst);
+    }
+    return score;
 }
 
 // ---- Measures ----------------------------------------------------------------------------------

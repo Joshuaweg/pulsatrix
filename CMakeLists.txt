@@ -779,6 +779,8 @@ if(PULSATRIX_BUILD_EXAMPLES)
 
     add_executable(sparse_autoencoder_probe_recipe examples/recipes/sparse_autoencoder_probe.cpp)
     target_link_libraries(sparse_autoencoder_probe_recipe PRIVATE pulsatrix_core)
+    add_executable(adversarial_vs_stochastic_decomposition_recipe examples/recipes/adversarial_vs_stochastic_decomposition.cpp)
+    target_link_libraries(adversarial_vs_stochastic_decomposition_recipe PRIVATE pulsatrix_core)
 
     add_executable(gflownet_hypergrid_recipe examples/recipes/gflownet_hypergrid.cpp)
     target_link_libraries(gflownet_hypergrid_recipe PRIVATE pulsatrix_core)

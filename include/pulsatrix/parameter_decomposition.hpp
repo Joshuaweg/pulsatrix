@@ -169,6 +169,102 @@ struct DecompositionLoss {
 };
 
 /**
+ * @brief The masked model's divergence from the target under the standard maskings (VPD's
+ *        evaluation, Bushnaq et al. 2026). VPD's Δ mask is 0 in every one but `stochastic`.
+ */
+struct MaskedDivergences {
+    /** @brief Masks equal to the causal importances: the decomposition's own explanation. */
+    float ci = 0;
+    /** @brief One draw of `m = g + (1 - g) r`, r uniform (and a uniform Δ mask, VPD). */
+    float stochastic = 0;
+    /** @brief Masks of 1 where the causal importance is above the threshold, 0 elsewhere. */
+    float rounded = 0;
+    /** @brief Every mask 0. */
+    float zero = 0;
+};
+
+/**
+ * @brief The evaluation adversary: fresh sources in [0, 1], one per subcomponent (and one per
+ *        layer for VPD's Δ mask) shared by every row, raised by sign-gradient ascent on the
+ *        divergence. Masks are `m = g + (1 - g) s`. Goodfire's evaluation uses step size 0.1 and
+ *        reads out at 20 to 320 steps.
+ */
+struct AttackOptions {
+    /** @brief Steps after which to read the divergence out, in one ascent run. */
+    std::vector<int64_t> read_out_steps = {20, 40, 80, 160, 320};
+    float step_size = 0.1f;
+};
+
+struct AttackResult {
+    std::vector<int64_t> steps;
+    /** @brief The divergence after each read-out step. */
+    std::vector<float> divergence;
+};
+
+/** @brief Which masks a circuit must hold up under while it's pruned (VPD's graph types). */
+enum class CircuitObjective {
+    /** @brief Type 1: half random masks, half masks from a short adversary on the circuit's
+     *         complement. The circuit has to survive ablation, not only its own masks. */
+    Adversarial,
+    /** @brief Type 2: the pruned causal importances as masks. Smaller, and the paper finds it
+     *         doesn't survive an adversary. */
+    CausalImportance,
+};
+
+/**
+ * @brief Post-hoc pruning of the causal importances on one input down to the subcomponents one
+ *        prediction needs (VPD's per-prompt circuits): a logit per (row, subcomponent), started
+ *        at the gate's output, trained with Adam to keep `log softmax(y)[row, index]` under the
+ *        objective's masks while an importance penalty with exponent @c p prunes it.
+ */
+struct PruneOptions {
+    CircuitObjective objective = CircuitObjective::Adversarial;
+    int64_t steps = 2000;
+    /** @brief Adam's peak learning rate (5% warm-up, then cosine to 0). */
+    float learning_rate = 0.01f;
+    /** @brief The paper uses 0.05 to 0.1 for type 1 and 1.0 for type 2. */
+    float importance_coefficient = 0.05f;
+    float p = 0.3f;
+    float frequency_beta = 0.5f;
+    /** @brief Type 1's adversary: sign steps per training step, and their size. */
+    int64_t adversarial_steps = 4;
+    float adversarial_step_size = 1.0f;
+    /** @brief Rows that can affect the prediction (for a causal model, positions up to @c row);
+     *         empty for all. Subcomponents on other rows stay off. */
+    std::vector<uint8_t> rows;
+};
+
+struct Circuit {
+    /** @brief Per layer, `(N, C)`: the pruned causal importances, 0 off the circuit. */
+    std::vector<std::vector<float>> importances;
+    /** @brief (row, subcomponent) pairs on the circuit, and distinct (layer, subcomponent)s. */
+    int64_t nodes = 0, subcomponents = 0;
+};
+
+struct CircuitScoreOptions {
+    /** @brief Random-mask draws to average over. */
+    int64_t stochastic_samples = 64;
+    /** @brief Adversary lengths; each takes the worst of @c restarts runs, at step size
+     *         `min(1, 4 / steps)`. */
+    std::vector<int64_t> adversarial_steps = {4, 20};
+    int64_t restarts = 3;
+    /** @brief As PruneOptions::rows: where the adversary may act. */
+    std::vector<uint8_t> rows;
+};
+
+/** @brief The prediction's probability under a circuit's masks. */
+struct CircuitScore {
+    /** @brief In the target model, and with the circuit's importances as masks. */
+    float target = 0, ci = 0;
+    /** @brief Mean over random masks `g + (1 - g) r`. */
+    float stochastic = 0;
+    /** @brief Worst over the adversary's runs, one per CircuitScoreOptions::adversarial_steps.
+     *         The adversary moves every subcomponent important on the input (on the allowed
+     *         rows), the circuit's dropped ones included. */
+    std::vector<float> adversarial;
+};
+
+/**
  * @brief Trains a decomposition of the ComponentLinear layers inside @p model against the model
  *        itself: the target is the model with every layer in target mode.
  *
@@ -213,6 +309,27 @@ public:
      *         Δ mask's. Empty until the first step; set them to resume, or in tests. */
     [[nodiscard]] std::vector<std::vector<float>>& adversarial_sources() { return sources_; }
 
+    /** @brief The divergence from the target under each standard masking. The model's
+     *         gradients are left as they were. */
+    [[nodiscard]] MaskedDivergences masked_divergences(const Tensor& x, float rounding_threshold = 0.0f);
+    /**
+     * @brief Attacks the decomposition on @p x (AttackOptions): how far the worst masks the
+     *        causal importances allow move the output. A faithful decomposition stays near its
+     *        `ci` divergence; Goodfire's stochastic-only runs climb by orders of magnitude.
+     *        The model's gradients are left as they were.
+     * @throws std::invalid_argument if a read-out step isn't positive.
+     */
+    [[nodiscard]] AttackResult attack(const Tensor& x, const AttackOptions& options = {});
+    /**
+     * @brief Prunes the causal importances on @p x to the circuit behind output @p index of row
+     *        @p row (PruneOptions). The model's gradients are left as they were.
+     * @throws std::invalid_argument if @p row or @p index is out of range.
+     */
+    [[nodiscard]] Circuit prune_circuit(const Tensor& x, int64_t row, int64_t index, const PruneOptions& options = {});
+    /** @brief Scores a circuit's importances, from prune_circuit() or causal_importances(). */
+    [[nodiscard]] CircuitScore score_circuit(const Tensor& x, int64_t row, int64_t index, const std::vector<std::vector<float>>& importances,
+                                             const CircuitScoreOptions& options = {});
+
 private:
     struct Importance {
         std::vector<float> z, lower, upper;
@@ -222,6 +339,21 @@ private:
     float Divergence(const std::vector<float>& pred, const std::vector<float>& target, int64_t rows, std::vector<float>* grad) const;
     /** @brief Forward and backward with the layers already set; the loss times @p weight. */
     float Pass(const Tensor& x, const std::vector<float>& target, float weight);
+    /** @brief Forward only, with the layers already set: the divergence from @p target. */
+    float Evaluate(const Tensor& x, const std::vector<float>& target);
+    /** @brief `log softmax(y)[row, index]` with the layers already set; with @p backward, the
+     *         gradient of `-weight log p` goes back through the model (the masks' too). */
+    float LogProb(const Tensor& x, int64_t row, int64_t index, bool backward, float weight);
+    /** @brief Layer @p l in component mode: masks `g + (1 - g) r`, and @p delta for VPD (none
+     *         for SPD; zeros when empty). */
+    void SetMasks(size_t l, const std::vector<float>& g, const std::vector<float>& r, std::vector<float> delta);
+    /** @brief Sources for the subcomponents important on the input (@p alive), the rest
+     *         @p noise: sign-gradient descent on the prediction's log-probability. */
+    std::vector<std::vector<float>> CircuitAdversary(const Tensor& x, int64_t row, int64_t index, const std::vector<std::vector<float>>& g,
+                                                     const std::vector<std::vector<uint8_t>>& alive, const std::vector<std::vector<float>>& noise,
+                                                     const std::vector<std::vector<float>>& delta, int64_t steps, float step_size);
+    /** @brief Per layer, which (row, subcomponent) pairs are important on @p x and allowed. */
+    std::vector<std::vector<uint8_t>> Alive(const Tensor& x, const std::vector<uint8_t>& rows, std::vector<std::vector<float>>* z);
 
     Module& model_;
     std::vector<ComponentLinear*> layers_;
