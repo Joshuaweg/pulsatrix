@@ -695,6 +695,17 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="classpulsatrix_1_1LinearModule.html" title="y = x @ W + b, batched (x is (N, in_features), y is (N, out_features)) – migrated from the original u...">LinearModule</a> split into C rank-one subcomponents: <span class="tt">W ≈ <a class="el" href="classpulsatrix_1_1ComponentLinear.html#a61d5fb4ed31d98617e2d2a91b838e458">V</a> <a class="el" href="classpulsatrix_1_1ComponentLinear.html#a35859f815ac1760eff55d9e9e5686379">U</a></span>, V <span class="tt">(in, C)</span> reading the input and U <span class="tt">(C, out)</span> writing the output, so subcomponent c is <span class="tt"><a class="el" href="classpulsatrix_1_1ComponentLinear.html#a61d5fb4ed31d98617e2d2a91b838e458">V</a>[:, c] <a class="el" href="classpulsatrix_1_1ComponentLinear.html#a35859f815ac1760eff55d9e9e5686379">U</a>[c, :]</span> and its inner activation is <span class="tt">h_c = (x <a class="el" href="classpulsatrix_1_1ComponentLinear.html#a61d5fb4ed31d98617e2d2a91b838e458">V</a>)_c</span>. The bias is the target's, frozen.  <a href="classpulsatrix_1_1ComponentLinear.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DecompositionOptions" id="r_DecompositionOptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1DecompositionOptions.html">DecompositionOptions</a></td></tr>
 <tr class="memitem:DecompositionLoss" id="r_DecompositionLoss"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1DecompositionLoss.html">DecompositionLoss</a></td></tr>
+<tr class="memitem:MaskedDivergences" id="r_MaskedDivergences"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1MaskedDivergences.html">MaskedDivergences</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The masked model's divergence from the target under the standard maskings (VPD's evaluation, Bushnaq et al. 2026). VPD's Δ mask is 0 in every one but <span class="tt"><a class="el" href="structpulsatrix_1_1MaskedDivergences.html#af5fffb4b9fe2c15d8e82170503685366" title="One draw of m = g + (1 - g) r, r uniform (and a uniform Δ mask, VPD).">stochastic</a></span>.  <a href="structpulsatrix_1_1MaskedDivergences.html#details">More...</a><br /></td></tr>
+<tr class="memitem:MaskAttackOptions" id="r_MaskAttackOptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1MaskAttackOptions.html">MaskAttackOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The evaluation adversary: fresh sources in [0, 1], one per subcomponent (and one per layer for VPD's Δ mask) shared by every row, raised by sign-gradient ascent on the divergence. Masks are <span class="tt">m = g + (1 - g) s</span>. Goodfire's evaluation uses step size 0.1 and reads out at 20 to 320 steps.  <a href="structpulsatrix_1_1MaskAttackOptions.html#details">More...</a><br /></td></tr>
+<tr class="memitem:MaskAttackResult" id="r_MaskAttackResult"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1MaskAttackResult.html">MaskAttackResult</a></td></tr>
+<tr class="memitem:PruneOptions" id="r_PruneOptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1PruneOptions.html">PruneOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post-hoc pruning of the causal importances on one input down to the subcomponents one prediction needs (VPD's per-prompt circuits): a logit per (row, subcomponent), started at the gate's output, trained with Adam to keep <span class="tt">log softmax(y)[row, index]</span> under the objective's masks while an importance penalty with exponent <code>p</code> prunes it.  <a href="structpulsatrix_1_1PruneOptions.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Circuit" id="r_Circuit"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1Circuit.html">Circuit</a></td></tr>
+<tr class="memitem:CircuitScoreOptions" id="r_CircuitScoreOptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1CircuitScoreOptions.html">CircuitScoreOptions</a></td></tr>
+<tr class="memitem:CircuitScore" id="r_CircuitScore"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1CircuitScore.html">CircuitScore</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The prediction's probability under a circuit's masks.  <a href="structpulsatrix_1_1CircuitScore.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ParameterDecomposition" id="r_ParameterDecomposition"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpulsatrix_1_1ParameterDecomposition.html">ParameterDecomposition</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trains a decomposition of the <a class="el" href="classpulsatrix_1_1ComponentLinear.html" title="A LinearModule split into C rank-one subcomponents: W ≈ V U, V (in, C) reading the input and U (C,...">ComponentLinear</a> layers inside <code class="param">model</code> against the model itself: the target is the model with every layer in target mode.  <a href="classpulsatrix_1_1ParameterDecomposition.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ComponentAlignment" id="r_ComponentAlignment"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpulsatrix_1_1ComponentAlignment.html">ComponentAlignment</a></td></tr>
@@ -1596,6 +1607,10 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a610ac9f626db0e8067e0ab821a25656ca4ecbff5449d695e985c5a64049a6de67">KlOnLogits</a>
  }</td></tr>
 <tr class="memdesc:a610ac9f626db0e8067e0ab821a25656c"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the masked model's output is compared with the target's.  <a href="#a610ac9f626db0e8067e0ab821a25656c">More...</a><br /></td></tr>
+<tr class="memitem:a96f005f3cf7098d10d3a1c8815823244" id="r_a96f005f3cf7098d10d3a1c8815823244"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96f005f3cf7098d10d3a1c8815823244">CircuitObjective</a> { <a class="el" href="#a96f005f3cf7098d10d3a1c8815823244a731708243bf8067cec2d08a453541028">Adversarial</a>
+, <a class="el" href="#a96f005f3cf7098d10d3a1c8815823244adf1f48d3ea3d05f88fef6d54ac04f352">CausalImportance</a>
+ }</td></tr>
+<tr class="memdesc:a96f005f3cf7098d10d3a1c8815823244"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which masks a circuit must hold up under while it's pruned (VPD's graph types).  <a href="#a96f005f3cf7098d10d3a1c8815823244">More...</a><br /></td></tr>
 <tr class="memitem:a2b6bf1ccf4ae4b9cc008d14b9167db0d" id="r_a2b6bf1ccf4ae4b9cc008d14b9167db0d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b6bf1ccf4ae4b9cc008d14b9167db0d">SliceTest</a> { <a class="el" href="#a2b6bf1ccf4ae4b9cc008d14b9167db0da06b9281e396db002010bde1de57262eb">Auto</a>
 , <a class="el" href="#a2b6bf1ccf4ae4b9cc008d14b9167db0da7b5c4ea03a00e418befa75804cef8eda">FisherExact</a>
 , <a class="el" href="#a2b6bf1ccf4ae4b9cc008d14b9167db0dafc77ea6ca6b9d7a68b7820f4cc96496b">Permutation</a>
@@ -3643,6 +3658,36 @@ Applied to the <a class="el" href="classpulsatrix_1_1ExplainerContext.html" titl
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a66dda5647d05857f3fdf4e11a8b98d69ab651efdb98a5d6bd2b3935d0c3f4a5e2" name="a66dda5647d05857f3fdf4e11a8b98d69ab651efdb98a5d6bd2b3935d0c3f4a5e2"></a>Required&#160;</td><td class="fielddoc"><p>The reason requires it: an explanation without it shouldn't be used for that reason. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a66dda5647d05857f3fdf4e11a8b98d69a654866693fd91ce8e9764a218f569918" name="a66dda5647d05857f3fdf4e11a8b98d69a654866693fd91ce8e9764a218f569918"></a>Recommended&#160;</td><td class="fielddoc"><p>Worth running; the reason doesn't depend on it. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="a96f005f3cf7098d10d3a1c8815823244" name="a96f005f3cf7098d10d3a1c8815823244"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96f005f3cf7098d10d3a1c8815823244">&#9670;&#160;</a></span>CircuitObjective</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a96f005f3cf7098d10d3a1c8815823244">pulsatrix::CircuitObjective</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Which masks a circuit must hold up under while it's pruned (VPD's graph types). </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a96f005f3cf7098d10d3a1c8815823244a731708243bf8067cec2d08a453541028" name="a96f005f3cf7098d10d3a1c8815823244a731708243bf8067cec2d08a453541028"></a>Adversarial&#160;</td><td class="fielddoc"><p>Type 1: half random masks, half masks from a short adversary on the circuit's complement. The circuit has to survive ablation, not only its own masks. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a96f005f3cf7098d10d3a1c8815823244adf1f48d3ea3d05f88fef6d54ac04f352" name="a96f005f3cf7098d10d3a1c8815823244adf1f48d3ea3d05f88fef6d54ac04f352"></a>CausalImportance&#160;</td><td class="fielddoc"><p>Type 2: the pruned causal importances as masks. Smaller, and the paper finds it doesn't survive an adversary. </p>
 </td></tr>
 </table>
 

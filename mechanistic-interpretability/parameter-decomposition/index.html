@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/pulsatrix_icon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1113,6 +1113,28 @@
     <span class="md-ellipsis">
       
         SPD and VPD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-a-decomposition-maskings-and-the-attack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing a decomposition: maskings and the attack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#circuits-for-one-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuits for one prediction
       
     </span>
   </a>
@@ -2425,6 +2447,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../recipes/mechanistic-interpretability/adversarial_vs_stochastic_decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial vs Stochastic Decomposition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../recipes/neuro-symbolic/datalog_lrp_bridge/" class="md-nav__link">
         
   
@@ -2818,6 +2868,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#testing-a-decomposition-maskings-and-the-attack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing a decomposition: maskings and the attack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#circuits-for-one-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuits for one prediction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-we-found-a-toy-model-of-superposition" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2983,6 +3055,50 @@ the wrappers. This works for models assembled from layers you hold yourself, in 
   and the target weight's row, and that subcomponent's norm relative to the row. 1.0 and 1.0
   mean the feature has a subcomponent that carries its whole row. An ML2R slightly above 1, as
   in the results below, means the subcomponent overshoots a little and others cancel the excess.</p>
+<h2 id="testing-a-decomposition-maskings-and-the-attack">Testing a decomposition: maskings and the attack<a class="headerlink" href="#testing-a-decomposition-maskings-and-the-attack" title="Permanent link">&para;</a></h2>
+<p>Low training loss isn't enough. A decomposition can match the target under the random masks it
+was trained on and still fall apart under other masks its causal importances allow. VPD's
+evaluation (Bushnaq et al. 2026) measures this two ways:</p>
+<div class="highlight"><pre><span></span><code><span class="n">MaskedDivergences</span><span class="w"> </span><span class="n">md</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">masked_divergences</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">  </span><span class="c1">// ci, stochastic, rounded, zero</span>
+<span class="n">MaskAttackResult</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">attack</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">                    </span><span class="c1">// the divergence after 20, 40, 80, 160, 320 steps</span>
+</code></pre></div>
+<ul>
+<li><strong>The standard maskings.</strong> <code>ci</code> uses the causal importances themselves as masks: how well the
+  decomposition's own explanation reproduces the output. <code>stochastic</code> is one draw of the
+  training masks, <code>rounded</code> keeps the subcomponents above a threshold whole and drops the rest,
+  and <code>zero</code> drops every subcomponent.</li>
+<li><strong>The attack.</strong> Fresh sources in [0, 1], one per subcomponent and shared by every row, climb
+  the divergence by sign-gradient steps of 0.1, with masks <code>m = g + (1 − g) s</code>. A faithful
+  decomposition stays near its <code>ci</code> divergence. One trained only on random masks can climb far
+  above it, because it never had to hold up under the worst masks.</li>
+</ul>
+<p>Both leave the model's gradients and every layer's mode as they found them.</p>
+<h2 id="circuits-for-one-prediction">Circuits for one prediction<a class="headerlink" href="#circuits-for-one-prediction" title="Permanent link">&para;</a></h2>
+<p><code>prune_circuit()</code> finds the few subcomponents behind one prediction: output <code>index</code> of row
+<code>row</code> (for a causal model, the next token at a position). It starts a logit per (row,
+subcomponent) at the gate's output and trains it with Adam to keep <code>log p</code> while a penalty with
+exponent p = 0.3 prunes it. The paper's two graph types:</p>
+<div class="highlight"><pre><span></span><code><span class="n">PruneOptions</span><span class="w"> </span><span class="n">o</span><span class="p">;</span><span class="w">                                   </span><span class="c1">// type 1: CircuitObjective::Adversarial</span>
+<span class="n">o</span><span class="p">.</span><span class="n">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rows_up_to_position</span><span class="p">;</span><span class="w">                     </span><span class="c1">// what can affect the prediction</span>
+<span class="n">Circuit</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">prune_circuit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">);</span><span class="w">    </span><span class="c1">// per layer (N, C); c.subcomponents</span>
+<span class="n">CircuitScoreOptions</span><span class="w"> </span><span class="n">so</span><span class="p">;</span>
+<span class="n">so</span><span class="p">.</span><span class="n">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">rows</span><span class="p">;</span>
+<span class="n">CircuitScore</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">score_circuit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">importances</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="p">);</span>
+<span class="c1">// s.target, s.ci, s.stochastic, s.adversarial (worst of 3 runs at 4 and 20 steps)</span>
+</code></pre></div>
+<ul>
+<li><strong>Type 1</strong> (<code>CircuitObjective::Adversarial</code>) keeps the prediction under half random masks and
+  half masks from a 4-step adversary on the rest. It should survive ablation of everything
+  outside it.</li>
+<li><strong>Type 2</strong> (<code>CircuitObjective::CausalImportance</code>) only uses its own importances as masks. It
+  is smaller, and the paper finds it collapses under an adversary.</li>
+<li><strong>Scoring.</strong> <code>score_circuit()</code> reads the prediction's probability in the target model, under
+  the circuit's own masks, averaged over random masks, and under the worst adversary. Its
+  adversary moves every subcomponent important on the input, the ones the circuit dropped
+  included.</li>
+</ul>
+<p>The <a href="../../recipes/mechanistic-interpretability/adversarial_vs_stochastic_decomposition/">adversarial vs stochastic recipe</a>
+runs both on a small model, and reports a language-model run of the same comparison.</p>
 <h2 id="what-we-found-a-toy-model-of-superposition">What we found: a toy model of superposition<a class="headerlink" href="#what-we-found-a-toy-model-of-superposition" title="Permanent link">&para;</a></h2>
 <p><code>pulsatrix_spd_toy</code> trains the paper's first test case, then decomposes it: 5 sparse features
 squeezed through 2 dimensions, <code>x̂ = ReLU(x W Wᵀ + b)</code>, with W and Wᵀ decomposed into 20

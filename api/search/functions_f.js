@@ -131,8 +131,9 @@ var searchData=
   ['proteinhead_128',['ProteinHead',['../structpulsatrix_1_1EncoderTarget.html#a0ea2dc41496cd509e1b2e5be289ceae7',1,'pulsatrix::EncoderTarget']]],
   ['protodash_129',['ProtoDash',['../namespacepulsatrix.html#a5a29f4b35fc95f9dd4e41375eabd6a57',1,'pulsatrix']]],
   ['providererror_130',['ProviderError',['../classpulsatrix_1_1orch_1_1ProviderError.html#a36b4e7137d769db6300a6e73d93b26d4',1,'pulsatrix::orch::ProviderError']]],
-  ['prunelinks_131',['PruneLinks',['../namespacepulsatrix.html#a12d0c673c45bc5f12e46041c1b3d2a14',1,'pulsatrix']]],
-  ['pseudo_5flog_5flikelihood_132',['pseudo_log_likelihood',['../classpulsatrix_1_1VariantScorer.html#a9b169b91dc004f2b9cf5b59021417c65',1,'pulsatrix::VariantScorer']]],
-  ['push_133',['push',['../classpulsatrix_1_1BoundedQueue.html#a645a8e7a733e4c9b024f0485d88cb09d',1,'pulsatrix::BoundedQueue']]],
-  ['push_5fback_134',['push_back',['../classpulsatrix_1_1JsonValue.html#a317b73595d9c5331b5ba03faee2352e4',1,'pulsatrix::JsonValue::push_back()'],['../structpulsatrix_1_1Encoding.html#a74fc604547ba97c0f3401dc1e029a3b4',1,'pulsatrix::Encoding::push_back()']]]
+  ['prune_5fcircuit_131',['prune_circuit',['../classpulsatrix_1_1ParameterDecomposition.html#ad0a49feb3a25b4548b09b3ac27426407',1,'pulsatrix::ParameterDecomposition']]],
+  ['prunelinks_132',['PruneLinks',['../namespacepulsatrix.html#a12d0c673c45bc5f12e46041c1b3d2a14',1,'pulsatrix']]],
+  ['pseudo_5flog_5flikelihood_133',['pseudo_log_likelihood',['../classpulsatrix_1_1VariantScorer.html#a9b169b91dc004f2b9cf5b59021417c65',1,'pulsatrix::VariantScorer']]],
+  ['push_134',['push',['../classpulsatrix_1_1BoundedQueue.html#a645a8e7a733e4c9b024f0485d88cb09d',1,'pulsatrix::BoundedQueue']]],
+  ['push_5fback_135',['push_back',['../classpulsatrix_1_1JsonValue.html#a317b73595d9c5331b5ba03faee2352e4',1,'pulsatrix::JsonValue::push_back()'],['../structpulsatrix_1_1Encoding.html#a74fc604547ba97c0f3401dc1e029a3b4',1,'pulsatrix::Encoding::push_back()']]]
 ];

@@ -168,7 +168,7 @@ var searchData=
   ['distillationloss_165',['DistillationLoss',['../classpulsatrix_1_1DistillationLoss.html',1,'pulsatrix::DistillationLoss'],['../classpulsatrix_1_1DistillationLoss.html#a91f98f9db56644e8b0341e4f7f97fd7c',1,'pulsatrix::DistillationLoss::DistillationLoss()']]],
   ['distillationoptions_166',['DistillationOptions',['../structpulsatrix_1_1DistillationOptions.html',1,'pulsatrix']]],
   ['distinct_5fanswers_167',['distinct_answers',['../structpulsatrix_1_1qual_1_1ItemConsistency.html#ac8629cbd3b1ac8eb31ee6ee811dad2e4',1,'pulsatrix::qual::ItemConsistency']]],
-  ['divergence_168',['divergence',['../structpulsatrix_1_1DistillationOptions.html#a0c562ee9050a66f5148168eb5a08cde9',1,'pulsatrix::DistillationOptions::divergence'],['../structpulsatrix_1_1DecompositionOptions.html#a14d8fc06818832726c0f079e465d21af',1,'pulsatrix::DecompositionOptions::divergence']]],
+  ['divergence_168',['divergence',['../structpulsatrix_1_1DistillationOptions.html#a0c562ee9050a66f5148168eb5a08cde9',1,'pulsatrix::DistillationOptions::divergence'],['../structpulsatrix_1_1DecompositionOptions.html#a14d8fc06818832726c0f079e465d21af',1,'pulsatrix::DecompositionOptions::divergence'],['../structpulsatrix_1_1MaskAttackResult.html#a9aac9f129c07c323bcac00579cc6484b',1,'pulsatrix::MaskAttackResult::divergence']]],
   ['divergingcolormap_169',['DivergingColormap',['../namespacepulsatrix.html#afb4965a44bd544dcdcd56d7c3b602c8e',1,'pulsatrix']]],
   ['diversecounterfactualoptions_170',['DiverseCounterfactualOptions',['../structpulsatrix_1_1DiverseCounterfactualOptions.html',1,'pulsatrix']]],
   ['diversecounterfactualresult_171',['DiverseCounterfactualResult',['../structpulsatrix_1_1DiverseCounterfactualResult.html',1,'pulsatrix']]],

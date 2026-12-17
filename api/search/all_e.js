@@ -1,7 +1,7 @@
 var searchData=
 [
   ['object_0',['Object',['../classpulsatrix_1_1JsonValue.html#aa92f477b2d7f4d9a73fd78c2dd9a4b28',1,'pulsatrix::JsonValue::Object'],['../classpulsatrix_1_1JsonValue.html#abc4394f62a71b7f447ca50e841ecc98da497031794414a552435f90151ac3b54b',1,'pulsatrix::JsonValue::Object']]],
-  ['objective_1',['objective',['../structpulsatrix_1_1ProtoDashResult.html#a6cc829f735ed13f4f929439fe979bff6',1,'pulsatrix::ProtoDashResult']]],
+  ['objective_1',['objective',['../structpulsatrix_1_1PruneOptions.html#a9dd9c03d7b3f883e70c50452127ba33f',1,'pulsatrix::PruneOptions::objective'],['../structpulsatrix_1_1ProtoDashResult.html#a6cc829f735ed13f4f929439fe979bff6',1,'pulsatrix::ProtoDashResult::objective']]],
   ['objectives_2',['Objectives',['../namespacepulsatrix.html#a5bb662199bda7a53fde5f434a052d29a',1,'pulsatrix']]],
   ['observation_3',['observation',['../structpulsatrix_1_1StepResult.html#a41e626eab2e51bc45921159be8ef2efc',1,'pulsatrix::StepResult']]],
   ['observation_5fdim_4',['observation_dim',['../classpulsatrix_1_1CartPoleEnv.html#aabd0a816154820a05ba167a88304dcae',1,'pulsatrix::CartPoleEnv::observation_dim()'],['../classpulsatrix_1_1ContinuousCartPoleEnv.html#adf39fbaa11d8f622f95d71cc96b3f947',1,'pulsatrix::ContinuousCartPoleEnv::observation_dim()'],['../classpulsatrix_1_1Environment.html#a0e5f83084ca99c86686c526cafcae8fb',1,'pulsatrix::Environment::observation_dim()'],['../classpulsatrix_1_1HyperGridEnv.html#aee4827cbfb8e2e37e0d7b519c600d619',1,'pulsatrix::HyperGridEnv::observation_dim()'],['../classpulsatrix_1_1ReplayBuffer.html#a8fc77ebbeb4de325ecbb246b3585ecdd',1,'pulsatrix::ReplayBuffer::observation_dim()'],['../classpulsatrix_1_1RolloutBuffer.html#a47a160105be454b4dd24bed152e61ba4',1,'pulsatrix::RolloutBuffer::observation_dim()']]],

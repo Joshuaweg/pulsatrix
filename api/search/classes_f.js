@@ -57,5 +57,6 @@ var searchData=
   ['prototypeoptions_54',['PrototypeOptions',['../structpulsatrix_1_1PrototypeOptions.html',1,'pulsatrix']]],
   ['prototyperesult_55',['PrototypeResult',['../structpulsatrix_1_1PrototypeResult.html',1,'pulsatrix']]],
   ['provider_56',['Provider',['../classpulsatrix_1_1orch_1_1Provider.html',1,'pulsatrix::orch']]],
-  ['providererror_57',['ProviderError',['../classpulsatrix_1_1orch_1_1ProviderError.html',1,'pulsatrix::orch']]]
+  ['providererror_57',['ProviderError',['../classpulsatrix_1_1orch_1_1ProviderError.html',1,'pulsatrix::orch']]],
+  ['pruneoptions_58',['PruneOptions',['../structpulsatrix_1_1PruneOptions.html',1,'pulsatrix']]]
 ];

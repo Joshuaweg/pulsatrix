@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['p_0',['p',['../structpulsatrix_1_1DecompositionOptions.html#a021bee22301ecc04efeb39acfbeb4448',1,'pulsatrix::DecompositionOptions']]],
+  ['p_0',['p',['../structpulsatrix_1_1DecompositionOptions.html#a021bee22301ecc04efeb39acfbeb4448',1,'pulsatrix::DecompositionOptions::p'],['../structpulsatrix_1_1PruneOptions.html#a582e7ff5ba0cf03c57faa47bee6567e4',1,'pulsatrix::PruneOptions::p']]],
   ['p10_5fms_1',['p10_ms',['../structpulsatrix_1_1TimingStats.html#a179407f7e3e0c94fff1644e13f141671',1,'pulsatrix::TimingStats']]],
   ['p90_5fabs_2',['p90_abs',['../structpulsatrix_1_1LogOddsBand.html#ac3b3b5c6daa1d9f6406d2d9b41eb81ed',1,'pulsatrix::LogOddsBand']]],
   ['p90_5fms_3',['p90_ms',['../structpulsatrix_1_1TimingStats.html#ad31767ea55f55888370f8207521064df',1,'pulsatrix::TimingStats']]],

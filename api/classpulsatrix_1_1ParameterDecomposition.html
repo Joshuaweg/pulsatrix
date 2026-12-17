@@ -124,6 +124,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2d28996eb350f9762b769a915430d7ae" id="r_a2d28996eb350f9762b769a915430d7ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d28996eb350f9762b769a915430d7ae">set_noise</a> (<a class="el" href="#af4985ad29ad025de03b1689d1a344f66">NoiseFn</a> noise)</td></tr>
 <tr class="memitem:a677027bc459a72ebacb86f80d9b7dc11" id="r_a677027bc459a72ebacb86f80d9b7dc11"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; float &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a677027bc459a72ebacb86f80d9b7dc11">adversarial_sources</a> ()</td></tr>
 <tr class="memdesc:a677027bc459a72ebacb86f80d9b7dc11"><td class="mdescLeft">&#160;</td><td class="mdescRight">VPD's persistent adversarial sources per layer, <span class="tt">(N, C + 1)</span>, the last column the Δ mask's. Empty until the first step; set them to resume, or in tests.  <br /></td></tr>
+<tr class="memitem:a82e5132b921bed6169fcb042d4e9d523" id="r_a82e5132b921bed6169fcb042d4e9d523"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpulsatrix_1_1MaskedDivergences.html">MaskedDivergences</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82e5132b921bed6169fcb042d4e9d523">masked_divergences</a> (const <a class="el" href="classpulsatrix_1_1Tensor.html">Tensor</a> &amp;x, float rounding_threshold=0.0f)</td></tr>
+<tr class="memdesc:a82e5132b921bed6169fcb042d4e9d523"><td class="mdescLeft">&#160;</td><td class="mdescRight">The divergence from the target under each standard masking. The model's gradients are left as they were.  <br /></td></tr>
+<tr class="memitem:a649c25ea7fb3e4129eb61208950ab779" id="r_a649c25ea7fb3e4129eb61208950ab779"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpulsatrix_1_1MaskAttackResult.html">MaskAttackResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a649c25ea7fb3e4129eb61208950ab779">attack</a> (const <a class="el" href="classpulsatrix_1_1Tensor.html">Tensor</a> &amp;x, const <a class="el" href="structpulsatrix_1_1MaskAttackOptions.html">MaskAttackOptions</a> &amp;<a class="el" href="#a8586ea3a6bacb999699e44660a6e41ac">options</a>={})</td></tr>
+<tr class="memdesc:a649c25ea7fb3e4129eb61208950ab779"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attacks the decomposition on <code class="param">x</code> (<a class="el" href="structpulsatrix_1_1MaskAttackOptions.html" title="The evaluation adversary: fresh sources in [0, 1], one per subcomponent (and one per layer for VPD&#39;s ...">MaskAttackOptions</a>): how far the worst masks the causal importances allow move the output. A faithful decomposition stays near its <span class="tt">ci</span> divergence; Goodfire's stochastic-only runs climb by orders of magnitude. The model's gradients are left as they were.  <br /></td></tr>
+<tr class="memitem:ad0a49feb3a25b4548b09b3ac27426407" id="r_ad0a49feb3a25b4548b09b3ac27426407"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpulsatrix_1_1Circuit.html">Circuit</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0a49feb3a25b4548b09b3ac27426407">prune_circuit</a> (const <a class="el" href="classpulsatrix_1_1Tensor.html">Tensor</a> &amp;x, int64_t row, int64_t index, const <a class="el" href="structpulsatrix_1_1PruneOptions.html">PruneOptions</a> &amp;<a class="el" href="#a8586ea3a6bacb999699e44660a6e41ac">options</a>={})</td></tr>
+<tr class="memdesc:ad0a49feb3a25b4548b09b3ac27426407"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prunes the causal importances on <code class="param">x</code> to the circuit behind output <code class="param">index</code> of row <code class="param">row</code> (<a class="el" href="structpulsatrix_1_1PruneOptions.html" title="Post-hoc pruning of the causal importances on one input down to the subcomponents one prediction need...">PruneOptions</a>). The model's gradients are left as they were.  <br /></td></tr>
+<tr class="memitem:af7adef72f7adbe098be2a516a320cb6c" id="r_af7adef72f7adbe098be2a516a320cb6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpulsatrix_1_1CircuitScore.html">CircuitScore</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7adef72f7adbe098be2a516a320cb6c">score_circuit</a> (const <a class="el" href="classpulsatrix_1_1Tensor.html">Tensor</a> &amp;x, int64_t row, int64_t index, const std::vector&lt; std::vector&lt; float &gt; &gt; &amp;importances, const <a class="el" href="structpulsatrix_1_1CircuitScoreOptions.html">CircuitScoreOptions</a> &amp;<a class="el" href="#a8586ea3a6bacb999699e44660a6e41ac">options</a>={})</td></tr>
+<tr class="memdesc:af7adef72f7adbe098be2a516a320cb6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scores a circuit's importances, from <a class="el" href="#ad0a49feb3a25b4548b09b3ac27426407" title="Prunes the causal importances on x to the circuit behind output index of row row (PruneOptions)....">prune_circuit()</a> or <a class="el" href="#a80897a5466b5f2da9fe75920c20bfea7" title="Each layer&#39;s causal importances (N, C) for x (lower clamp).">causal_importances()</a>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Trains a decomposition of the <a class="el" href="classpulsatrix_1_1ComponentLinear.html" title="A LinearModule split into C rank-one subcomponents: W ≈ V U, V (in, C) reading the input and U (C,...">ComponentLinear</a> layers inside <code class="param">model</code> against the model itself: the target is the model with every layer in target mode. </p>
@@ -216,6 +224,43 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a649c25ea7fb3e4129eb61208950ab779" name="a649c25ea7fb3e4129eb61208950ab779"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a649c25ea7fb3e4129eb61208950ab779">&#9670;&#160;</a></span>attack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpulsatrix_1_1MaskAttackResult.html">MaskAttackResult</a> pulsatrix::ParameterDecomposition::attack </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classpulsatrix_1_1Tensor.html">Tensor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structpulsatrix_1_1MaskAttackOptions.html">MaskAttackOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Attacks the decomposition on <code class="param">x</code> (<a class="el" href="structpulsatrix_1_1MaskAttackOptions.html" title="The evaluation adversary: fresh sources in [0, 1], one per subcomponent (and one per layer for VPD&#39;s ...">MaskAttackOptions</a>): how far the worst masks the causal importances allow move the output. A faithful decomposition stays near its <span class="tt">ci</span> divergence; Goodfire's stochastic-only runs climb by orders of magnitude. The model's gradients are left as they were. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>if a read-out step isn't positive. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a80897a5466b5f2da9fe75920c20bfea7" name="a80897a5466b5f2da9fe75920c20bfea7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a80897a5466b5f2da9fe75920c20bfea7">&#9670;&#160;</a></span>causal_importances()</h2>
 
@@ -287,6 +332,37 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a82e5132b921bed6169fcb042d4e9d523" name="a82e5132b921bed6169fcb042d4e9d523"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82e5132b921bed6169fcb042d4e9d523">&#9670;&#160;</a></span>masked_divergences()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpulsatrix_1_1MaskedDivergences.html">MaskedDivergences</a> pulsatrix::ParameterDecomposition::masked_divergences </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classpulsatrix_1_1Tensor.html">Tensor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>rounding_threshold</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0f</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The divergence from the target under each standard masking. The model's gradients are left as they were. </p>
+
+</div>
+</div>
 <a id="a8586ea3a6bacb999699e44660a6e41ac" name="a8586ea3a6bacb999699e44660a6e41ac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8586ea3a6bacb999699e44660a6e41ac">&#9670;&#160;</a></span>options()</h2>
 
@@ -336,6 +412,99 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The trainable parameters, for an optimizer's step() and zero_grad(). </p>
+
+</div>
+</div>
+<a id="ad0a49feb3a25b4548b09b3ac27426407" name="ad0a49feb3a25b4548b09b3ac27426407"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0a49feb3a25b4548b09b3ac27426407">&#9670;&#160;</a></span>prune_circuit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpulsatrix_1_1Circuit.html">Circuit</a> pulsatrix::ParameterDecomposition::prune_circuit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classpulsatrix_1_1Tensor.html">Tensor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structpulsatrix_1_1PruneOptions.html">PruneOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prunes the causal importances on <code class="param">x</code> to the circuit behind output <code class="param">index</code> of row <code class="param">row</code> (<a class="el" href="structpulsatrix_1_1PruneOptions.html" title="Post-hoc pruning of the causal importances on one input down to the subcomponents one prediction need...">PruneOptions</a>). The model's gradients are left as they were. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>if <code class="param">row</code> or <code class="param">index</code> is out of range. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af7adef72f7adbe098be2a516a320cb6c" name="af7adef72f7adbe098be2a516a320cb6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7adef72f7adbe098be2a516a320cb6c">&#9670;&#160;</a></span>score_circuit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpulsatrix_1_1CircuitScore.html">CircuitScore</a> pulsatrix::ParameterDecomposition::score_circuit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classpulsatrix_1_1Tensor.html">Tensor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::vector&lt; float &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>importances</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structpulsatrix_1_1CircuitScoreOptions.html">CircuitScoreOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Scores a circuit's importances, from <a class="el" href="#ad0a49feb3a25b4548b09b3ac27426407" title="Prunes the causal importances on x to the circuit behind output index of row row (PruneOptions)....">prune_circuit()</a> or <a class="el" href="#a80897a5466b5f2da9fe75920c20bfea7" title="Each layer&#39;s causal importances (N, C) for x (lower clamp).">causal_importances()</a>. </p>
 
 </div>
 </div>

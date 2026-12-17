@@ -307,6 +307,13 @@ var namespacepulsatrix =
     [ "ComponentLinear", "classpulsatrix_1_1ComponentLinear.html", "classpulsatrix_1_1ComponentLinear" ],
     [ "DecompositionOptions", "structpulsatrix_1_1DecompositionOptions.html", "structpulsatrix_1_1DecompositionOptions" ],
     [ "DecompositionLoss", "structpulsatrix_1_1DecompositionLoss.html", "structpulsatrix_1_1DecompositionLoss" ],
+    [ "MaskedDivergences", "structpulsatrix_1_1MaskedDivergences.html", "structpulsatrix_1_1MaskedDivergences" ],
+    [ "MaskAttackOptions", "structpulsatrix_1_1MaskAttackOptions.html", "structpulsatrix_1_1MaskAttackOptions" ],
+    [ "MaskAttackResult", "structpulsatrix_1_1MaskAttackResult.html", "structpulsatrix_1_1MaskAttackResult" ],
+    [ "PruneOptions", "structpulsatrix_1_1PruneOptions.html", "structpulsatrix_1_1PruneOptions" ],
+    [ "Circuit", "structpulsatrix_1_1Circuit.html", "structpulsatrix_1_1Circuit" ],
+    [ "CircuitScoreOptions", "structpulsatrix_1_1CircuitScoreOptions.html", "structpulsatrix_1_1CircuitScoreOptions" ],
+    [ "CircuitScore", "structpulsatrix_1_1CircuitScore.html", "structpulsatrix_1_1CircuitScore" ],
     [ "ParameterDecomposition", "classpulsatrix_1_1ParameterDecomposition.html", "classpulsatrix_1_1ParameterDecomposition" ],
     [ "ComponentAlignment", "structpulsatrix_1_1ComponentAlignment.html", "structpulsatrix_1_1ComponentAlignment" ],
     [ "ImportanceStats", "structpulsatrix_1_1ImportanceStats.html", "structpulsatrix_1_1ImportanceStats" ],
@@ -658,6 +665,10 @@ var namespacepulsatrix =
     [ "CheckPriority", "namespacepulsatrix.html#a66dda5647d05857f3fdf4e11a8b98d69", [
       [ "Required", "namespacepulsatrix.html#a66dda5647d05857f3fdf4e11a8b98d69ab651efdb98a5d6bd2b3935d0c3f4a5e2", null ],
       [ "Recommended", "namespacepulsatrix.html#a66dda5647d05857f3fdf4e11a8b98d69a654866693fd91ce8e9764a218f569918", null ]
+    ] ],
+    [ "CircuitObjective", "namespacepulsatrix.html#a96f005f3cf7098d10d3a1c8815823244", [
+      [ "Adversarial", "namespacepulsatrix.html#a96f005f3cf7098d10d3a1c8815823244a731708243bf8067cec2d08a453541028", null ],
+      [ "CausalImportance", "namespacepulsatrix.html#a96f005f3cf7098d10d3a1c8815823244adf1f48d3ea3d05f88fef6d54ac04f352", null ]
     ] ],
     [ "CkaEstimator", "namespacepulsatrix.html#ac793506d330b9f7e81f562eed3ab8539", [
       [ "Debiased", "namespacepulsatrix.html#ac793506d330b9f7e81f562eed3ab8539a3b04dd98f4b6bfb00045042467cc909b", null ],

@@ -65,7 +65,7 @@ var searchData=
   ['forward_62',['forward',['../structpulsatrix_1_1DifferentiableClassifier.html#ac69181bbfc0f600e24cddb2ead2947d7',1,'pulsatrix::DifferentiableClassifier']]],
   ['found_63',['found',['../structpulsatrix_1_1ContrastiveResult.html#a2be2a477aadfb07a9bcef75e73abfff6',1,'pulsatrix::ContrastiveResult']]],
   ['fractions_64',['fractions',['../structpulsatrix_1_1PerturbationCurve.html#ade2c0ba43f7ba541b8b434fe393fd919',1,'pulsatrix::PerturbationCurve::fractions'],['../structpulsatrix_1_1CommitmentDeletionCurve.html#ac48c790b708e8235a9a719dd24a9d7bd',1,'pulsatrix::CommitmentDeletionCurve::fractions'],['../structpulsatrix_1_1ResidueDeletionCurve.html#a73365a84e4512e5011d8560c3d361587',1,'pulsatrix::ResidueDeletionCurve::fractions']]],
-  ['frequency_5fbeta_65',['frequency_beta',['../structpulsatrix_1_1DecompositionOptions.html#aba08ae0268f311f3ab184b8edee88797',1,'pulsatrix::DecompositionOptions']]],
+  ['frequency_5fbeta_65',['frequency_beta',['../structpulsatrix_1_1DecompositionOptions.html#aba08ae0268f311f3ab184b8edee88797',1,'pulsatrix::DecompositionOptions::frequency_beta'],['../structpulsatrix_1_1PruneOptions.html#a747c055ee8427b202cb00f19524bba24',1,'pulsatrix::PruneOptions::frequency_beta']]],
   ['from_66',['from',['../structpulsatrix_1_1CircuitEdge.html#aa5ed86f49caff54ad6a03ac4ddd4f3b2',1,'pulsatrix::CircuitEdge::from'],['../structpulsatrix_1_1CircuitGraphDocument_1_1Edge.html#a7d0717f606edd8691dcb0e43071424e5',1,'pulsatrix::CircuitGraphDocument::Edge::from']]],
   ['fuse_5funk_67',['fuse_unk',['../structpulsatrix_1_1BpeOptions.html#a123b30c684f1e57952c068778792d6f3',1,'pulsatrix::BpeOptions']]]
 ];

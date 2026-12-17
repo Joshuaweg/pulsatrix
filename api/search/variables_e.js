@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['objective_0',['objective',['../structpulsatrix_1_1ProtoDashResult.html#a6cc829f735ed13f4f929439fe979bff6',1,'pulsatrix::ProtoDashResult']]],
+  ['objective_0',['objective',['../structpulsatrix_1_1PruneOptions.html#a9dd9c03d7b3f883e70c50452127ba33f',1,'pulsatrix::PruneOptions::objective'],['../structpulsatrix_1_1ProtoDashResult.html#a6cc829f735ed13f4f929439fe979bff6',1,'pulsatrix::ProtoDashResult::objective']]],
   ['observation_1',['observation',['../structpulsatrix_1_1StepResult.html#a41e626eab2e51bc45921159be8ef2efc',1,'pulsatrix::StepResult']]],
   ['observations_2',['observations',['../structpulsatrix_1_1ReplayBatch.html#a66fa4069758c82ab997441cea528b014',1,'pulsatrix::ReplayBatch::observations'],['../structpulsatrix_1_1RolloutBatch.html#ad1b242e2ea28b8026216fe6937c2fe4b',1,'pulsatrix::RolloutBatch::observations']]],
   ['observed_3',['observed',['../structpulsatrix_1_1qual_1_1Finding.html#a4b4c9d46d05827a97ec36770c8369dd2',1,'pulsatrix::qual::Finding']]],
