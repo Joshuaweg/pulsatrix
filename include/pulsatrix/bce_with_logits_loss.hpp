@@ -4,6 +4,8 @@
  */
 #pragma once
 
+#include <vector>
+
 #include "pulsatrix/device_backend.hpp"
 #include "pulsatrix/tensor.hpp"
 
@@ -84,11 +86,30 @@ public:
      */
     [[nodiscard]] Tensor backward() const;
 
+    /**
+     * @brief Sets a per-label weight on the positive term, as PyTorch's `pos_weight`:
+     *        loss = mean( -[ w_j y log sigmoid(x) + (1-y) log(1 - sigmoid(x)) ] ), w_j indexed by
+     *        the logits' last dimension. The usual choice is negatives / positives per label.
+     * @param pos_weight One weight per column of the last dimension; each finite and > 0. An empty
+     *        vector clears the weights and restores the fused-kernel path.
+     * @throws std::invalid_argument if a weight is non-finite or <= 0.
+     * @note With weights set, forward()/backward() compute on the host in double precision (one
+     *       copy in, the gradient copied back to the logits' device), not through the fused
+     *       kernel. forward() throws std::invalid_argument if the logits' last dimension differs
+     *       from pos_weight.size().
+     */
+    void set_pos_weight(std::vector<float> pos_weight);
+
+    /** @brief The per-label positive weights; empty when unweighted. */
+    [[nodiscard]] const std::vector<float>& pos_weight() const { return pos_weight_; }
+
 private:
     DeviceBackend* backend_;
     Tensor last_logits_;
     Tensor last_target_;
     bool has_forwarded_ = false;
+    std::vector<float> pos_weight_;
+    std::vector<float> weighted_grad_;  // host gradient, filled by forward() when pos_weight_ is set
 };
 
 }  // namespace pulsatrix

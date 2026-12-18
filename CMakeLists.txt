@@ -236,6 +236,7 @@ add_library(pulsatrix_core
     src/cross_entropy_loss.cpp
     src/kl_divergence_loss.cpp
     src/bce_with_logits_loss.cpp
+    src/asymmetric_loss.cpp
     src/mnist_loader.cpp
     src/mnist_classifier_example.cpp
     src/sgd_optimizer.cpp

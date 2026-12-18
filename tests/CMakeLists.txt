@@ -234,6 +234,7 @@ add_executable(pulsatrix_tests
     cross_entropy_loss_test.cpp
     kl_divergence_loss_test.cpp
     bce_with_logits_loss_test.cpp
+    multilabel_loss_test.cpp
     vae_integration_test.cpp
     gan_integration_test.cpp
     diffusion_integration_test.cpp
